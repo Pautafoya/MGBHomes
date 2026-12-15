@@ -41,8 +41,9 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .fx-media{position:relative;overflow:hidden;background:#E4E2DD}
 .fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-media img{transform:scale(1.06)}
-.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
-.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx-card .fx-media::after{content:'';position:absolute;inset:0;border:3px solid #BFD62F;pointer-events:none;z-index:2;-webkit-mask:conic-gradient(#000 var(--fxa),transparent 0);mask:conic-gradient(#000 var(--fxa),transparent 0);transition:--fxa .9s cubic-bezier(.5,0,.2,1)}
+.fx-card:hover .fx-media::after,.fx-card:focus-visible .fx-media::after{--fxa:360deg}
 .fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-num{transform:translateY(-24px)}
 .fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
@@ -149,21 +150,21 @@ html{scroll-behavior:smooth}
 <h2 class="disp" style="margin: 0; font-size: 32px">Our projects</h2>
 </div>
 <div class="in-late" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 72px">
-<a class="fx-card" href="ProjectBentwater.dc.html" style="grid-column: 1 / span 7; display: block">
-<div class="fx-media fx-rev"><img class="fx-par" src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><span class="fx-badge">View</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">01 — Bentwater</b></span><span style="color: #6D6E71">Montgomery, TX · 2026</span></div>
+<a class="fx-card" href="ProjectVailII.dc.html" style="grid-column: 1 / span 7; display: block">
+<div class="fx-media fx-rev"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"></div>
+<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">01 — Vail II</b></span><span style="color: #6D6E71">Montgomery, TX · 2026</span></div>
 </a>
-<a class="fx-card" href="ProjectVailII.dc.html" style="grid-column: 9 / span 4; align-self: end; display: block">
-<div class="fx-media fx-rev"><img class="fx-par" src="assets/974e658e9001d4677ea90701ab942674.jpg" alt="Vail II — kitchen and alder stair" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 50%; display: block"><span class="fx-badge">View</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">02 — Vail II</b></span><span style="color: #6D6E71">2026</span></div>
+<a class="fx-card" href="ProjectBentwater.dc.html" style="grid-column: 9 / span 4; align-self: end; display: block">
+<div class="fx-media fx-rev"><img class="fx-par" src="assets/gallery/bentwater-exterior-3.jpg" alt="Bentwater — white stucco volume among the pines" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; display: block"></div>
+<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">02 — Bentwater</b></span><span style="color: #6D6E71">Montgomery, TX · 2026</span></div>
 </a>
-<a class="fx-card" href="ProjectVail.dc.html" style="grid-column: 1 / span 5; display: block">
-<div class="fx-media"><img class="fx-par" src="assets/5d187ece5d4a2dd8b25b8d756150789c.jpg" alt="Vail — living room with plaster fireplace wall" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block"><span class="fx-badge">View</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">03 — Vail</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
+<a class="fx-card" href="ProjectWoodHarbour.dc.html" style="grid-column: 1 / span 5; display: block">
+<div class="fx-media"><img class="fx-par" src="assets/123e1c0cfcaf83c5b62a9aad3bd6070a.jpg" alt="Wood Harbour — front facade at dusk" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 68% 50%; display: block"></div>
+<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">03 — Wood Harbour</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
 </a>
-<a class="fx-card" href="ProjectWoodHarbour.dc.html" style="grid-column: 7 / span 6; align-self: center; display: block">
-<div class="fx-media"><img class="fx-par" src="assets/123e1c0cfcaf83c5b62a9aad3bd6070a.jpg" alt="Wood Harbour — front facade at dusk" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="fx-badge">View</span></div>
-<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">04 — Wood Harbour</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
+<a class="fx-card" href="ProjectVail.dc.html" style="grid-column: 7 / span 6; align-self: center; display: block">
+<div class="fx-media"><img class="fx-par" src="assets/gallery/vail-exterior-1.jpg" alt="Vail — gabled brick facade among the pines" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
+<div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">04 — Vail</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
 </a>
 </div>
 </section>
@@ -171,7 +172,7 @@ html{scroll-behavior:smooth}
 <section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 160px">
 <div style="border-top: 1px solid #1D1D1F; padding-top: 20px; margin-bottom: 48px"><h2 class="disp" style="margin: 0; font-size: 32px">Homes for sale</h2></div>
 <a class="fx-card" href="SaleVailII.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
-<div class="fx-media" style="grid-column: 1 / span 8; grid-row: 1"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — exterior" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="fx-badge">View</span></div>
+<div class="fx-media" style="grid-column: 1 / span 8; grid-row: 1"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — exterior" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="grid-column: 10 / span 3; grid-row: 1">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 6px; height: 6px; border-radius: 50%; background: #BFD62F"></i>Available</div>
 <h3 class="disp" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Vail II</h3>
@@ -181,7 +182,7 @@ html{scroll-behavior:smooth}
 </a>
 <div style="height: 120px"></div>
 <a class="fx-card" href="SaleBentwater.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
-<div class="fx-media" style="grid-column: 5 / span 8; grid-row: 1"><img class="fx-par" src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="fx-badge">View</span></div>
+<div class="fx-media" style="grid-column: 5 / span 8; grid-row: 1"><img class="fx-par" src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="grid-column: 1 / span 3; grid-row: 1">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 6px; height: 6px; border-radius: 50%; background: #BFD62F"></i>Available</div>
 <h3 class="disp" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Bentwater</h3>

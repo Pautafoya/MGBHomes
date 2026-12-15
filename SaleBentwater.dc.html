@@ -41,8 +41,9 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .fx-media{position:relative;overflow:hidden;background:#E4E2DD}
 .fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-media img{transform:scale(1.06)}
-.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
-.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx-card .fx-media::after{content:'';position:absolute;inset:0;border:3px solid #BFD62F;pointer-events:none;z-index:2;-webkit-mask:conic-gradient(#000 var(--fxa),transparent 0);mask:conic-gradient(#000 var(--fxa),transparent 0);transition:--fxa .9s cubic-bezier(.5,0,.2,1)}
+.fx-card:hover .fx-media::after,.fx-card:focus-visible .fx-media::after{--fxa:360deg}
 .fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-num{transform:translateY(-24px)}
 .fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
@@ -146,7 +147,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <section style="background: #FFFFFF; border-top: 1px solid #E4E2DD">
 <div style="max-width: 1360px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center">
 <div style="grid-column: 1 / span 4"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 16px">Also for sale</div><h2 class="disp" style="margin: 0 0 12px; font-size: 44px">Vail II</h2><p style="margin: 0 0 28px; font-size: 15px; color: #6D6E71">Montgomery, Texas · 4 bd · 3.5 ba · 2,936 sq ft</p><a href="SaleVailII.dc.html" style="font-size: 14px; border-bottom: 1px solid #1D1D1F; padding-bottom: 4px">View home →</a></div>
-<a class="fx-card" href="SaleVailII.dc.html" style="grid-column: 6 / span 7; display: block"><div class="fx-media"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><span class="fx-badge">View</span></div></a>
+<a class="fx-card" href="SaleVailII.dc.html" style="grid-column: 6 / span 7; display: block"><div class="fx-media"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div></a>
 </div>
 </section>
 

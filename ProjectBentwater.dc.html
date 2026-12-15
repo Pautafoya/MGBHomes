@@ -41,8 +41,9 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .fx-media{position:relative;overflow:hidden;background:#E4E2DD}
 .fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-media img{transform:scale(1.06)}
-.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
-.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx-card .fx-media::after{content:'';position:absolute;inset:0;border:3px solid #BFD62F;pointer-events:none;z-index:2;-webkit-mask:conic-gradient(#000 var(--fxa),transparent 0);mask:conic-gradient(#000 var(--fxa),transparent 0);transition:--fxa .9s cubic-bezier(.5,0,.2,1)}
+.fx-card:hover .fx-media::after,.fx-card:focus-visible .fx-media::after{--fxa:360deg}
 .fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-num{transform:translateY(-24px)}
 .fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
@@ -88,7 +89,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,22,.66) 0%, rgba(20,20,22,0) 26%, rgba(20,20,22,0) 50%, rgba(20,20,22,.7) 100%)"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0">
 <div style="max-width: 1360px; margin: 0 auto; padding: 0 40px 56px; color: #FFFFFF">
-<div class="eyebrow fx-in" style="color: #E8E6E1; margin-bottom: 16px">Project 01 · Montgomery, Texas · 2026</div>
+<div class="eyebrow fx-in" style="color: #E8E6E1; margin-bottom: 16px">Project 02 · Montgomery, Texas · 2026</div>
 <h1 class="disp" style="margin: 0; font-size: 104px; line-height: .95"><span class="fx-line"><span>Bentwater</span></span></h1>
 </div>
 </div>
@@ -108,15 +109,67 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Bathrooms</div><div class="disp" style="font-size: 24px">3.5</div></div>
 <div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Services</div><div class="disp" style="font-size: 24px">Design + Build</div></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: 24px">
-<div class="eyebrow" style="grid-column: 1 / span 3; color: #6D6E71; padding-top: 4px">Materials</div>
-<p style="grid-column: 4 / span 9; margin: 0; font-size: 17px; line-height: 1.7">White polished concrete stucco · Carbon steel · Fiber-cement siding</p>
-</div>
 </section>
 
-<section style="padding: 0 12px 12px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
-<img class="fx-rev" src="assets/895f0d8f118fa891ff830d7805e6ff49.jpg" alt="Bentwater — alder floating shelves over a quartzite backsplash" style="grid-column: 1 / span 5; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
-<img class="fx-rev" src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="grid-column: 6 / span 7; width: 100%; height: 100%; object-fit: cover; display: block">
+<section aria-label="Gallery" style="padding: 0 12px 12px; display: grid; gap: 12px">
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-1.jpg" alt="Bentwater — interior 1" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-2.jpg" alt="Bentwater — interior 2" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-3.jpg" alt="Bentwater — interior 3" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5025 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-4.jpg" alt="Bentwater — interior 4" width="1800" height="1198" style="width: 100%; height: auto; aspect-ratio: 1800 / 1198; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-5.jpg" alt="Bentwater — interior 5" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 0.6680 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-6.jpg" alt="Bentwater — interior 6" width="1300" height="1946" style="width: 100%; height: auto; aspect-ratio: 1300 / 1946; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5038 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-7.jpg" alt="Bentwater — interior 7" width="1800" height="1197" style="width: 100%; height: auto; aspect-ratio: 1800 / 1197; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5025 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-8.jpg" alt="Bentwater — interior 8" width="1800" height="1198" style="width: 100%; height: auto; aspect-ratio: 1800 / 1198; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-9.jpg" alt="Bentwater — interior 9" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.4988 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-10.jpg" alt="Bentwater — interior 10" width="1800" height="1201" style="width: 100%; height: auto; aspect-ratio: 1800 / 1201; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-11.jpg" alt="Bentwater — interior 11" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-12.jpg" alt="Bentwater — interior 12" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-13.jpg" alt="Bentwater — interior 13" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-14.jpg" alt="Bentwater — interior 14" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-15.jpg" alt="Bentwater — interior 15" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5000 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-16.jpg" alt="Bentwater — interior 16" width="1800" height="1200" style="width: 100%; height: auto; aspect-ratio: 1800 / 1200; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-17.jpg" alt="Bentwater — interior 17" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 0.6667 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-18.jpg" alt="Bentwater — interior 18" width="1300" height="1950" style="width: 100%; height: auto; aspect-ratio: 1300 / 1950; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-19.jpg" alt="Bentwater — interior 19" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-20.jpg" alt="Bentwater — interior 20" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-21.jpg" alt="Bentwater — interior 21" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.4622 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-22.jpg" alt="Bentwater — interior 22" width="1800" height="1231" style="width: 100%; height: auto; aspect-ratio: 1800 / 1231; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-23.jpg" alt="Bentwater — interior 23" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-interior-24.jpg" alt="Bentwater — interior 24" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-1.jpg" alt="Bentwater — exterior 1" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-2.jpg" alt="Bentwater — exterior 2" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-3.jpg" alt="Bentwater — exterior 3" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-4.jpg" alt="Bentwater — exterior 4" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-5.jpg" alt="Bentwater — exterior 5" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
+<div style="display: flex; gap: 12px">
+<div class="fx-rev" style="flex: 1.5013 1 0%; min-width: 0"><img loading="lazy" src="assets/gallery/bentwater-exterior-6.jpg" alt="Bentwater — exterior 6" width="1800" height="1199" style="width: 100%; height: auto; aspect-ratio: 1800 / 1199; object-fit: cover; display: block"></div>
+</div>
 </section>
 <section style="max-width: 1360px; margin: 0 auto; padding: 88px 40px 120px; display: flex; gap: 56px; flex-wrap: wrap"><a href="SaleBentwater.dc.html" style="font-size: 15px; border-bottom: 1px solid #1D1D1F; padding-bottom: 4px">This home is for sale · See listing →</a></section>
 

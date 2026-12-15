@@ -41,8 +41,9 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .fx-media{position:relative;overflow:hidden;background:#E4E2DD}
 .fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-media img{transform:scale(1.06)}
-.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
-.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx-card .fx-media::after{content:'';position:absolute;inset:0;border:3px solid #BFD62F;pointer-events:none;z-index:2;-webkit-mask:conic-gradient(#000 var(--fxa),transparent 0);mask:conic-gradient(#000 var(--fxa),transparent 0);transition:--fxa .9s cubic-bezier(.5,0,.2,1)}
+.fx-card:hover .fx-media::after,.fx-card:focus-visible .fx-media::after{--fxa:360deg}
 .fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-num{transform:translateY(-24px)}
 .fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
@@ -93,7 +94,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 
 <section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 32px">
 <a class="fx-card" href="SaleVailII.dc.html" style="display: block; background: #FFFFFF">
-<div class="fx-media" style="position: relative"><img src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; padding: 8px 12px; font-size: 11px">Available</span></div>
+<div class="fx-media" style="position: relative"><img src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; z-index: 3; background: #BFD62F; color: #1D1D1F; padding: 8px 12px; font-size: 11px">Available</span></div>
 <div style="padding: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="disp" style="margin: 0; font-size: 32px">Vail II</h2><span style="font-size: 15px; font-weight: 500">Price upon request</span></div>
 <p style="margin: 8px 0 24px; font-size: 14px; color: #6D6E71">Montgomery, Texas</p>
@@ -107,7 +108,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 </div>
 </a>
 <a class="fx-card" href="SaleBentwater.dc.html" style="display: block; background: #FFFFFF">
-<div class="fx-media" style="position: relative"><img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; padding: 8px 12px; font-size: 11px">Available</span></div>
+<div class="fx-media" style="position: relative"><img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; z-index: 3; background: #BFD62F; color: #1D1D1F; padding: 8px 12px; font-size: 11px">Available</span></div>
 <div style="padding: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 class="disp" style="margin: 0; font-size: 32px">Bentwater</h2><span style="font-size: 15px; font-weight: 500">Price upon request</span></div>
 <p style="margin: 8px 0 24px; font-size: 14px; color: #6D6E71">Montgomery, Texas</p>
@@ -120,6 +121,47 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #4A4A4D">Golf course views · Garage loft · Wooden deck back patio</p>
 </div>
 </a>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px">
+<div style="border-top: 1px solid #1D1D1F; padding: 96px 0 64px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div>
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 20px">In development</div>
+<h2 class="disp" style="margin: 0; font-size: 72px; line-height: 1">Coming soon</h2>
+</div>
+<p style="margin: 0; max-width: 440px; font-size: 17px; line-height: 1.7; color: #4A4A4D">These homes will be available in the near future.</p>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 32px">
+<div style="display: block; background: #FFFFFF">
+<div class="fx-media" style="position: relative; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #E4E2DD"><span style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8A8B8E">Render coming soon</span><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; background: #1D1D1F; color: #BFD62F; padding: 8px 12px; font-size: 11px">Coming soon</span></div>
+<div style="padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="disp" style="margin: 0; font-size: 32px">[Home name 1]</h3><span style="font-size: 15px; font-weight: 500">Price upon request</span></div>
+<p style="margin: 8px 0 24px; font-size: 14px; color: #6D6E71">[Location]</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E4E2DD; border-bottom: 1px solid #E4E2DD; font-size: 14px">
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Built</div>— sq ft</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Lot</div>— sq ft</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Beds</div>—</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Baths</div>—</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #4A4A4D">[Highlights]</p>
+</div>
+</div>
+<div style="display: block; background: #FFFFFF">
+<div class="fx-media" style="position: relative; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: #E4E2DD"><span style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8A8B8E">Render coming soon</span><span class="eyebrow" style="position: absolute; top: 20px; left: 20px; background: #1D1D1F; color: #BFD62F; padding: 8px 12px; font-size: 11px">Coming soon</span></div>
+<div style="padding: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h3 class="disp" style="margin: 0; font-size: 32px">[Home name 2]</h3><span style="font-size: 15px; font-weight: 500">Price upon request</span></div>
+<p style="margin: 8px 0 24px; font-size: 14px; color: #6D6E71">[Location]</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E4E2DD; border-bottom: 1px solid #E4E2DD; font-size: 14px">
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Built</div>— sq ft</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Lot</div>— sq ft</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Beds</div>—</div>
+<div style="padding: 16px 0"><div style="color: #6D6E71; font-size: 12px; margin-bottom: 4px">Baths</div>—</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #4A4A4D">[Highlights]</p>
+</div>
+</div>
 </section>
 
 <footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">

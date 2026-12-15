@@ -42,8 +42,9 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .fx-media{position:relative;overflow:hidden;background:#E4E2DD}
 .fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-media img{transform:scale(1.06)}
-.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
-.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fx-card .fx-media::after{content:'';position:absolute;inset:0;border:3px solid #BFD62F;pointer-events:none;z-index:2;-webkit-mask:conic-gradient(#000 var(--fxa),transparent 0);mask:conic-gradient(#000 var(--fxa),transparent 0);transition:--fxa .9s cubic-bezier(.5,0,.2,1)}
+.fx-card:hover .fx-media::after,.fx-card:focus-visible .fx-media::after{--fxa:360deg}
 .fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
 .fx-card:hover .fx-num{transform:translateY(-24px)}
 .fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
@@ -87,7 +88,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 80px">
 <div style="flex: 1 1 380px">
 <div class="eyebrow" style="color: #6D6E71; margin-bottom: 20px">Contact</div>
-<h1 class="disp" style="margin: 0 0 40px; font-size: 64px; line-height: 1.05"><span class="fx-line"><span>Let's talk about your home.</span></span></h1>
+<h1 class="disp" style="margin: 0 0 40px; font-size: 64px; line-height: 1.05"><span class="fx-line"><span>Let's bring your home to life.</span></span></h1>
 <div style="display: grid; gap: 28px; font-size: 16px; line-height: 1.7">
 <div><div class="eyebrow" style="color: #6D6E71; margin-bottom: 6px">Email</div><a href="mailto:info@mgbcustomhomes.com" style="border-bottom: 1px solid #1D1D1F">info@mgbcustomhomes.com</a></div>
 <div><div class="eyebrow" style="color: #6D6E71; margin-bottom: 6px">Phone · WhatsApp</div>[PHONE]</div>
@@ -105,7 +106,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 </div>
 <label style="margin-top: 32px">About<select><option>Building a custom home</option><option>A home for sale</option><option>Something else</option></select></label>
 <label style="margin-top: 32px">Message<textarea rows="5" placeholder="Tell us about your lot, timing or the home you have in mind."></textarea></label>
-<button type="button" onClick="{{send}}" style="margin-top: 40px; min-height: 56px; padding: 0 44px; background: #1D1D1F; color: #FFFFFF; border: 0; font: 500 14px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Send message</button>
+<button type="button" class="fx-btn" onClick="{{send}}" style="margin-top: 40px; min-height: 56px; padding: 0 44px; background: #1D1D1F; color: #FFFFFF; border: 0; font: 500 14px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Send message</button>
 <p style="margin: 20px 0 0; font-size: 13px; color: #6D6E71">Messages go to info@mgbcustomhomes.com.</p>
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
@@ -120,7 +121,7 @@ nav a:hover{background-size:100% 1px;opacity:1}
 </section>
 
 <section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 120px">
-<img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade among the pines" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 35%; display: block">
+<img src="assets/123e1c0cfcaf83c5b62a9aad3bd6070a.jpg" alt="Wood Harbour — front facade at dusk" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 62%; display: block">
 </section>
 
 <footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">
