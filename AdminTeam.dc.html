@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGB Admin — Team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4F1}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#6D6E71}
+.side a.nv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:6px;color:#A7A9AC;font-size:14px;transition:background .2s,color .2s}
+.side a.nv:hover{background:#2E2E30;color:#FFF}
+.side a.on{background:#2E2E30;color:#FFF}
+.side a.on .dot{background:#BFD62F}
+.dot{width:6px;height:6px;border-radius:50%;background:#4A4A4D;flex:none}
+.card{background:#FFF;border:1px solid #E4E2DD;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:6px;border:1px solid #D4D2CC;background:#FFF;color:#1D1D1F;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn:hover{border-color:#1D1D1F}
+.btn.p{background:#1D1D1F;border-color:#1D1D1F;color:#FFF}
+.btn.p:hover{background:#000}
+.btn.g{border-color:transparent;background:transparent;color:#4A4A4D;padding:0 10px}
+.btn.g:hover{color:#1D1D1F;background:#F0EFEB}
+.btn.d{color:#B42318}
+.btn.dd{background:#B42318;border-color:#B42318;color:#FFF}
+label{display:block;font-size:12px;font-weight:500;color:#4A4A4D;margin-bottom:8px}
+.in{width:100%;font:400 15px Inter,sans-serif;color:#1D1D1F;background:#FFF;border:1px solid #D4D2CC;border-radius:6px;padding:11px 12px;outline:none}
+.in:focus{border-color:#1D1D1F;box-shadow:0 0 0 3px rgba(191,214,47,.35)}
+textarea.in{resize:vertical;line-height:1.6}
+.hint{font-size:12px;color:#8E8F92;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:#F0EFEB;color:#3B3B3D}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.live{background:#EEF4CC;color:#4D5A00}
+.pill.sale{background:#1D1D1F;color:#FFF}
+.pill.draft{background:#F0EFEB;color:#6D6E71}
+.tgl{width:40px;height:24px;border-radius:99px;background:#D4D2CC;border:0;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#FFF;transition:transform .2s}
+.tgl.on{background:#1D1D1F}
+.tgl.on::after{transform:translateX(16px);background:#BFD62F}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border:1px solid #D4D2CC;border-radius:99px;font-size:13px;background:#FFF}
+.chip b{font-weight:400;color:#8E8F92;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:#8E8F92;text-align:left;padding:14px 16px;border-bottom:1px solid #E4E2DD}
+td{padding:14px 16px;border-bottom:1px solid #EFEDE8;font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#FAFAF8}
+.tab{padding:10px 2px;margin-right:28px;font-size:14px;color:#6D6E71;border:0;background:none;border-bottom:2px solid transparent;cursor:pointer;font-family:Inter,sans-serif}
+.tab.on{color:#1D1D1F;border-bottom-color:#1D1D1F;font-weight:500}
+.handle{color:#A7A9AC;cursor:grab;font-size:14px;letter-spacing:-2px}
+.sec{padding:28px}
+.sec h3{margin:0 0 4px;font:500 16px Inter,sans-serif}
+.sec p.sub{margin:0 0 24px;font-size:13px;color:#6D6E71}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+</style>
+</helmet>
+<div style="font-family:'Inter',sans-serif;color:#1D1D1F;background:#F5F4F1;min-height:100vh;display:flex;align-items:flex-start">
+<aside class="side" style="width:248px;flex:none;background:#1D1D1F;color:#FFF;display:flex;flex-direction:column;padding:24px 16px;position:sticky;top:0;height:100vh">
+<div style="padding:4px 10px 28px;display:flex;align-items:center;gap:12px"><div style="background:#FFF;border-radius:6px;padding:6px 8px"><img src="assets/c3eab8abb4d40941e384777aeca0b9cb.png" alt="MGB Homes" style="height:30px;display:block"></div><div style="font-size:12px;color:#8E8F92;line-height:1.3">Site admin</div></div>
+<div class="eyebrow" style="padding:0 14px 10px;color:#6D6E71">Content</div>
+<nav style="display:flex;flex-direction:column;gap:2px"><a class="nv" href="AdminProperties.dc.html"><span class="dot"></span>Properties</a>
+<a class="nv on" href="AdminTeam.dc.html"><span class="dot"></span>Team</a>
+<a class="nv" href="AdminSettings.dc.html"><span class="dot"></span>Site settings</a></nav>
+<div style="margin-top:auto;border-top:1px solid #2E2E30;padding:18px 10px 0;display:flex;flex-direction:column;gap:14px">
+<a href="Main.dc.html" style="font-size:13px;color:#A7A9AC">View live site ↗</a>
+<div style="display:flex;align-items:center;gap:10px"><img src="assets/2ec383cfebb99a405c9b2d1dda5987eb.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;filter:grayscale(1)"><div style="font-size:13px;line-height:1.3">Luis M. Gallardo<div style="color:#8E8F92;font-size:12px">Admin</div></div></div>
+</div></aside>
+<main style="flex:1;min-width:0">
+<div style="height:68px;border-bottom:1px solid #E4E2DD;background:#FFF;display:flex;align-items:center;justify-content:space-between;padding:0 40px;gap:16px;position:sticky;top:0;z-index:5">
+<div style="font-size:13px;color:#6D6E71">Content <span style="color:#A7A9AC">/</span> <b style="color:#1D1D1F;font-weight:500">Team</b></div><div style="display:flex;gap:10px;align-items:center"><a class="btn g" href="About.dc.html">View on About ↗</a><button type="button" class="btn p" onClick="{{openNew}}">+ Add member</button></div></div>
+<div style="padding:40px;display:grid;grid-template-columns:minmax(0,1fr) {{panelW}};gap:24px;align-items:start">
+<div>
+<div style="margin-bottom:32px"><div class="eyebrow" style="margin-bottom:10px">About page</div><h1 class="disp" style="margin:0;font-size:44px">Team</h1><p style="margin:12px 0 0;max-width:520px;font-size:14px;line-height:1.6;color:#6D6E71">Members appear on About in this order. Drag a card to move it; hide someone without deleting them.</p></div>
+<div style="display:grid;grid-template-columns:repeat({{cols}},minmax(0,1fr));gap:20px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3">
+<div class="card" style="overflow:hidden">
+<div style="position:relative"><img src="{{m.img}}" alt="{{m.name}}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1)"><span class="handle" style="position:absolute;left:12px;top:10px;color:#FFF;text-shadow:0 1px 2px rgba(0,0,0,.6)">⋮⋮</span><span class="pill live" style="position:absolute;right:10px;top:10px">Visible</span></div>
+<div style="padding:16px 18px"><div style="font-weight:500;font-size:15px">{{m.name}}</div><div style="font-size:13px;color:#8E8F92;margin-top:4px">{{m.role}}</div>
+<div style="display:flex;gap:4px;margin:14px -10px -4px"><button type="button" class="btn g" onClick="{{m.edit}}">Edit</button><button type="button" class="btn g d" onClick="{{m.del}}">Remove</button></div></div>
+</div>
+</sc-for>
+<button type="button" onClick="{{openNew}}" style="border:1.5px dashed #C4C2BC;border-radius:10px;background:#FAFAF8;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:400 14px Inter,sans-serif;color:#6D6E71"><span style="width:44px;height:44px;border-radius:50%;background:#1D1D1F;color:#BFD62F;display:flex;align-items:center;justify-content:center;font-size:22px">+</span>Add team member</button>
+</div>
+</div>
+
+<sc-if value="{{panel}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="position:sticky;top:92px;box-shadow:0 12px 40px rgba(0,0,0,.06)">
+<div class="row" style="padding:20px 24px;border-bottom:1px solid #E4E2DD"><h3 style="margin:0;font:500 16px Inter,sans-serif">{{panelTitle}}</h3><button type="button" class="btn g" onClick="{{close}}" aria-label="Close">✕</button></div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:16px;align-items:center"><div style="width:88px;height:110px;border-radius:6px;border:1.5px dashed #C4C2BC;background:#FAFAF8 center/cover no-repeat;background-image:url({{pImg}});flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#A7A9AC">{{pPlus}}</div><div style="font-size:13px;color:#6D6E71;line-height:1.5"><span class="btn" style="min-height:36px;margin-bottom:8px">Upload photo</span><br>Vertical, at least 1200 px tall. Shown in black &amp; white.</div></div>
+<div><label>Full name</label><input class="in" value="{{pName}}" placeholder="e.g. Maria Lopez"></div>
+<div><label>Role</label><input class="in" value="{{pRole}}" placeholder="e.g. Project manager"></div>
+<div><label>Short bio <span style="color:#8E8F92;font-weight:400">(optional)</span></label><textarea class="in" rows="3" placeholder="One or two lines"></textarea></div>
+<div class="row"><div style="font-size:14px">Show on About page</div><button type="button" class="tgl on" aria-label="Visible"></button></div>
+</div>
+<div class="row" style="padding:16px 24px;border-top:1px solid #E4E2DD;justify-content:flex-end"><button type="button" class="btn" onClick="{{close}}">Cancel</button><button type="button" class="btn p" onClick="{{close}}">Save member</button></div>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+const TEAM = [{"id": 1, "name": "Luis Martinez Gallardo", "role": "Lead designer \u00b7 Lead builder", "img": "assets/2ec383cfebb99a405c9b2d1dda5987eb.jpg"}, {"id": 2, "name": "Luis Martinez Gallardo Barbedillo", "role": "Designer", "img": "assets/9072de2a903610796fb152fa4d737338.jpg"}, {"id": 3, "name": "Abel Martinez Gallardo Barbedillo", "role": "Builder \u00b7 Marketer", "img": "assets/ca487a34c557b6a23823b803e5deffbc.jpg"}];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { panel: 'new', gone: [] }; }
+  renderVals() {
+    const s = this.state;
+    const team = TEAM.filter(m => !s.gone.includes(m.id));
+    const ed = team.find(m => m.id === s.panel);
+    return {
+      team: team.map(m => Object.assign({}, m, { edit: () => this.setState({ panel: m.id }), del: () => this.setState({ gone: s.gone.concat([m.id]), panel: s.panel === m.id ? null : s.panel }) })),
+      panel: !!s.panel, panelW: s.panel ? '380px' : '0px', cols: s.panel ? 3 : 4,
+      panelTitle: ed ? 'Edit member' : 'New team member',
+      pName: ed ? ed.name : '', pRole: ed ? ed.role : '', pImg: ed ? ed.img : '', pPlus: ed ? '' : '+',
+      openNew: () => this.setState({ panel: 'new' }), close: () => this.setState({ panel: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

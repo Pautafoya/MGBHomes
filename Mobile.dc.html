@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGB Custom Homes — Home on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+
+/*FX*/
+@keyframes fxKen{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes fxRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+@keyframes fxClip{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxPar{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(0)}}
+@keyframes fxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-ken{animation:fxKen 3.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-line>span{display:block;animation:fxRise 1.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line:nth-child(2)>span{animation-delay:.1s}
+.fx-line:nth-child(3)>span{animation-delay:.2s}
+.fx-in{animation:fxFade 1s .7s cubic-bezier(.16,.8,.12,1) both}
+.fx-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.84)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0% 1px no-repeat;padding-bottom:3px;transition:background-size .55s cubic-bezier(.16,.8,.12,1)}
+nav a:hover{background-size:100% 1px;opacity:1}
+.fx-card{display:block;position:relative}
+.fx-card:hover{opacity:1}
+.fx-media{position:relative;overflow:hidden;background:#E4E2DD}
+.fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-media img{transform:scale(1.06)}
+.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
+.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+.fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-num{transform:translateY(-24px)}
+.fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
+.fx-btn::before{content:'';position:absolute;inset:0;background:#BFD62F;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,.8,.12,1);z-index:-1}
+.fx-btn:hover{color:#1D1D1F!important;opacity:1;border-color:#BFD62F!important}
+.fx-btn:hover::before{transform:none}
+.fx-marq{overflow:hidden;white-space:nowrap}
+.fx-marq>div{display:inline-flex;animation:fxMarq 70s linear infinite}
+.fx-marq:hover>div{animation-play-state:paused}
+.fx-marq span{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;font-size:104px;line-height:1.15;padding-right:56px}
+.fx-marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1D1D1F}
+.fx-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#BFD62F;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.fx-pn a{transition:transform .6s cubic-bezier(.16,.8,.12,1)}
+.fx-pn a:hover{opacity:1;transform:translateX(-10px)}
+.fx-pn a:last-child:hover{transform:translateX(10px)}
+.fx-pn .disp{transition:color .4s}
+.fx-pn a:hover .disp{color:#6D6E71}
+/*INTRO*/
+@keyframes inHold{from,99%{visibility:visible}to{visibility:hidden}}
+@keyframes inDrop{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inDropB{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes inFold{from{left:var(--sx);top:0;width:calc(var(--sw) + 1px);height:100%}}
+@keyframes inOut{to{opacity:0}}
+@keyframes inShow{from{opacity:0}to{opacity:1}}
+@keyframes inWord{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@keyframes inMedia{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.intro{position:absolute;top:0;left:0;right:0;height:min(100vh,1200px);z-index:80;pointer-events:none;overflow:hidden;visibility:hidden;--lw:440px;--lt:156px}
+.intro i{position:absolute;display:block;left:calc(50% - var(--lw)/2 + var(--lw)*var(--fx));top:calc(var(--lt) + var(--lw)*.00625);width:calc(var(--lw)*var(--fw) + 1px);height:calc(var(--lw)*.2493)}
+.intro{animation:inHold 3.1s linear both}
+.intro i{animation:inDrop .95s calc(.05s + var(--k)*.12s) cubic-bezier(.76,0,.24,1) both,inFold 1.15s calc(1.35s + var(--k)*.05s) cubic-bezier(.76,0,.24,1) both,inOut .4s 2.65s linear forwards}
+.intro i:nth-child(2){animation-name:inDropB,inFold,inOut}
+.in-logo{border:0;padding:0;background:none;display:block;margin:0 auto;cursor:pointer}
+.in-logo:focus-visible{outline:2px solid #1D1D1F;outline-offset:8px}
+.in-logo{animation:inShow .45s 2.2s linear both}
+.in-nav{animation:fxFade .9s 2.7s cubic-bezier(.16,.8,.12,1) both}
+.w{display:inline-block}
+.norun *{animation:none!important}
+.gl{display:block;color:#8A8B8E}
+.w{animation:inWord .8s calc(2.75s + var(--i)*.028s) cubic-bezier(.16,.8,.12,1) both}
+.in-late{animation:inShow .9s 2.9s linear both}
+.in-media{animation:inMedia 1.3s 3.1s cubic-bezier(.76,0,.24,1) both}
+.in-media.d2{animation-delay:3.22s}
+.cv-cue{position:absolute;left:50%;bottom:32px;width:1px;height:48px}
+.cv-cue span{position:absolute;inset:0;background:#D4D2CC;overflow:hidden;animation:inShow .9s 3.3s linear both}
+.cv-cue i{position:absolute;left:0;top:0;width:1px;height:40%;background:#1D1D1F;animation:cvCue 2.2s 3.6s cubic-bezier(.76,0,.24,1) infinite both}
+@keyframes cvCue{from{transform:translateY(-100%)}to{transform:translateY(250%)}}
+@supports (animation-timeline: view()){
+.fx-rev{animation:fxClip linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.fx-par{animation:fxPar linear both;animation-timeline:view();animation-range:entry 0% exit 0%}
+.fx-prog{animation:fxProg linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{off}}" style="position: relative; width: 390px; overflow: hidden; font-family: 'Inter', sans-serif; color: #1D1D1F; background: #F5F4F1">
+<div class="intro" aria-hidden="true" style="--lw: 230px; --lt: 236px; height: min(100vh, 844px)"><i style="--k:0;--fx:.0007;--fw:.3764;--sx:0%;--sw:39.16%;background:#3A3A3C"></i><i style="--k:1;--fx:.3771;--fw:.3104;--sx:39.16%;--sw:32.3%;background:#6D6E71"></i><i style="--k:2;--fx:.6875;--fw:.2743;--sx:71.46%;--sw:28.54%;background:#A7A9AC"></i></div>
+<header class="in-nav" style="height: 68px; box-sizing: border-box; padding: 0 20px; display: flex; justify-content: flex-end; align-items: center; gap: 16px"><span style="font-size: 12px; color: #6D6E71"><b style="color: #1D1D1F">EN</b> / ES</span>
+<button type="button" aria-label="Open menu" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="1.5" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button>
+</header>
+<div style="position: relative; box-sizing: border-box; height: 776px; padding: 168px 20px 0; text-align: center">
+<h1 style="margin: 0"><button type="button" class="in-logo" onClick="{{replay}}" aria-label="MGB Homes by Luis Martinez Gallardo. Replay the intro" style="width: 230px"><img src="assets/c3eab8abb4d40941e384777aeca0b9cb.png" alt="" style="width: 100%; height: auto; display: block"></button></h1>
+<p class="disp" style="margin: 48px 0 0; font-size: 23px; line-height: 1.35; text-wrap: balance"><span class="w" style="--i:0">If</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">home</span> <span class="w" style="--i:3">is</span> <span class="w" style="--i:4">meant</span> <span class="w" style="--i:5">to</span> <span class="w" style="--i:6">be</span> <span class="w" style="--i:7">a</span> <span class="w" style="--i:8">refuge,</span> <span class="w" style="--i:9">every</span> <span class="w" style="--i:10">line,</span> <span class="w" style="--i:11">every</span> <span class="w" style="--i:12">window</span> <span class="w" style="--i:13">and</span> <span class="w" style="--i:14">every</span> <span class="w" style="--i:15">material</span> <span class="w" style="--i:16">has</span> <span class="w" style="--i:17">to</span> <span class="w" style="--i:18">earn</span> <span class="w" style="--i:19">its</span> <span class="w" style="--i:20">place</span> <span class="w" style="--i:21">in</span> <span class="w" style="--i:22">it.</span> <span class="gl"><span class="w" style="--i:23">So</span> <span class="w" style="--i:24">we</span> <span class="w" style="--i:25">draw</span> <span class="w" style="--i:26">and</span> <span class="w" style="--i:27">build</span> <span class="w" style="--i:28">each</span> <span class="w" style="--i:29">one</span> <span class="w" style="--i:30">as</span> <span class="w" style="--i:31">a</span> <span class="w" style="--i:32">single</span> <span class="w" style="--i:33">piece.</span></span></p>
+<div class="cv-cue" aria-hidden="true"><span><i></i></span></div>
+</div>
+<div class="in-late" style="padding: 0 20px 64px">
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #1D1D1F; padding-top: 14px; margin-bottom: 24px"><h2 class="disp" style="margin: 0; font-size: 20px">Our projects</h2></div>
+<a href="ProjectBentwater.dc.html" style="display: block"><img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="display: flex; justify-content: space-between; margin: 12px 0 32px; font-size: 13px"><b style="font-weight: 500">01 — Bentwater</b><span style="color: #6D6E71">2026</span></div></a>
+<a href="ProjectVailII.dc.html" style="display: block"><img src="assets/974e658e9001d4677ea90701ab942674.jpg" alt="Vail II — kitchen island and alder stair" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 13px"><b style="font-weight: 500">02 — Vail II</b><span style="color: #6D6E71">2026</span></div></a>
+</div>
+<div style="padding: 0 20px 72px">
+<div style="border-top: 1px solid #1D1D1F; padding-top: 14px; margin-bottom: 24px"><h2 class="disp" style="margin: 0; font-size: 20px">Homes for sale</h2></div>
+<a href="SaleVailII.dc.html" style="display: block"><img src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — exterior" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 5px; height: 5px; border-radius: 50%; background: #BFD62F"></i>Available</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px"><h3 class="disp" style="margin: 0; font-size: 24px">Vail II</h3><span style="font-size: 12px; color: #6D6E71">Price upon request</span></div>
+<p style="margin: 6px 0 40px; font-size: 13px; color: #6D6E71">4 bd · 3.5 ba · 2,936 sq ft · Lake views</p></a>
+<a href="SaleBentwater.dc.html" style="display: block"><img src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 5px; height: 5px; border-radius: 50%; background: #BFD62F"></i>Available</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px"><h3 class="disp" style="margin: 0; font-size: 24px">Bentwater</h3><span style="font-size: 12px; color: #6D6E71">Price upon request</span></div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #6D6E71">3 bd · 3.5 ba · 2,800 sq ft · Golf course views</p></a>
+</div>
+<footer style="background: #F5F4F1; color: #1D1D1F; font-size: 14px; line-height: 1.45; padding: 72px 20px 28px">
+<div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 32px; align-items: baseline">
+<div>MGB Custom Homes<br>Houston, Texas</div>
+<div><a href="Contact.dc.html" style="color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a><div style="margin-top: 10px; color: #6D6E71">[PHONE]</div></div>
+<a href="https://www.instagram.com/mgb.customhomes/" style="color: inherit; text-decoration: none">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=61591406476649" style="color: inherit; text-decoration: none">Facebook</a>
+</div>
+<div style="margin-top: 56px; font-size: 11px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2743}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: false }; }
+  renderVals() {
+    return {
+      off: this.state.off ? 'norun' : '',
+      replay: () => { this.setState({ off: true }); setTimeout(() => this.setState({ off: false }), 80); }
+    };
+  }
+}
+</script>
+</body>
+</html>

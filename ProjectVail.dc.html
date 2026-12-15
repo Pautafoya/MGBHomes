@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGB Custom Homes — Vail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4F1}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+
+/*FX*/
+@keyframes fxKen{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes fxRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+@keyframes fxClip{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxPar{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(0)}}
+@keyframes fxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-ken{animation:fxKen 3.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-line>span{display:block;animation:fxRise 1.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line:nth-child(2)>span{animation-delay:.1s}
+.fx-line:nth-child(3)>span{animation-delay:.2s}
+.fx-in{animation:fxFade 1s .7s cubic-bezier(.16,.8,.12,1) both}
+.fx-head{position:relative;z-index:40;background:transparent!important}
+.fx-over{position:absolute;top:0;left:0;right:0}
+.fx-over a,.fx-over span,.fx-over b{color:#FFFFFF!important;border-color:#FFFFFF!important}
+.fx-over span{opacity:.9}
+.fx-over nav{text-shadow:0 1px 12px rgba(0,0,0,.45)}
+nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0% 1px no-repeat;padding-bottom:3px;transition:background-size .55s cubic-bezier(.16,.8,.12,1)}
+nav a:hover{background-size:100% 1px;opacity:1}
+.fx-card{display:block;position:relative}
+.fx-card:hover{opacity:1}
+.fx-media{position:relative;overflow:hidden;background:#E4E2DD}
+.fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-media img{transform:scale(1.06)}
+.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
+.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+.fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-num{transform:translateY(-24px)}
+.fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
+.fx-btn::before{content:'';position:absolute;inset:0;background:#BFD62F;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,.8,.12,1);z-index:-1}
+.fx-btn:hover{color:#1D1D1F!important;opacity:1;border-color:#BFD62F!important}
+.fx-btn:hover::before{transform:none}
+.fx-marq{overflow:hidden;white-space:nowrap}
+.fx-marq>div{display:inline-flex;animation:fxMarq 70s linear infinite}
+.fx-marq:hover>div{animation-play-state:paused}
+.fx-marq span{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;font-size:104px;line-height:1.15;padding-right:56px}
+.fx-marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1D1D1F}
+.fx-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#BFD62F;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.fx-pn a{transition:transform .6s cubic-bezier(.16,.8,.12,1)}
+.fx-pn a:hover{opacity:1;transform:translateX(-10px)}
+.fx-pn a:last-child:hover{transform:translateX(10px)}
+.fx-pn .disp{transition:color .4s}
+.fx-pn a:hover .disp{color:#6D6E71}
+@supports (animation-timeline: view()){
+.fx-rev{animation:fxClip linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.fx-par{animation:fxPar linear both;animation-timeline:view();animation-range:entry 0% exit 0%}
+.fx-prog{animation:fxProg linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', sans-serif; color: #1D1D1F; background: #F5F4F1; min-height: 100vh">
+
+<div style="position: relative"><header class="fx-head fx-over">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px">
+<a href="Main.dc.html"><img src="assets/af3ca6cdc296f13ab53dad391cff3a34.png" alt="MGB Homes by Luis Martinez Gallardo" style="height: 64px; width: auto; display: block"></a>
+<nav style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap; font-size: 14px; letter-spacing: .04em">
+<a href="Projects.dc.html" style="border-bottom: 1px solid #1D1D1F; padding-bottom: 3px">Projects</a>
+<a href="ForSale.dc.html">Homes for Sale</a>
+<a href="About.dc.html">About</a>
+<a href="Contact.dc.html">Contact</a>
+<span style="color: #6D6E71; font-size: 13px"><b style="color: #1D1D1F">EN</b> / ES</span>
+</nav>
+</div>
+</header>
+
+<section style="position: relative; height: 900px; overflow: hidden; background: #2B2B2D">
+<img src="assets/1d9d53f6be42105375501e9db792279d.jpg" alt="Vail — double-height living room with fireplace wall and steel stair" class="fx-ken" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,22,.66) 0%, rgba(20,20,22,0) 26%, rgba(20,20,22,0) 50%, rgba(20,20,22,.7) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px 56px; color: #FFFFFF">
+<div class="eyebrow fx-in" style="color: #E8E6E1; margin-bottom: 16px">Project 03 · Montgomery, Texas · 2025</div>
+<h1 class="disp" style="margin: 0; font-size: 104px; line-height: .95"><span class="fx-line"><span>Vail</span></span></h1>
+</div>
+</div>
+</section>
+</div>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 72px 40px 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<a href="Projects.dc.html" style="grid-column: 1 / span 3; font-size: 13px; color: #6D6E71; letter-spacing: .04em; padding-top: 8px">← Projects</a>
+<p class="fx-in" style="grid-column: 4 / span 7; margin: 0; font-size: 24px; line-height: 1.5; color: #1D1D1F">Contemporary Scandinavian two-story home. <span style="color: #6D6E71">Double-height gabled great room, floor-to-ceiling faux-concrete volume with electric fireplace, stained knotty alder against black steel and leathered granite.</span></p>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 96px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid #1D1D1F">
+<div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Construction</div><div class="disp" style="font-size: 24px">2,535 sq ft</div></div>
+<div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Bedrooms</div><div class="disp" style="font-size: 24px">3</div></div>
+<div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Bathrooms</div><div class="disp" style="font-size: 24px">3.5</div></div>
+<div style="padding: 20px 24px 20px 0; border-bottom: 1px solid #E4E2DD"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 10px">Services</div><div class="disp" style="font-size: 24px">Design + Build</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: 24px">
+<div class="eyebrow" style="grid-column: 1 / span 3; color: #6D6E71; padding-top: 4px">Materials</div>
+<p style="grid-column: 4 / span 9; margin: 0; font-size: 17px; line-height: 1.7">Limewashed brick · Carbon steel · Fiber-cement siding · Knotty alder wood · Honed leather granite</p>
+</div>
+</section>
+
+<section style="padding: 0 12px 12px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
+<img class="fx-rev" src="assets/7a99e36b4620fb77aedbc415cac4d97a.jpg" alt="Vail — kitchen island in knotty alder with brass pendants" style="grid-column: 1 / span 5; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+<img class="fx-rev" src="assets/3973427f43d9f30a05232d54376ace3e.jpg" alt="Vail — kitchen and dining room with large windows to the trees" style="grid-column: 6 / span 7; width: 100%; height: 100%; object-fit: cover; display: block">
+</section>
+<div style="height: 108px"></div>
+
+
+<footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">
+<div style="max-width: 1360px; margin: 0 auto; padding: 128px 40px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: baseline">
+<div style="grid-column: 7 / span 2; grid-row: 1">MGB Custom Homes<br>Houston, Texas</div>
+<a href="Contact.dc.html" style="grid-column: 9 / span 2; grid-row: 1; color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a>
+<span style="grid-column: 11 / span 2; grid-row: 1; color: #6D6E71">[PHONE]</span>
+<div style="grid-column: 1 / span 6; grid-row: 2; font-size: 12px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
+<a href="https://www.instagram.com/mgb.customhomes/" style="grid-column: 7 / span 2; grid-row: 2; color: inherit; text-decoration: none">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=61591406476649" style="grid-column: 9 / span 2; grid-row: 2; color: inherit; text-decoration: none">Facebook</a>
+</div>
+</footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2566}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

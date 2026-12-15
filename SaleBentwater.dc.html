@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGB Custom Homes — Bentwater for sale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4F1}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+input,textarea{font:400 16px Inter,sans-serif;color:#1D1D1F;background:#FFFFFF;border:1px solid #CFCDC8;padding:14px 16px;width:100%;box-sizing:border-box}
+
+/*FX*/
+@keyframes fxKen{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes fxRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+@keyframes fxClip{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxPar{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(0)}}
+@keyframes fxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-ken{animation:fxKen 3.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-line>span{display:block;animation:fxRise 1.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line:nth-child(2)>span{animation-delay:.1s}
+.fx-line:nth-child(3)>span{animation-delay:.2s}
+.fx-in{animation:fxFade 1s .7s cubic-bezier(.16,.8,.12,1) both}
+.fx-head{position:relative;z-index:40;background:transparent!important}
+.fx-over{position:absolute;top:0;left:0;right:0}
+.fx-over a,.fx-over span,.fx-over b{color:#FFFFFF!important;border-color:#FFFFFF!important}
+.fx-over span{opacity:.85}
+nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0% 1px no-repeat;padding-bottom:3px;transition:background-size .55s cubic-bezier(.16,.8,.12,1)}
+nav a:hover{background-size:100% 1px;opacity:1}
+.fx-card{display:block;position:relative}
+.fx-card:hover{opacity:1}
+.fx-media{position:relative;overflow:hidden;background:#E4E2DD}
+.fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-media img{transform:scale(1.06)}
+.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
+.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+.fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-num{transform:translateY(-24px)}
+.fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
+.fx-btn::before{content:'';position:absolute;inset:0;background:#BFD62F;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,.8,.12,1);z-index:-1}
+.fx-btn:hover{color:#1D1D1F!important;opacity:1;border-color:#BFD62F!important}
+.fx-btn:hover::before{transform:none}
+.fx-marq{overflow:hidden;white-space:nowrap}
+.fx-marq>div{display:inline-flex;animation:fxMarq 70s linear infinite}
+.fx-marq:hover>div{animation-play-state:paused}
+.fx-marq span{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;font-size:104px;line-height:1.15;padding-right:56px}
+.fx-marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1D1D1F}
+.fx-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#BFD62F;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.fx-pn a{transition:transform .6s cubic-bezier(.16,.8,.12,1)}
+.fx-pn a:hover{opacity:1;transform:translateX(-10px)}
+.fx-pn a:last-child:hover{transform:translateX(10px)}
+.fx-pn .disp{transition:color .4s}
+.fx-pn a:hover .disp{color:#6D6E71}
+@supports (animation-timeline: view()){
+.fx-rev{animation:fxClip linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.fx-par{animation:fxPar linear both;animation-timeline:view();animation-range:entry 0% exit 0%}
+.fx-prog{animation:fxProg linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.ask label{display:block;font-size:12px;color:#4A4A4D;letter-spacing:.02em}
+.ask input,.ask select,.ask textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:400 15px Inter,sans-serif;color:#1D1D1F;background:#FFFFFF;border:1px solid #D4D2CC;border-radius:0;padding:12px}
+.ask input:focus,.ask select:focus,.ask textarea:focus{outline:none;border-color:#1D1D1F}
+</style>
+</helmet>
+<div style="font-family: 'Inter', sans-serif; color: #1D1D1F; background: #F5F4F1; min-height: 100vh">
+
+<header class="fx-head">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px">
+<a href="Main.dc.html"><img src="assets/c3eab8abb4d40941e384777aeca0b9cb.png" alt="MGB Homes by Luis Martinez Gallardo" style="height: 64px; width: auto; display: block"></a>
+<nav style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap; font-size: 14px; letter-spacing: .04em">
+<a href="Projects.dc.html">Projects</a>
+<a href="ForSale.dc.html" style="border-bottom: 1px solid #1D1D1F; padding-bottom: 3px">Homes for Sale</a>
+<a href="About.dc.html">About</a>
+<a href="Contact.dc.html">Contact</a>
+<span style="color: #6D6E71; font-size: 13px"><b style="color: #1D1D1F">EN</b> / ES</span>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 0"><a href="ForSale.dc.html" style="font-size: 13px; color: #6D6E71">← Homes for sale</a></section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div>
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 20px"><span style="display: inline-block; background: #1D1D1F; color: #FFFFFF; padding: 6px 10px; margin-right: 12px">Available</span>Montgomery, Texas</div>
+<h1 class="disp" style="margin: 0; font-size: 120px; line-height: .95"><span class="fx-line"><span>Bentwater</span></span></h1>
+</div>
+<div style="text-align: right">
+<div class="disp" style="font-size: 28px; margin-bottom: 16px">Price upon request</div>
+<a class="fx-btn" href="#ask" style="display: inline-block; background: #1D1D1F; color: #FFFFFF; padding: 18px 28px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase">Schedule a showing</a>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px">
+<div style="grid-column: 1 / span 8; overflow: hidden"><img class="fx-ken" src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 50%; display: block"></div>
+<div style="grid-column: 9 / span 4; display: grid; grid-template-rows: 1fr 1fr; gap: 16px">
+<img src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block">
+<div style="position: relative"><img src="assets/895f0d8f118fa891ff830d7805e6ff49.jpg" alt="Bentwater — alder floating shelves" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 16px; bottom: 16px; background: #FFFFFF; padding: 10px 14px; font-size: 13px; letter-spacing: .04em">View all photos</span></div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 0">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #1D1D1F; border-bottom: 1px solid #E4E2DD"><div style="padding: 20px 0"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px; font-size: 11px">Built</div><div class="disp" style="font-size: 22px">2,800 sq ft</div></div><div style="padding: 20px 0"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px; font-size: 11px">Lot</div><div class="disp" style="font-size: 22px">6,000 sq ft</div></div><div style="padding: 20px 0"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px; font-size: 11px">Bedrooms</div><div class="disp" style="font-size: 22px">3</div></div><div style="padding: 20px 0"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px; font-size: 11px">Bathrooms</div><div class="disp" style="font-size: 22px">3.5</div></div><div style="padding: 20px 0"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px; font-size: 11px">Year</div><div class="disp" style="font-size: 22px">2026</div></div></div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 80px 40px 120px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 6">
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 20px">The home</div>
+<p style="margin: 0 0 56px; font-size: 20px; line-height: 1.6; color: #3B3B3D">Warm contemporary two-story home. White polished stucco volumes under sloped rooflines, a double-height foyer with a custom steel staircase of wood treads beneath faux beams, and an open kitchen, dining, and living area of knotty alder millwork around a waterfall island in Taj Mahal quartzite.</p>
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px">Highlights</div>
+<ul style="list-style: none; margin: 0 0 48px; padding: 0; font-size: 16px; border-top: 1px solid #E4E2DD"><li style="padding: 14px 0; border-bottom: 1px solid #E4E2DD">Golf course views</li><li style="padding: 14px 0; border-bottom: 1px solid #E4E2DD">Garage loft</li><li style="padding: 14px 0; border-bottom: 1px solid #E4E2DD">Wooden deck back patio</li></ul>
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 8px">Community amenities</div>
+<ul style="list-style: none; margin: 0 0 48px; padding: 0; font-size: 16px; border-top: 1px solid #E4E2DD"><li style="padding: 14px 0; border-bottom: 1px solid #E4E2DD">Tennis courts</li><li style="padding: 14px 0; border-bottom: 1px solid #E4E2DD">Swimming pool</li></ul>
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 12px">Materials</div>
+<p style="margin: 0 0 48px; font-size: 16px; line-height: 1.7">White polished concrete stucco · Carbon steel · Fiber-cement siding</p>
+<a href="ProjectBentwater.dc.html" style="font-size: 14px; border-bottom: 1px solid #1D1D1F; padding-bottom: 4px">See how Bentwater was designed and built →</a>
+</div>
+<div id="ask" class="ask" style="grid-column: 8 / span 5; background: #FFFFFF; padding: 40px; position: sticky; top: 104px">
+<h2 class="disp" style="margin: 0 0 8px; font-size: 28px">Ask about Bentwater</h2>
+<p style="margin: 0 0 28px; font-size: 14px; color: #6D6E71">Price, showings and details. We reply the same day.</p>
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<label>First name<input type="text"></label>
+<label>Last name<input type="text"></label>
+<label>Email<input type="email"></label>
+<label>Phone<input type="tel"></label>
+</div>
+<label style="margin-top: 20px">I'd like to<select><option>Schedule a showing</option><option>Know the price</option><option>Ask a question</option></select></label>
+<label style="margin-top: 20px">Message<textarea rows="3">I'm interested in Bentwater.</textarea></label>
+<button type="button" class="fx-btn" onClick="{{send}}" style="margin-top: 28px; width: 100%; min-height: 56px; background: #1D1D1F; color: #FFFFFF; border: 0; font: 500 14px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Send</button>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 0; border-top: 1px solid #1D1D1F"><div class="disp" style="font-size: 22px; margin-bottom: 8px">Thank you.</div><p style="margin: 0 0 20px; font-size: 15px; color: #4A4A4D">We'll get back to you today about Bentwater.</p><button type="button" onClick="{{reset}}" style="background: none; border: 0; padding: 0; font: 400 14px Inter, sans-serif; border-bottom: 1px solid #1D1D1F; cursor: pointer">Send another message</button></div>
+</sc-if>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E4E2DD">
+<div style="max-width: 1360px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center">
+<div style="grid-column: 1 / span 4"><div class="eyebrow" style="color: #6D6E71; margin-bottom: 16px">Also for sale</div><h2 class="disp" style="margin: 0 0 12px; font-size: 44px">Vail II</h2><p style="margin: 0 0 28px; font-size: 15px; color: #6D6E71">Montgomery, Texas · 4 bd · 3.5 ba · 2,936 sq ft</p><a href="SaleVailII.dc.html" style="font-size: 14px; border-bottom: 1px solid #1D1D1F; padding-bottom: 4px">View home →</a></div>
+<a class="fx-card" href="SaleVailII.dc.html" style="grid-column: 6 / span 7; display: block"><div class="fx-media"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><span class="fx-badge">View</span></div></a>
+</div>
+</section>
+
+<footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">
+<div style="max-width: 1360px; margin: 0 auto; padding: 128px 40px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: baseline">
+<div style="grid-column: 7 / span 2; grid-row: 1">MGB Custom Homes<br>Houston, Texas</div>
+<a href="Contact.dc.html" style="grid-column: 9 / span 2; grid-row: 1; color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a>
+<span style="grid-column: 11 / span 2; grid-row: 1; color: #6D6E71">[PHONE]</span>
+<div style="grid-column: 1 / span 6; grid-row: 2; font-size: 12px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
+<a href="https://www.instagram.com/mgb.customhomes/" style="grid-column: 7 / span 2; grid-row: 2; color: inherit; text-decoration: none">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=61591406476649" style="grid-column: 9 / span 2; grid-row: 2; color: inherit; text-decoration: none">Facebook</a>
+</div>
+</footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3019}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() { return { form: !this.state.sent, sent: this.state.sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) }; }
+}
+</script>
+</body>
+</html>

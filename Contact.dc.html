@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGB Custom Homes — Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&amp;family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4F1}
+a{color:inherit;text-decoration:none}a:hover{opacity:.7}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+input,textarea,select{font:400 16px Inter,sans-serif;color:#1D1D1F;background:transparent;border:0;border-bottom:1px solid #8E8F92;padding:12px 0;width:100%;box-sizing:border-box;border-radius:0}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4A4A4D}
+
+/*FX*/
+@keyframes fxKen{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes fxRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fxFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+@keyframes fxClip{from{clip-path:inset(14% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxPar{from{transform:scale(1.14) translateY(-3%)}to{transform:scale(1) translateY(0)}}
+@keyframes fxProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fx-ken{animation:fxKen 3.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.fx-line>span{display:block;animation:fxRise 1.2s cubic-bezier(.16,.8,.12,1) both}
+.fx-line:nth-child(2)>span{animation-delay:.1s}
+.fx-line:nth-child(3)>span{animation-delay:.2s}
+.fx-in{animation:fxFade 1s .7s cubic-bezier(.16,.8,.12,1) both}
+.fx-head{position:relative;z-index:40;background:transparent!important}
+.fx-over{position:absolute;top:0;left:0;right:0}
+.fx-over a,.fx-over span,.fx-over b{color:#FFFFFF!important;border-color:#FFFFFF!important}
+.fx-over span{opacity:.85}
+nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0% 1px no-repeat;padding-bottom:3px;transition:background-size .55s cubic-bezier(.16,.8,.12,1)}
+nav a:hover{background-size:100% 1px;opacity:1}
+.fx-card{display:block;position:relative}
+.fx-card:hover{opacity:1}
+.fx-media{position:relative;overflow:hidden;background:#E4E2DD}
+.fx-media img{transition:transform 1.4s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-media img{transform:scale(1.06)}
+.fx-badge{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#BFD62F;color:#1D1D1F;display:flex;align-items:center;justify-content:center;font:500 12px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;transform:scale(0) rotate(-30deg);transition:transform .6s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
+.fx-card:hover .fx-badge{transform:scale(1) rotate(0)}
+.fx-num{position:absolute;left:24px;bottom:-.18em;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:200;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.9);pointer-events:none;transition:transform 1s cubic-bezier(.16,.8,.12,1)}
+.fx-card:hover .fx-num{transform:translateY(-24px)}
+.fx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-block;transition:color .45s}
+.fx-btn::before{content:'';position:absolute;inset:0;background:#BFD62F;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,.8,.12,1);z-index:-1}
+.fx-btn:hover{color:#1D1D1F!important;opacity:1;border-color:#BFD62F!important}
+.fx-btn:hover::before{transform:none}
+.fx-marq{overflow:hidden;white-space:nowrap}
+.fx-marq>div{display:inline-flex;animation:fxMarq 70s linear infinite}
+.fx-marq:hover>div{animation-play-state:paused}
+.fx-marq span{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;font-size:104px;line-height:1.15;padding-right:56px}
+.fx-marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #1D1D1F}
+.fx-prog{position:fixed;top:0;left:0;right:0;height:3px;background:#BFD62F;transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.fx-pn a{transition:transform .6s cubic-bezier(.16,.8,.12,1)}
+.fx-pn a:hover{opacity:1;transform:translateX(-10px)}
+.fx-pn a:last-child:hover{transform:translateX(10px)}
+.fx-pn .disp{transition:color .4s}
+.fx-pn a:hover .disp{color:#6D6E71}
+@supports (animation-timeline: view()){
+.fx-rev{animation:fxClip linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.fx-par{animation:fxPar linear both;animation-timeline:view();animation-range:entry 0% exit 0%}
+.fx-prog{animation:fxProg linear both;animation-timeline:scroll(root)}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', sans-serif; color: #1D1D1F; background: #F5F4F1; min-height: 100vh">
+
+<header class="fx-head">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px">
+<a href="Main.dc.html"><img src="assets/c3eab8abb4d40941e384777aeca0b9cb.png" alt="MGB Homes by Luis Martinez Gallardo" style="height: 64px; width: auto; display: block"></a>
+<nav style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap; font-size: 14px; letter-spacing: .04em">
+<a href="Projects.dc.html">Projects</a>
+<a href="ForSale.dc.html">Homes for Sale</a>
+<a href="About.dc.html">About</a>
+<a href="Contact.dc.html" style="border-bottom: 1px solid #1D1D1F; padding-bottom: 3px">Contact</a>
+<span style="color: #6D6E71; font-size: 13px"><b style="color: #1D1D1F">EN</b> / ES</span>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 80px">
+<div style="flex: 1 1 380px">
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 20px">Contact</div>
+<h1 class="disp" style="margin: 0 0 40px; font-size: 64px; line-height: 1.05"><span class="fx-line"><span>Let's talk about your home.</span></span></h1>
+<div style="display: grid; gap: 28px; font-size: 16px; line-height: 1.7">
+<div><div class="eyebrow" style="color: #6D6E71; margin-bottom: 6px">Email</div><a href="mailto:info@mgbcustomhomes.com" style="border-bottom: 1px solid #1D1D1F">info@mgbcustomhomes.com</a></div>
+<div><div class="eyebrow" style="color: #6D6E71; margin-bottom: 6px">Phone · WhatsApp</div>[PHONE]</div>
+<div><div class="eyebrow" style="color: #6D6E71; margin-bottom: 6px">Hours</div>Monday to Saturday, 7:00 am – 7:00 pm · Sunday closed</div>
+</div>
+</div>
+
+<div style="flex: 1 1 520px; background: #FFFFFF; padding: 56px">
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 24px">
+<label>First name<input type="text" autocomplete="given-name"></label>
+<label>Last name<input type="text" autocomplete="family-name"></label>
+<label>Email<input type="email" autocomplete="email"></label>
+<label>Phone<input type="tel" autocomplete="tel"></label>
+</div>
+<label style="margin-top: 32px">About<select><option>Building a custom home</option><option>A home for sale</option><option>Something else</option></select></label>
+<label style="margin-top: 32px">Message<textarea rows="5" placeholder="Tell us about your lot, timing or the home you have in mind."></textarea></label>
+<button type="button" onClick="{{send}}" style="margin-top: 40px; min-height: 56px; padding: 0 44px; background: #1D1D1F; color: #FFFFFF; border: 0; font: 500 14px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Send message</button>
+<p style="margin: 20px 0 0; font-size: 13px; color: #6D6E71">Messages go to info@mgbcustomhomes.com.</p>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 420px; display: flex; flex-direction: column; justify-content: center">
+<div class="eyebrow" style="color: #6D6E71; margin-bottom: 16px">Message sent</div>
+<h2 class="disp" style="margin: 0 0 16px; font-size: 36px">Thank you.</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.7; color: #4A4A4D">We'll get back to you within one business day.</p>
+<button type="button" onClick="{{reset}}" style="align-self: flex-start; min-height: 48px; padding: 0 24px; background: transparent; border: 1px solid #1D1D1F; font: 500 13px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Back to form</button>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 120px">
+<img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade among the pines" style="width: 100%; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 35%; display: block">
+</section>
+
+<footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">
+<div style="max-width: 1360px; margin: 0 auto; padding: 128px 40px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: baseline">
+<div style="grid-column: 7 / span 2; grid-row: 1">MGB Custom Homes<br>Houston, Texas</div>
+<a href="Contact.dc.html" style="grid-column: 9 / span 2; grid-row: 1; color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a>
+<span style="grid-column: 11 / span 2; grid-row: 1; color: #6D6E71">[PHONE]</span>
+<div style="grid-column: 1 / span 6; grid-row: 2; font-size: 12px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
+<a href="https://www.instagram.com/mgb.customhomes/" style="grid-column: 7 / span 2; grid-row: 2; color: inherit; text-decoration: none">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=61591406476649" style="grid-column: 9 / span 2; grid-row: 2; color: inherit; text-decoration: none">Facebook</a>
+</div>
+</footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2029}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() {
+    return {
+      form: !this.state.sent,
+      sent: this.state.sent,
+      send: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
