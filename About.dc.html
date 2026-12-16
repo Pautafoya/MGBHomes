@@ -69,8 +69,10 @@ nav a:hover{background-size:100% 1px;opacity:1}
 .pr1 .pr-n{font-size:20px;margin-bottom:12px;color:#A7A9AC}
 .pr1 .pr-step h3{color:#DAD9D5}
 .pr1 .pr-step p{color:#A7A9AC!important}
+.pr1 .pr-in{transform-origin:0 0;transition:scale .6s cubic-bezier(.16,.8,.12,1)}
 .pr1 .pr-n,.pr1 .pr-step h3,.pr1 .pr-step p{transition:color .45s ease}
 @media (hover:hover){
+.pr1 .pr-step:hover .pr-in{scale:1.06}
 .pr1 .pr-step:hover .pr-n{color:#BFD62F}
 .pr1 .pr-step:hover h3,.pr1 .pr-step:hover p{color:#FFFFFF!important}
 }
@@ -147,10 +149,10 @@ nav a:hover{background-size:100% 1px;opacity:1}
 <div class="eyebrow" style="color: #BFD62F; margin-bottom: 16px">Design + Build</div>
 <h2 class="disp" style="margin: 0 0 72px; font-size: 44px; line-height: 1.1">One team, start to finish</h2>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
-<div class="pr-step" style="--k:0"><div class="disp pr-n">01</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Design</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Site visit, program and the architectural plans.</p></div>
-<div class="pr-step" style="--k:1"><div class="disp pr-n">02</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Budget &amp; permits</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Materials, engineering and city approvals.</p></div>
-<div class="pr-step" style="--k:2"><div class="disp pr-n">03</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Build</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Construction led by the same team that drew it.</p></div>
-<div class="pr-step" style="--k:3"><div class="disp pr-n">04</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Keys</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Final walkthrough and handover of your home.</p></div>
+<div class="pr-step" style="--k:0"><div class="pr-in"><div class="disp pr-n">01</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Design</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Site visit, program and the architectural plans.</p></div></div>
+<div class="pr-step" style="--k:1"><div class="pr-in"><div class="disp pr-n">02</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Budget &amp; permits</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Materials, engineering and city approvals.</p></div></div>
+<div class="pr-step" style="--k:2"><div class="pr-in"><div class="disp pr-n">03</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Build</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Construction led by the same team that drew it.</p></div></div>
+<div class="pr-step" style="--k:3"><div class="pr-in"><div class="disp pr-n">04</div><h3 style="margin: 0 0 10px; font-size: 22px; font-weight: 500">Keys</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9C8C4">Final walkthrough and handover of your home.</p></div></div>
 </div>
 </div>
 </section>
