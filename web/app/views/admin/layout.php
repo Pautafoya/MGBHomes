@@ -1,6 +1,6 @@
 <?php
 /** @var string $content  @var string $title  @var string $section  @var array $user  @var ?string $flash  @var int $unread */
-$nav = ['properties' => 'Properties', 'team' => 'Team', 'settings' => 'Site settings', 'messages' => 'Messages', 'account' => 'Account'];
+$nav = ['properties' => 'Properties', 'team' => 'Team', 'settings' => 'Site settings', 'messages' => 'Messages', 'users' => 'Users', 'account' => 'Account'];
 ?>
 <!doctype html>
 <html lang="en">
