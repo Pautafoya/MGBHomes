@@ -29,6 +29,15 @@
       var docked = parseFloat(getComputedStyle(home).getPropertyValue('--dock-w'));
       if (wide && docked) logo.style.setProperty('--ls', (docked / wide).toFixed(4));
     };
+    // The opening text can be edited and is longer in Spanish: make it smaller until it clears the scroll line below it.
+    var fit = function () {
+      say.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(say).fontSize);
+      while (size > 15 && say.offsetTop + say.offsetHeight > cue.offsetTop - 28) {
+        size -= 0.5;
+        say.style.fontSize = size + 'px';
+      }
+    };
     var update = function () {
       frame = 0;
       var t = track.getBoundingClientRect();
@@ -47,8 +56,10 @@
     };
     var schedule = function () { if (!frame) frame = requestAnimationFrame(update); };
     document.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () { measure(); schedule(); });
+    window.addEventListener('resize', function () { measure(); fit(); schedule(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); // the real typeface is wider or narrower than the stand-in
     measure();
+    fit();
     update();
 
     // Clicking the logo plays the intro again.
