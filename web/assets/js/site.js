@@ -20,23 +20,35 @@
     var say = stage.querySelector('.cover__say');
     var cue = stage.querySelector('.cover__cue');
     var frame = 0;
+    // Browsers that tie animations to the scroll position do all of this in CSS; this script then only ends the intro.
+    var native = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0px 100px')) &&
+      window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    // how much the logo shrinks on its way to the header: a plain number, which CSS cannot work out from two lengths
+    var measure = function () {
+      var wide = logo.firstElementChild.offsetWidth;
+      var docked = parseFloat(getComputedStyle(home).getPropertyValue('--dock-w'));
+      if (wide && docked) logo.style.setProperty('--ls', (docked / wide).toFixed(4));
+    };
     var update = function () {
       frame = 0;
       var t = track.getBoundingClientRect();
       var s = stage.getBoundingClientRect();
       var span = t.height - s.height;
       var p = span > 0 ? Math.min(1, Math.max(0, (s.top - t.top) / span)) : 0; // 0 at the top, 1 when the cover is gone
-      var until = function (k) { return Math.min(1, p / k).toFixed(4); };
-      // each value is set on the one element that uses it, so a scroll frame restyles three elements, not the page
-      logo.style.setProperty('--q', until(0.6));
-      say.style.setProperty('--up', until(0.75));
-      say.style.setProperty('--out', Math.min(1, Math.max(0, (p - 0.5) / 0.25)).toFixed(4));
-      cue.style.setProperty('--cue', until(0.12));
+      if (!native) {
+        var until = function (k) { return Math.min(1, p / k).toFixed(4); };
+        // each value is set on the one element that uses it, so a scroll frame restyles three elements, not the page
+        logo.style.setProperty('--q', until(0.6));
+        say.style.setProperty('--up', until(0.75));
+        say.style.setProperty('--out', Math.min(1, Math.max(0, (p - 0.5) / 0.25)).toFixed(4));
+        cue.style.setProperty('--cue', until(0.12));
+      }
       if (p > 0.02) home.classList.add('is-skipped'); // scrolling ends the intro at once
     };
     var schedule = function () { if (!frame) frame = requestAnimationFrame(update); };
     document.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', function () { measure(); schedule(); });
+    measure();
     update();
 
     // Clicking the logo plays the intro again.
