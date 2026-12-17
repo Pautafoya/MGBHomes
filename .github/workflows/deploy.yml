@@ -1,0 +1,54 @@
+# Publica el sitio (carpeta web/) en Hostinger cada vez que cambia en main.
+#
+# Secretos del repositorio (Settings → Secrets and variables → Actions):
+#   FTP_SERVER    servidor FTP de Hostinger (hPanel → Archivos → Cuentas FTP)
+#   FTP_USERNAME  usuario FTP
+#   FTP_PASSWORD  contraseña FTP
+# Variable opcional (pestaña Variables):
+#   FTP_SERVER_DIR  carpeta del sitio vista desde la cuenta FTP; por defecto "public_html/"
+#
+# Solo se suben los archivos que cambiaron. Lo que el sitio crea en el servidor
+# (base de datos en storage/ y fotos subidas desde el dashboard) no se toca.
+name: Publicar en Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Avisar si faltan los datos de acceso
+        if: env.FTP_SERVER == ''
+        run: echo "::warning::Faltan los secretos FTP_SERVER, FTP_USERNAME y FTP_PASSWORD. No se publicó nada."
+
+      - uses: actions/checkout@v4
+        if: env.FTP_SERVER != ''
+
+      - name: Subir cambios por FTP
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          exclude: |
+            **/.DS_Store
+            storage/*.sqlite*
+            storage/secret.key
+            storage/*.log

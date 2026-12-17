@@ -51,9 +51,13 @@ Los mensajes siempre se guardan en *Messages* del dashboard y además se envían
 
 Todo lo que cambia está en dos lugares: `storage/mgb.sqlite` y la carpeta `uploads/`. Con copiar ambos se respalda o se muda el sitio completo.
 
-## Actualizar el código
+## Publicación automática
 
-Subir de nuevo `app/`, `assets/`, `index.php` y `.htaccess`. **No** sobrescribir `storage/` ni `uploads/` del servidor.
+Cada `git push` a `main` que cambie algo dentro de `web/` se publica solo en Hostinger (GitHub Actions, archivo `.github/workflows/deploy.yml`). Solo sube los archivos que cambiaron y nunca toca la base de datos ni las fotos subidas desde el dashboard.
+
+Se configura una sola vez en GitHub → *Settings → Secrets and variables → Actions* con tres secretos: `FTP_SERVER`, `FTP_USERNAME` y `FTP_PASSWORD` (los datos están en hPanel → *Archivos → Cuentas FTP*). Si la cuenta FTP no abre en la carpeta que contiene `public_html`, se añade la variable `FTP_SERVER_DIR` con la ruta correcta (por ejemplo `./` si abre directamente dentro de `public_html`).
+
+El avance de cada publicación se ve en la pestaña *Actions* del repositorio; desde ahí también se puede lanzar a mano (*Run workflow*).
 
 ## Probar en la computadora
 

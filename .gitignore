@@ -3,3 +3,4 @@
 web/storage/*.sqlite*
 web/storage/secret.key
 web/storage/*.log
+mgb-site-hostinger.zip
