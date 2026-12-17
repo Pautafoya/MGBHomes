@@ -37,6 +37,18 @@ jobs:
       - uses: actions/checkout@v4
         if: env.FTP_SERVER != ''
 
+      - name: Comprobar la conexión con el servidor
+        if: env.FTP_SERVER != ''
+        run: |
+          case "$FTP_SERVER" in
+            *://*|*/*|*" "*|*:*) echo "::error::FTP_SERVER debe ser solo el nombre o la IP del servidor, sin ftp://, sin diagonales, sin puerto y sin espacios."; exit 1;;
+          esac
+          getent hosts "$FTP_SERVER" > /dev/null || { echo "::error::El nombre del servidor FTP no existe en internet (revisa cómo está escrito FTP_SERVER)."; exit 1; }
+          for port in 21 22 65002; do
+            if timeout 8 bash -c "exec 3<>/dev/tcp/$FTP_SERVER/$port" 2>/dev/null; then echo "puerto $port: abierto"; else echo "puerto $port: sin respuesta"; fi
+          done
+          echo "saludo del puerto 21:"; timeout 8 bash -c "exec 3<>/dev/tcp/$FTP_SERVER/21; head -c 120 <&3" 2>/dev/null | head -2 || true
+
       - name: Subir cambios por FTP
         if: env.FTP_SERVER != ''
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
