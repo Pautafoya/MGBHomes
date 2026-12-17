@@ -42,8 +42,8 @@ iframe{display:block;border:0;transform-origin:0 0}
 </div>
 <script>
 var PAGES = [['Home', 'index.html'], ['Projects', 'Projects.dc.html'], ['Proyecto', 'ProjectBentwater.dc.html'], ['Homes for Sale', 'ForSale.dc.html'], ['Casa en venta', 'SaleVailII.dc.html'], ['About', 'About.dc.html'], ['Contact', 'Contact.dc.html']];
-var DEVICES = { v: ['Teléfono vertical', 390, 844], h: ['Teléfono horizontal', 844, 390], s: ['Teléfono chico', 360, 640], t: ['Tablet vertical', 820, 1180] };
-var VIEWS = [['Teléfono', ['v', 'h']], ['Teléfono chico', ['s']], ['Tablet', ['t']]];
+var DEVICES = { v: ['Teléfono', 390, 844], s: ['Teléfono chico', 360, 640], t: ['Tablet', 820, 1180] };
+var VIEWS = [['Teléfono', ['v']], ['Teléfono chico', ['s']], ['Tablet', ['t']]];
 var page = 0, view = 0;
 function el(tag, props, kids) { var e = document.createElement(tag); for (var k in props) e[k] = props[k]; (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
 function bar(id, items, get, set) {
