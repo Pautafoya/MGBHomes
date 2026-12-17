@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Spanish for the fixed texts of the public site: English text => Spanish text.
+ * Spanish for the fixed texts of the public site (/es pages): English text => Spanish text.
  * Texts the office edits (pages, properties, team) are translated in the dashboard.
  */
 return [
