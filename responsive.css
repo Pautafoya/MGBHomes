@@ -1,0 +1,280 @@
+/* MGB Custom Homes — responsive layer (phones and tablets, portrait and landscape).
+   The approved desktop design (1024px and up) is untouched: every rule lives in a media query.
+   Inline styles are the desktop source of truth, so the overrides here need !important.
+   Classes prefixed r- are hooks added to the markup; .mnav is the mobile menu. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mnav{display:none}
+
+@media (hover:none){
+a:not(.cv-cue):hover{opacity:1!important}
+a:not(.cv-cue):active{opacity:.6!important}
+.fx-card:hover .fx-media img{scale:1!important}
+.pr1 .pr-step:hover .pr-in{scale:1!important}
+}
+
+/* ───────────── Tablets and phones ───────────── */
+@media (max-width:1023px){
+:root{--gx:28px}
+body{-webkit-tap-highlight-color:rgba(29,29,31,.08)}
+html:has(.mnav[open]){overflow:hidden}
+
+/* header */
+.r-dnav{display:none!important}
+.r-wrap{padding-left:var(--gx)!important;padding-right:var(--gx)!important}
+.r-hd{padding-top:14px!important;padding-bottom:14px!important;min-height:76px;box-sizing:border-box;flex-wrap:nowrap!important}
+.r-logo{height:48px!important}
+
+/* menu button */
+.mnav{display:block}
+.mnav-b{list-style:none;position:fixed;top:16px;right:var(--gx);z-index:91;height:44px;padding:0 14px 0 16px;display:flex;align-items:center;gap:12px;box-sizing:border-box;cursor:pointer;font:500 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1D1D1F;background:rgba(245,244,241,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(29,29,31,.18);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mnav-b::-webkit-details-marker{display:none}
+.mnav-b::marker{content:''}
+.mnav-b:focus-visible{outline:2px solid #1D1D1F;outline-offset:3px}
+.mnav-b i{position:relative;display:block;width:18px;height:8px}
+.mnav-b i::before,.mnav-b i::after{content:'';position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .4s cubic-bezier(.16,.8,.12,1),top .4s cubic-bezier(.16,.8,.12,1)}
+.mnav-b i::before{top:0}
+.mnav-b i::after{top:6.5px}
+.mnav-c{display:none}
+.mnav[open] .mnav-o{display:none}
+.mnav[open] .mnav-c{display:inline}
+.mnav[open] .mnav-b{background:#F5F4F1;border-color:#1D1D1F;animation:none!important}
+.mnav[open] .mnav-b i::before{top:3.25px;transform:rotate(45deg)}
+.mnav[open] .mnav-b i::after{top:3.25px;transform:rotate(-45deg)}
+.home .mnav-b{top:20px}
+
+/* menu panel */
+@keyframes mnIn{from{opacity:0}to{opacity:1}}
+@keyframes mnUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mnav-p{position:fixed;inset:0;z-index:90;box-sizing:border-box;display:flex;flex-direction:column;padding:0 var(--gx) calc(24px + env(safe-area-inset-bottom,0px));background:#F5F4F1;color:#1D1D1F;font-family:'Inter',sans-serif;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:mnIn .35s ease both}
+.mnav-logo{flex:none;align-self:flex-start;display:block;box-sizing:border-box;height:76px;padding:14px 0}
+.mnav-logo img{display:block;height:48px;width:auto}
+.home .mnav-logo{height:84px;padding:18px 0}
+.mnav-l{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:8px 0 28px}
+.mnav-l a{display:flex;align-items:baseline;gap:18px;padding:clamp(12px,2.3vh,22px) 0;border-bottom:1px solid #D9D7D1;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.01em;font-size:clamp(26px,min(4.6vh,8.4vw),42px);line-height:1.1;animation:mnUp .7s calc(.06s + var(--i)*.05s) cubic-bezier(.16,.8,.12,1) both}
+.mnav-l a:first-child{border-top:1px solid #1D1D1F}
+.mnav-l a span{flex:none;min-width:22px;font:500 11px/1 'Inter',sans-serif;letter-spacing:.18em;color:#8A8B8E}
+.mnav-l a[aria-current]::after{content:'';flex:none;align-self:center;margin-left:auto;width:8px;height:8px;border-radius:50%;background:#BFD62F}
+.mnav-f{flex:none;display:grid;gap:14px;font-size:16px;line-height:1.4;animation:mnUp .7s .34s cubic-bezier(.16,.8,.12,1) both}
+.mnav-f .eyebrow{font-size:11px;color:#6D6E71;margin-bottom:2px}
+.mnav-f a{display:inline-block;padding:5px 0}
+.mnav-s{display:flex;align-items:center;gap:28px;margin-top:6px;padding-top:12px;border-top:1px solid #D9D7D1;font-size:14px}
+.mnav-s a{padding:8px 0}
+.mnav-s span{margin-left:auto;font-size:13px;color:#6D6E71}
+.mnav-s b{color:#1D1D1F}
+
+/* type scale: fluid between a phone and the desktop size */
+.r-f120{font-size:clamp(40px,11vw,120px)!important}
+.r-f104{font-size:clamp(38px,10.4vw,104px)!important}
+.r-f96{font-size:clamp(32px,9vw,96px)!important}
+.r-f72{font-size:clamp(33px,8.8vw,72px)!important}
+.r-f64{font-size:clamp(32px,8.2vw,64px)!important}
+.r-f48{font-size:clamp(30px,4.4vw,48px)!important}
+.r-f44{font-size:clamp(28px,3.9vw,44px)!important}
+.r-f36{font-size:clamp(24px,4.4vw,36px)!important}
+.r-f32{font-size:clamp(24px,3.9vw,32px)!important}
+.r-f28{font-size:clamp(22px,3.3vw,28px)!important}
+.r-f24{font-size:clamp(19px,2.9vw,24px)!important}
+.r-f22{font-size:clamp(18px,2.5vw,22px)!important}
+.r-f20{font-size:clamp(17px,2.4vw,20px)!important}
+.r-f17{font-size:16px!important}
+.r-g3 .r-f44{font-size:clamp(26px,3.4vw,44px)!important}
+
+/* vertical rhythm */
+.r-pt128{padding-top:clamp(64px,11vw,128px)!important}
+.r-pt120{padding-top:clamp(56px,10.4vw,120px)!important}
+.r-pt96{padding-top:clamp(48px,8.4vw,96px)!important}
+.r-pt88{padding-top:clamp(44px,7.6vw,88px)!important}
+.r-pt80{padding-top:clamp(44px,7vw,80px)!important}
+.r-pt72{padding-top:clamp(36px,6.2vw,72px)!important}
+.r-pt56{padding-top:clamp(32px,5vw,56px)!important}
+.r-pt40{padding-top:clamp(20px,3.6vw,40px)!important}
+.r-pb160{padding-bottom:clamp(72px,13.5vw,160px)!important}
+.r-pb140{padding-bottom:clamp(64px,12vw,140px)!important}
+.r-pb120{padding-bottom:clamp(56px,10.4vw,120px)!important}
+.r-pb96{padding-bottom:clamp(48px,8.4vw,96px)!important}
+.r-pb80{padding-bottom:clamp(44px,7vw,80px)!important}
+.r-pb64{padding-bottom:clamp(32px,5.6vw,64px)!important}
+.r-pb56{padding-bottom:clamp(32px,5vw,56px)!important}
+.r-pb48{padding-bottom:clamp(28px,4.2vw,48px)!important}
+.r-mb72{margin-bottom:clamp(36px,6vw,72px)!important}
+.r-mb56{margin-bottom:clamp(32px,5vw,56px)!important}
+.r-mb48{margin-bottom:clamp(28px,4.4vw,48px)!important}
+.r-mb40{margin-bottom:clamp(24px,3.6vw,40px)!important}
+.r-mt44{margin-top:clamp(24px,4vw,44px)!important}
+.r-mt96{margin-top:48px!important}
+.r-gap80{gap:clamp(40px,7vw,80px)!important}
+.r-gap32{gap:clamp(20px,3vw,32px)!important}
+.r-rg96{row-gap:clamp(44px,8vw,96px)!important}
+.r-rg72{row-gap:clamp(40px,6.4vw,72px)!important}
+.r-cg40{column-gap:24px!important}
+.r-sp{height:clamp(56px,10vw,120px)!important}
+.r-pad56{padding:36px!important}
+.r-pad40{padding:28px!important}
+.r-pad32{padding:24px!important}
+
+/* footer: three even columns */
+.r-ft{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:36px!important}
+.r-ft>*{grid-column:auto!important;grid-row:auto!important}
+
+/* home cover */
+.home{--dx:var(--gx)!important;--lf:112px;--ltf:16px}
+.cv-say{padding:0 var(--gx)!important}
+/* home: the listing rows need a wider text column */
+.fx-card.r-g12>.r-c10s3{grid-column:9 / span 4!important}
+.fx-card.r-g12>.r-c1s3{grid-column:1 / span 4!important}
+
+/* project page */
+.r-hero{height:min(900px,100vh,75vw)!important}
+.r-gal{padding:0 8px 8px!important;gap:8px!important}
+.r-gr{gap:8px!important}
+
+/* homes for sale */
+.r-gaf420{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+.r-gaf420 .r-g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:16px}
+.r-gaf420 .r-g4>:nth-child(n+3){border-top:1px solid #E4E2DD}
+
+/* listing page */
+.r-g5{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 20px!important}
+.r-g12>.r-c1s6{grid-column:1 / span 6!important}
+.r-g12>.ask{grid-column:7 / span 6!important}
+
+/* about */
+.r-g12.r-pt120.r-pb80{grid-template-columns:minmax(0,1fr)!important;row-gap:20px!important}
+.r-g12.r-pt120.r-pb80>*{grid-column:1 / -1!important}
+.r-gaf380{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px!important}
+.r-g3.r-gap40{gap:20px!important}
+.pr .r-g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:36px 24px!important}
+
+/* contact */
+.r-mt40{margin-top:32px!important}
+}
+@supports (height:100svh){
+@media (max-width:1023px){
+.r-hero{height:min(900px,100svh,75vw)!important}
+.mnav-l a{padding:clamp(12px,2.3svh,22px) 0;font-size:clamp(26px,min(4.6svh,8.4vw),42px)}
+}
+}
+
+/* home cover, portrait */
+@media (max-width:1023px) and (max-aspect-ratio:1/1){
+.home{--H:max(100vh,520px)!important;--lw:min(62vw,clamp(210px,30vh,400px))!important;--lt:calc(84px + clamp(16px,11vh,150px))!important;--gap:clamp(28px,6vh,72px)!important;--fs:clamp(20px,6.2vw,38px)!important}
+}
+@supports (height:100svh){
+@media (max-width:1023px) and (max-aspect-ratio:1/1){
+.home{--H:max(100svh,520px)!important;--lw:min(62vw,clamp(210px,30svh,400px))!important;--lt:calc(84px + clamp(16px,11svh,150px))!important;--gap:clamp(28px,6svh,72px)!important}
+}
+}
+
+/* ───────────── Phones held sideways (short viewports) ───────────── */
+@media (max-width:1023px) and (max-height:520px) and (orientation:landscape){
+.r-hd{min-height:64px;padding-top:10px!important;padding-bottom:10px!important}
+.r-logo{height:44px!important}
+.mnav-b{top:10px}
+.home .mnav-b{top:20px}
+.home{--H:max(100vh,300px)!important;--lw:clamp(130px,40vh,220px)!important;--lt:clamp(40px,14vh,84px)!important;--gap:clamp(14px,5vh,32px)!important;--fs:clamp(16px,6vh,24px)!important}
+.cv-cue{height:56px!important;bottom:10px!important}
+.r-f120,.r-f104{font-size:clamp(40px,15vh,64px)!important}
+.r-f96{font-size:clamp(36px,13vh,56px)!important}
+.r-f72,.r-f64{font-size:clamp(32px,11vh,48px)!important}
+.r-pt120,.r-pt128{padding-top:48px!important}
+.r-pb120,.r-pb140,.r-pb160{padding-bottom:56px!important}
+.r-stk{position:static!important}
+.mnav-p{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:64px auto;align-content:start;column-gap:48px;padding-bottom:16px}
+.mnav-logo,.home .mnav-logo{grid-column:1 / -1;height:64px;padding:10px 0}
+.mnav-logo img{height:44px}
+.mnav-l{justify-content:flex-start;padding:0}
+.mnav-l a{padding:clamp(7px,2.5vh,12px) 0;font-size:clamp(20px,6.6vh,28px)}
+.mnav-f{align-self:start;gap:8px;font-size:15px}
+}
+@supports (height:100svh){
+@media (max-width:1023px) and (max-height:520px) and (orientation:landscape){
+.home{--H:max(100svh,300px)!important;--lw:clamp(130px,40svh,220px)!important;--lt:clamp(40px,14svh,84px)!important;--gap:clamp(14px,5svh,32px)!important;--fs:clamp(16px,6svh,24px)!important}
+.mnav-l a{padding:clamp(7px,2.5svh,12px) 0;font-size:clamp(20px,6.6svh,28px)}
+}
+}
+/* a sticky form taller than the screen would trap the scroll */
+@media (max-width:1023px) and (max-height:760px){.r-stk{position:static!important}}
+
+/* ───────────── Phones ───────────── */
+@media (max-width:699px){
+:root{--gx:20px}
+
+/* every 12-column composition becomes one column, in reading order */
+.r-g12{grid-template-columns:minmax(0,1fr)!important;row-gap:24px!important}
+.r-g12>*{grid-column:1 / -1!important;grid-row:auto!important}
+
+/* home */
+.r-g12.r-rg72{row-gap:40px!important}
+.r-mt96{margin-top:0!important}
+.fx-card.r-g12{row-gap:22px!important}
+.fx-card.r-g12>.r-c10s3,.fx-card.r-g12>.r-c1s3{grid-column:1 / -1!important}
+.fx-card.r-g12 dl{margin-top:24px!important}
+
+/* footer: two columns, legal line last */
+.r-ft{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:26px!important}
+.r-ft>*{grid-column:auto!important}
+.r-ft>:nth-child(2){grid-column:1 / -1!important;order:2}
+.r-ft>:nth-child(3){order:1}
+.r-ft>:nth-child(n+5){order:3}
+.r-ft>:nth-child(4){grid-column:1 / -1!important;order:9;padding-top:22px;border-top:1px solid #D9D7D1}
+.r-ft>a{padding:4px 0;justify-self:start}
+
+/* projects index */
+.r-g2.r-rg96{grid-template-columns:minmax(0,1fr)!important}
+
+/* project page */
+a.r-c1s3{justify-self:start;padding:10px 0!important;margin-bottom:-8px}
+.r-specs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.r-specs>:last-child:nth-child(odd){grid-column:1 / -1}
+.r-specs>*{padding-right:12px!important}
+.r-gal{padding:0 4px 4px!important;gap:4px!important}
+.r-gr{gap:4px!important;flex-wrap:wrap}
+.r-gr>*{flex-basis:100%!important}
+.r-gr>:first-child:nth-last-child(3)~*{flex-basis:0%!important}
+
+/* homes for sale */
+.r-gaf420{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+.r-pad32{padding:22px 20px 24px!important}
+
+/* listing page */
+section.r-pt40>a{display:inline-block;padding:10px 0}
+.r-tar{text-align:left!important;flex:1 1 100%}
+.r-tar .fx-btn{display:block!important;text-align:center}
+.r-g12.r-wrap:has(>.r-mos2){row-gap:6px!important;padding-left:6px!important;padding-right:6px!important}
+.r-mos2{grid-template-rows:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
+.r-mos2>img{height:auto!important;aspect-ratio:3 / 2}
+.r-mos2>div{aspect-ratio:3 / 2}
+.r-mos2 span{right:8px!important;bottom:8px!important;padding:8px 10px!important;font-size:12px!important}
+.r-g5{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.r-g5>:last-child:nth-child(odd){grid-column:1 / -1}
+.r-g12:has(>.ask){row-gap:48px!important}
+.r-g12>.r-c1s6,.r-g12>.ask{grid-column:1 / -1!important}
+.r-stk{position:static!important}
+.r-pad40{padding:24px 20px 28px!important}
+.r-pt80.r-pb80>a.fx-card.r-c6s7{order:-1}
+
+/* about */
+.r-g12>img.r-c4s9{order:-1}
+.ct{columns:2;column-gap:20px;font-size:14px!important;line-height:2!important}
+.r-gaf380{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+.r-g3.r-gap40{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px 12px!important}
+.r-g3.r-gap40>:first-child{grid-column:1 / -1}
+.pr .r-g4{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+
+/* contact */
+.r-pad56{padding:28px 20px 32px!important}
+.r-btn-w{width:100%}
+}
+@media (max-width:479px){
+.ask .r-g2{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:359px){:root{--gx:16px}}
+
+/* phones upright: the project cover shows the whole photograph instead of a cropped slice */
+@media (max-width:699px) and (orientation:portrait){
+.r-hero{height:auto!important;display:flex;flex-direction:column;padding-top:76px}
+.r-hero>img{position:static!important;width:100%!important;height:auto!important;animation:mnIn 1.2s ease both!important}
+.r-hero>div:not(.r-hero-t){display:none}
+.r-hero-t{position:static!important}
+.r-hero-t .r-wrap{padding-top:24px!important;padding-bottom:30px!important}
+}

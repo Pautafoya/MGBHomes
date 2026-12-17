@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>MGB Custom Homes — Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F4F1">
+<link rel="stylesheet" href="./responsive.css">
+<script src="./responsive.js" defer></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -87,11 +91,11 @@ nav a:hover{background-size:100% 2px;opacity:1}
 .w{animation:inWord .8s calc(2.75s + var(--i)*.028s) cubic-bezier(.16,.8,.12,1) both}
 .in-late{animation:inShow .9s 2.9s linear both}
 /*COVER*/
-.home{--H:900px;--P:calc(var(--H) - 84px);--D:var(--P);--lw:min(440px,70vw);--lt:210px;--gap:80px;--fs:40px;--dx:calc(max(0px,(100% - 1360px)/2) + 40px);--q:0;--g:0;--s:0;--c:0}
+.home{--H:900px;--P:calc(var(--H) - var(--hh,84px));--D:var(--P);--lw:min(440px,70vw);--lt:210px;--gap:80px;--fs:40px;--dx:calc(max(0px,(100% - 1360px)/2) + 40px);--q:0;--g:0;--s:0;--c:0}
 @media (min-aspect-ratio:1/1){.home{--H:max(100vh,560px);--lw:min(clamp(280px,50vh,440px),70vw);--lt:calc(84px + clamp(20px,14vh,130px));--gap:clamp(32px,8vh,80px);--fs:clamp(26px,4.4vh,40px)}}
 .cv-track{position:relative;height:calc(var(--H) + var(--D))}
 .cv-stage{position:sticky;top:0;height:var(--H)}
-.cv-logo{position:absolute;z-index:41;margin:0;left:calc((50% - var(--lw)/2)*(1 - var(--q)) + var(--dx)*var(--q));top:calc(var(--lt)*(1 - var(--q)) + 10px*var(--q));width:calc(var(--lw)*(1 - var(--q)) + 136px*var(--q))}
+.cv-logo{position:absolute;z-index:41;margin:0;left:calc((50% - var(--lw)/2)*(1 - var(--q)) + var(--dx)*var(--q));top:calc(var(--lt)*(1 - var(--q)) + var(--ltf,10px)*var(--q));width:calc(var(--lw)*(1 - var(--q)) + var(--lf,136px)*var(--q))}
 .cv-say{position:absolute;left:0;right:0;top:calc(var(--lt) + var(--lw)*.4708 + var(--gap));margin:0 auto;padding:0 40px;max-width:1260px;box-sizing:border-box;text-align:center;font-size:var(--fs);line-height:1.3;letter-spacing:-.01em;text-wrap:balance;opacity:calc(1 - var(--s));transform:translateY(calc((110px - var(--lt) - var(--lw)*.4708 - var(--gap))*var(--g)))}
 .cv-next{position:relative;z-index:2;background:#F5F4F1;margin-top:calc(-1*var(--D));margin-bottom:calc(var(--D) - var(--P))}
 .cv-cue{position:absolute;left:50%;bottom:24px;width:44px;height:72px;margin-left:-22px;opacity:calc(1 - var(--c))}
@@ -124,13 +128,31 @@ footer a:hover{background-size:100% 2px;opacity:1}
 </style>
 </helmet>
 <div class="home {{off}}" style="position: relative; display: flow-root; font-family: 'Inter', sans-serif; color: #1D1D1F; background: #F5F4F1; min-height: 100vh">
+<details class="mnav">
+<summary class="mnav-b in-nav" aria-label="Menu"><span class="mnav-o">Menu</span><span class="mnav-c">Close</span><i aria-hidden="true"></i></summary>
+<div class="mnav-p">
+<a class="mnav-logo" href="Main.dc.html"><img src="assets/c3eab8abb4d40941e384777aeca0b9cb.png" alt="MGB Custom Homes — Home"></a>
+<div class="mnav-l" role="navigation" aria-label="Site">
+<a href="Main.dc.html" aria-current="page" style="--i:0"><span>01</span>Home</a>
+<a href="Projects.dc.html" style="--i:1"><span>02</span>Projects</a>
+<a href="ForSale.dc.html" style="--i:2"><span>03</span>Homes for Sale</a>
+<a href="About.dc.html" style="--i:3"><span>04</span>About</a>
+<a href="Contact.dc.html" style="--i:4"><span>05</span>Contact</a>
+</div>
+<div class="mnav-f">
+<div><div class="eyebrow">Call us</div><a href="tel:+19362631239">(936) 263-1239</a></div>
+<div><div class="eyebrow">Write us</div><a href="mailto:info@mgbcustomhomes.com">info@mgbcustomhomes.com</a></div>
+<div class="mnav-s"><a href="https://www.instagram.com/mgb.customhomes/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61591406476649">Facebook</a><span><b>EN</b> / ES</span></div>
+</div>
+</div>
+</details>
 <div class="intro" aria-hidden="true"><i style="--k:0;--fx:.0007;--fw:.3764;--sx:0%;--sw:39.16%;background:#3A3A3C"></i><i style="--k:1;--fx:.3771;--fw:.3104;--sx:39.16%;--sw:32.3%;background:#6D6E71"></i><i style="--k:2;--fx:.6875;--fw:.2743;--sx:71.46%;--sw:28.54%;background:#A7A9AC"></i></div>
 
 <div class="cv-track">
 <div class="cv-stage">
 <header class="fx-head">
-<div style="max-width: 1360px; margin: 0 auto; height: 84px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: flex-end">
-<nav class="in-nav" style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap; font-size: 14px; letter-spacing: .04em">
+<div class="r-wrap" style="max-width: 1360px; margin: 0 auto; height: 84px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: flex-end">
+<nav class="in-nav r-gap36 r-dnav" style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap; font-size: 14px; letter-spacing: .04em">
 <a href="Projects.dc.html">Projects</a>
 <a href="ForSale.dc.html">Homes for Sale</a>
 <a href="About.dc.html">About</a>
@@ -147,61 +169,61 @@ footer a:hover{background-size:100% 2px;opacity:1}
 </div>
 
 <div class="cv-next">
-<section class="cv-sec" style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 140px">
-<div class="in-late" style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #1D1D1F; padding-top: 20px; margin-bottom: 48px; flex-wrap: wrap; gap: 12px">
-<h2 class="disp" style="margin: 0; font-size: 32px">Our projects</h2>
+<section class="cv-sec r-wrap r-pt40 r-pb140" style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 140px">
+<div class="in-late r-mb48" style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #1D1D1F; padding-top: 20px; margin-bottom: 48px; flex-wrap: wrap; gap: 12px">
+<h2 class="disp r-f32" style="margin: 0; font-size: 32px">Our projects</h2>
 </div>
-<div class="in-late" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 72px">
-<a class="fx-card" href="ProjectVailII.dc.html" style="grid-column: 1 / span 7; display: block">
+<div class="in-late r-g12 r-rg72" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 72px">
+<a class="fx-card r-c1s7" href="ProjectVailII.dc.html" style="grid-column: 1 / span 7; display: block">
 <div class="fx-media"><img src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">01 — Vail II</b></span><span style="color: #6D6E71">Montgomery, TX · 2026</span></div>
 </a>
-<a class="fx-card" href="ProjectBentwater.dc.html" style="grid-column: 8 / span 5; align-self: end; display: block">
+<a class="fx-card r-c8s5" href="ProjectBentwater.dc.html" style="grid-column: 8 / span 5; align-self: end; display: block">
 <div class="fx-media"><img src="assets/e718b803f4a46a830f36f8a2c1c04e04.jpg" alt="Bentwater — front facade" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">02 — Bentwater</b></span><span style="color: #6D6E71">Montgomery, TX · 2026</span></div>
 </a>
-<a class="fx-card" href="ProjectWoodHarbour.dc.html" style="grid-column: 1 / span 5; display: block">
+<a class="fx-card r-c1s5" href="ProjectWoodHarbour.dc.html" style="grid-column: 1 / span 5; display: block">
 <div class="fx-media"><img src="assets/123e1c0cfcaf83c5b62a9aad3bd6070a.jpg" alt="Wood Harbour — front facade at dusk" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">03 — Wood Harbour</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
 </a>
-<a class="fx-card" href="ProjectVail.dc.html" style="grid-column: 6 / span 7; margin-top: 96px; display: block">
+<a class="fx-card r-c6s7 r-mt96" href="ProjectVail.dc.html" style="grid-column: 6 / span 7; margin-top: 96px; display: block">
 <div class="fx-media"><img src="assets/gallery/vail-exterior-1.jpg" alt="Vail — gabled brick facade among the pines" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
 <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 14px"><span><b style="font-weight: 500">04 — Vail</b></span><span style="color: #6D6E71">Montgomery, TX · 2025</span></div>
 </a>
 </div>
 </section>
 
-<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 160px">
-<div style="border-top: 1px solid #1D1D1F; padding-top: 20px; margin-bottom: 48px"><h2 class="disp" style="margin: 0; font-size: 32px">Homes for sale</h2></div>
-<a class="fx-card" href="SaleVailII.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
-<div class="fx-media" style="grid-column: 1 / span 8; grid-row: 1"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — exterior" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
-<div style="grid-column: 10 / span 3; grid-row: 1">
+<section class="r-wrap r-pb160" style="max-width: 1360px; margin: 0 auto; padding: 0 40px 160px">
+<div class="r-mb48" style="border-top: 1px solid #1D1D1F; padding-top: 20px; margin-bottom: 48px"><h2 class="disp r-f32" style="margin: 0; font-size: 32px">Homes for sale</h2></div>
+<a class="fx-card r-g12" href="SaleVailII.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
+<div class="fx-media r-c1s8" style="grid-column: 1 / span 8; grid-row: 1"><img class="fx-par" src="assets/d21302355fd0c462ec3e3578a564f5ff.jpg" alt="Vail II — exterior" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
+<div class="r-c10s3" style="grid-column: 10 / span 3; grid-row: 1">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 6px; height: 6px; border-radius: 50%; background: #BFD62F"></i>Available</div>
-<h3 class="disp" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Vail II</h3>
+<h3 class="disp r-f44" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Vail II</h3>
 <div style="font-size: 15px; color: #6D6E71">Montgomery, Texas</div>
-<dl style="margin: 44px 0 0; border-top: 1px solid #1D1D1F; font-size: 14px"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bedrooms</dt><dd style="margin: 0">4</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bathrooms</dt><dd style="margin: 0">3.5</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Built</dt><dd style="margin: 0">2,936 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Lot</dt><dd style="margin: 0">8,068 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Views</dt><dd style="margin: 0">Lake</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Price</dt><dd style="margin: 0">Upon request</dd></div></dl>
+<dl class="r-mt44" style="margin: 44px 0 0; border-top: 1px solid #1D1D1F; font-size: 14px"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bedrooms</dt><dd style="margin: 0">4</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bathrooms</dt><dd style="margin: 0">3.5</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Built</dt><dd style="margin: 0">2,936 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Lot</dt><dd style="margin: 0">8,068 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Views</dt><dd style="margin: 0">Lake</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Price</dt><dd style="margin: 0">Upon request</dd></div></dl>
 </div>
 </a>
-<div style="height: 120px"></div>
-<a class="fx-card" href="SaleBentwater.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
-<div class="fx-media" style="grid-column: 5 / span 8; grid-row: 1"><img class="fx-par" src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
-<div style="grid-column: 1 / span 3; grid-row: 1">
+<div class="r-sp" style="height: 120px"></div>
+<a class="fx-card r-g12" href="SaleBentwater.dc.html" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
+<div class="fx-media r-c5s8" style="grid-column: 5 / span 8; grid-row: 1"><img class="fx-par" src="assets/4c8aa5547a71105b878ed0f5b65c2248.jpg" alt="Bentwater — rear facade and wooden deck" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block"></div>
+<div class="r-c1s3" style="grid-column: 1 / span 3; grid-row: 1">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #6D6E71"><i style="width: 6px; height: 6px; border-radius: 50%; background: #BFD62F"></i>Available</div>
-<h3 class="disp" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Bentwater</h3>
+<h3 class="disp r-f44" style="margin: 22px 0 8px; font-size: 44px; line-height: 1">Bentwater</h3>
 <div style="font-size: 15px; color: #6D6E71">Montgomery, Texas</div>
-<dl style="margin: 44px 0 0; border-top: 1px solid #1D1D1F; font-size: 14px"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bedrooms</dt><dd style="margin: 0">3</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bathrooms</dt><dd style="margin: 0">3.5</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Built</dt><dd style="margin: 0">2,800 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Lot</dt><dd style="margin: 0">6,000 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Views</dt><dd style="margin: 0">Golf course</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Price</dt><dd style="margin: 0">Upon request</dd></div></dl>
+<dl class="r-mt44" style="margin: 44px 0 0; border-top: 1px solid #1D1D1F; font-size: 14px"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bedrooms</dt><dd style="margin: 0">3</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Bathrooms</dt><dd style="margin: 0">3.5</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Built</dt><dd style="margin: 0">2,800 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Lot</dt><dd style="margin: 0">6,000 sq ft</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Views</dt><dd style="margin: 0">Golf course</dd></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid #D9D7D1"><dt style="color: #6D6E71">Price</dt><dd style="margin: 0">Upon request</dd></div></dl>
 </div>
 </a>
 </section>
 
 <footer style="background: #F5F4F1; color: #1D1D1F; font-size: 16px; line-height: 1.4">
-<div style="max-width: 1360px; margin: 0 auto; padding: 128px 40px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: baseline">
-<div style="grid-column: 7 / span 2; grid-row: 1">MGB Custom Homes<br>Houston, Texas</div>
-<a href="Contact.dc.html" style="grid-column: 9 / span 2; grid-row: 1; color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a>
-<a href="tel:+19362631239" style="grid-column: 11 / span 2; grid-row: 1; justify-self: start; white-space: nowrap; color: inherit; text-decoration: none">(936) 263-1239</a>
-<div style="grid-column: 1 / span 6; grid-row: 2; font-size: 12px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
-<a href="https://www.instagram.com/mgb.customhomes/" style="grid-column: 7 / span 2; grid-row: 2; color: inherit; text-decoration: none">Instagram</a>
-<a href="https://www.facebook.com/profile.php?id=61591406476649" style="grid-column: 9 / span 2; grid-row: 2; color: inherit; text-decoration: none">Facebook</a>
+<div class="r-wrap r-pt128 r-g12 r-rg56 r-ft" style="max-width: 1360px; margin: 0 auto; padding: 128px 40px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: baseline">
+<div class="r-c7s2" style="grid-column: 7 / span 2; grid-row: 1">MGB Custom Homes<br>Houston, Texas</div>
+<a class="r-c9s2" href="Contact.dc.html" style="grid-column: 9 / span 2; grid-row: 1; color: inherit; text-decoration: none">info@<br>mgbcustomhomes.com</a>
+<a class="r-c11s2" href="tel:+19362631239" style="grid-column: 11 / span 2; grid-row: 1; justify-self: start; white-space: nowrap; color: inherit; text-decoration: none">(936) 263-1239</a>
+<div class="r-c1s6" style="grid-column: 1 / span 6; grid-row: 2; font-size: 12px; letter-spacing: .02em; color: #6D6E71">© 2026 MGB Custom Homes</div>
+<a class="r-c7s2" href="https://www.instagram.com/mgb.customhomes/" style="grid-column: 7 / span 2; grid-row: 2; color: inherit; text-decoration: none">Instagram</a>
+<a class="r-c9s2" href="https://www.facebook.com/profile.php?id=61591406476649" style="grid-column: 9 / span 2; grid-row: 2; color: inherit; text-decoration: none">Facebook</a>
 </div>
 </footer>
 </div></div>

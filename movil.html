@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGB Custom Homes — Vista móvil</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#E9E7E1;color:#1D1D1F}
+header{position:sticky;top:0;z-index:5;background:#F5F4F1;border-bottom:1px solid #D9D7D1;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.02em}
+h1 span{color:#6D6E71;font-weight:400}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px Inter,sans-serif;color:#1D1D1F;background:transparent;border:1px solid #CFCDC8;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#1D1D1F;border-color:#1D1D1F;color:#fff}
+button:focus-visible{outline:2px solid #BFD62F;outline-offset:2px}
+.tip{margin-left:auto;font-size:13px;color:#6D6E71}
+.tip a{color:#1D1D1F}
+main{display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:28px 24px 48px;overflow-x:auto}
+figure{margin:0;flex:none}
+figcaption{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6D6E71;margin-bottom:10px}
+.dev{background:#1D1D1F;padding:10px;border-radius:30px;box-shadow:0 18px 50px rgba(29,29,31,.22)}
+.dev div{overflow:hidden;border-radius:21px;background:#F5F4F1}
+iframe{display:block;border:0;transform-origin:0 0}
+.only{display:none;max-width:520px;margin:0 auto;padding:40px 24px;font-size:16px;line-height:1.6}
+.only a{display:block;padding:14px 0;border-bottom:1px solid #CFCDC8;color:#1D1D1F;text-decoration:none}
+@media (max-width:760px){header .bar,header .tip,main{display:none}.only{display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>MGB Custom Homes <span>· vista móvil</span></h1>
+<div class="bar" id="pages" role="group" aria-label="Página"></div>
+<div class="bar" id="views" role="group" aria-label="Dispositivo"></div>
+<div class="tip">También puedes abrir <a id="direct" href="index.html">la página</a> directo en tu celular.</div>
+</header>
+<main id="stage"></main>
+<div class="only">
+<p>Ya estás en un celular: abre el sitio directamente, es la versión móvil real.</p>
+<div id="list"></div>
+</div>
+<script>
+var PAGES = [['Home', 'index.html'], ['Projects', 'Projects.dc.html'], ['Proyecto', 'ProjectBentwater.dc.html'], ['Homes for Sale', 'ForSale.dc.html'], ['Casa en venta', 'SaleVailII.dc.html'], ['About', 'About.dc.html'], ['Contact', 'Contact.dc.html']];
+var DEVICES = { v: ['Teléfono vertical', 390, 844], h: ['Teléfono horizontal', 844, 390], s: ['Teléfono chico', 360, 640], t: ['Tablet vertical', 820, 1180] };
+var VIEWS = [['Teléfono', ['v', 'h']], ['Teléfono chico', ['s']], ['Tablet', ['t']]];
+var page = 0, view = 0;
+function el(tag, props, kids) { var e = document.createElement(tag); for (var k in props) e[k] = props[k]; (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
+function bar(id, items, get, set) {
+  var box = document.getElementById(id); box.textContent = '';
+  items.forEach(function (it, i) {
+    var b = el('button', { type: 'button', textContent: it[0] });
+    b.setAttribute('aria-pressed', String(i === get()));
+    b.onclick = function () { set(i); draw(); };
+    box.appendChild(b);
+  });
+}
+function draw() {
+  bar('pages', PAGES, function () { return page; }, function (i) { page = i; });
+  bar('views', VIEWS, function () { return view; }, function (i) { view = i; });
+  document.getElementById('direct').href = PAGES[page][1];
+  var stage = document.getElementById('stage'); stage.textContent = '';
+  var ids = VIEWS[view][1];
+  var room = Math.max(360, window.innerHeight - 190);
+  var tallest = Math.max.apply(null, ids.map(function (id) { return DEVICES[id][2]; }));
+  var k = Math.min(1, room / tallest);
+  ids.forEach(function (id) {
+    var d = DEVICES[id], w = d[1], h = d[2];
+    var frame = el('iframe', { src: PAGES[page][1], title: d[0], width: w, height: h });
+    frame.style.transform = 'scale(' + k + ')';
+    var screen = el('div', {}, [frame]); screen.style.width = w * k + 'px'; screen.style.height = h * k + 'px';
+    stage.appendChild(el('figure', {}, [el('figcaption', { textContent: d[0] + ' · ' + w + ' × ' + h }), el('div', { className: 'dev' }, [screen])]));
+  });
+}
+var list = document.getElementById('list');
+PAGES.forEach(function (p) { list.appendChild(el('a', { href: p[1], textContent: p[0] + ' →' })); });
+var timer; window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>
