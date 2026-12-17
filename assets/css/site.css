@@ -60,6 +60,13 @@ a:hover{opacity:.7}
 .site-nav a{padding-bottom:3px;background:linear-gradient(var(--green),var(--green)) 0 100%/0% 2px no-repeat;transition:background-size .55s var(--ease)}
 .site-nav a:hover{background-size:100% 2px;opacity:1}
 .site-nav a[aria-current]{border-bottom:2px solid var(--green)}
+/* language switch: current language dark, the other one a quiet link */
+.lang{font-size:13px;color:var(--gray);white-space:nowrap}
+.lang b{font-weight:700;color:var(--ink)}
+.site-nav .lang a{padding:8px 2px;background:none}
+.lang a:hover{color:var(--ink);opacity:1}
+.site-head--over .lang,.site-head--over .lang a:hover{color:rgba(255,255,255,.78)}
+.site-head--over .lang b{color:#fff}
 /* over a photograph: white logo and links */
 .site-head--over{position:absolute;inset:0 0 auto}
 .site-head--over .site-nav{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
@@ -415,6 +422,9 @@ html:has(.mnav[open]){overflow:hidden}
 .mnav__contact a{display:inline-block;padding:5px 0}
 .mnav__social{display:flex;gap:28px;margin-top:6px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
 .mnav__social a{padding:8px 0}
+.mnav__social{align-items:center}
+.mnav__social .lang{margin-left:auto;font-size:14px}
+.mnav__social .lang a{padding:8px 4px}
 
 /* type and rhythm, fluid between a phone and the desktop size */
 .page-title{font-size:clamp(40px,11vw,120px)}
@@ -607,3 +617,11 @@ html:has(.mnav[open]){overflow:hidden}
 }
 @media (max-width:479px){.ask__pair{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:359px){:root{--gx:16px}}
+
+/* 15 · page-to-page transition: a short cross-fade instead of a white flash */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s var(--ease) both}
+::view-transition-new(root){animation:vt-in .32s var(--ease) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

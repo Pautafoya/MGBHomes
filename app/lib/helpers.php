@@ -30,6 +30,33 @@ function url(string $path = ''): string
     return base_path() . '/' . ltrim($path, '/');
 }
 
+/** Language of the page being served: 'en' or 'es'. Spanish pages live under /es. */
+function lang(?string $set = null): string
+{
+    static $lang = 'en';
+    return $set === null ? $lang : $lang = $set;
+}
+
+/**
+ * Text of the site's interface in the page language. %s placeholders are filled in order.
+ * A "context|" prefix tells apart words that translate differently, e.g. t('form|About').
+ */
+function t(string $text, string|int ...$args): string
+{
+    static $es = null;
+    if (lang() === 'es') {
+        $es ??= require APP_DIR . '/lang/es.php';
+    }
+    $text = $es[$text] ?? preg_replace('/^[a-z]+\|/', '', $text);
+    return $args ? vsprintf($text, $args) : $text;
+}
+
+/** Link to a public page, kept in the visitor's language. */
+function page(string $path = '', ?string $lang = null): string
+{
+    return url((($lang ?? lang()) === 'es' ? 'es/' : '') . ltrim($path, '/'));
+}
+
 function absolute_url(string $path = ''): string
 {
     $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
@@ -43,9 +70,10 @@ function asset(string $path): string
     return url('assets/' . $path) . (is_file($file) ? '?v=' . filemtime($file) : '');
 }
 
-function redirect(string $path): never
+/** Redirect after a form. $path is relative to the site, or a ready-made link when $isUrl is set. */
+function redirect(string $path, bool $isUrl = false): never
 {
-    header('Location: ' . url($path), true, 303);
+    header('Location: ' . ($isUrl ? $path : url($path)), true, 303);
     exit;
 }
 
@@ -68,7 +96,7 @@ function render(string $name, array $data = [], string $layout = 'layout'): void
 function not_found(): never
 {
     http_response_code(404);
-    render('404', ['title' => 'Page not found', 'nav' => '']);
+    render('404', ['title' => t('Page not found'), 'nav' => '']);
     exit;
 }
 

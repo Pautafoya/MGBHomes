@@ -132,7 +132,8 @@
     function figure(src) {
       const el = document.createElement('figure');
       el.className = 'photo is-busy';
-      el.innerHTML = '<img alt=""><button type="button" class="photo__del" aria-label="Delete photo">✕</button><input class="photo__alt" placeholder="Describe the photo" aria-label="Photo description">';
+      el.innerHTML = '<img alt=""><button type="button" class="photo__del" aria-label="Delete photo">✕</button><input class="photo__alt" placeholder="Describe the photo" aria-label="Photo description">'
+        + '<div class="photo__picks sale-only"><button type="button" data-pick="feature" title="Use on the Home page row">Home</button><button type="button" data-pick="mosaic" title="Use beside the cover on the listing">Listing</button></div>';
       el.querySelector('img').src = src;
       return el;
     }
@@ -175,6 +176,26 @@
       event.preventDefault();
       grid.classList.remove('is-over');
       upload(event.dataTransfer.files);
+    });
+
+    // Where a photo is used on the site: Home page row, listing mosaic.
+    grid.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-pick]');
+      const el = button?.closest('.photo[data-id]');
+      if (!el) return;
+      const body = new FormData();
+      body.append('use', button.dataset.pick);
+      try {
+        const picks = await send(`${grid.dataset.base}/${el.dataset.id}/pick`, body);
+        $$('.photo[data-id]', grid).forEach((photo) => {
+          const id = Number(photo.dataset.id);
+          photo.classList.toggle('is-feature', id === picks.feature);
+          photo.classList.toggle('is-mosaic', picks.mosaic.includes(id));
+        });
+        toast('Saved');
+      } catch (error) {
+        toast(error.message, true);
+      }
     });
 
     grid.addEventListener('click', async (event) => {

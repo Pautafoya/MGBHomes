@@ -8,7 +8,8 @@ $form = function (?array $m) {
 <label class="member__photo"><?php if (!empty($m['photo'])): ?><img src="<?= e(image_url('site', $m['photo']['file'], 's')) ?>" alt="" style="object-position:<?= e($m['focus']) ?>"><?php else: ?><span>+ Photo</span><?php endif ?><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" hidden data-preview></label>
 <div class="member__fields">
 <label>Name<input class="in" name="name" value="<?= e($m['name'] ?? '') ?>" required placeholder="Luis *M*artinez Gallardo"></label>
-<label>Role<input class="in" name="role" value="<?= e($m['role'] ?? '') ?>" placeholder="Lead designer · Lead builder"></label>
+<div class="pair"><label>Role<input class="in" name="role" value="<?= e($m['role'] ?? '') ?>" placeholder="Lead designer · Lead builder"></label>
+<label>Role <span class="tag">ES</span><input class="in" name="role_es" lang="es" value="<?= e($m['role_es'] ?? '') ?>" placeholder="Diseñador principal"></label></div>
 <label>Photo focus<input class="in" name="focus" value="<?= e($m['focus'] ?? '50% 30%') ?>" pattern="\d{1,3}% \d{1,3}%"><span class="hint">Horizontal and vertical point kept in view, e.g. 50% 30%.</span></label>
 </div>
 <div class="member__actions"><button class="btn<?= $m ? '' : ' p' ?>" type="submit"><?= $m ? 'Save' : 'Add member' ?></button></div>

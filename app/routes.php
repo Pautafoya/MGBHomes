@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 route('GET', '/', function () {
     render('home', [
-        'title' => 'Custom homes, designed and built as one piece',
+        'title' => t('Custom homes, designed and built as one piece'),
         'nav' => 'home',
         'bodyClass' => 'home',
         'featured' => properties('published = 1 AND in_projects = 1 AND featured = 1'),
@@ -14,7 +14,7 @@ route('GET', '/', function () {
 });
 
 route('GET', '/projects', function () {
-    render('projects', ['title' => 'Our projects', 'nav' => 'projects', 'projects' => properties('published = 1 AND in_projects = 1')]);
+    render('projects', ['title' => t('Our projects'), 'nav' => 'projects', 'projects' => properties('published = 1 AND in_projects = 1')]);
 });
 
 route('GET', '/projects/{slug}', function (string $slug) {
@@ -35,7 +35,7 @@ route('GET', '/projects/{slug}', function (string $slug) {
 
 route('GET', '/homes-for-sale', function () {
     render('sale-list', [
-        'title' => 'Homes for sale',
+        'title' => t('Homes for sale'),
         'nav' => 'sale',
         'homes' => properties("published = 1 AND for_sale = 1 AND sale_status != 'soon'"),
         'soon' => properties("published = 1 AND for_sale = 1 AND sale_status = 'soon'"),
@@ -51,11 +51,11 @@ $listing = function (string $slug) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = receive_message($p);
         if ($error === null) {
-            redirect("homes-for-sale/$slug?sent=1#ask");
+            redirect(page("homes-for-sale/$slug?sent=1#ask"), true);
         }
     }
     render('sale', [
-        'title' => $p['name'] . ' — for sale',
+        'title' => t('%s — for sale', $p['name']),
         'description' => trim($p['tagline'] . ' ' . $p['concept']) ?: null,
         'ogImage' => $p['cover'] ? absolute_url("uploads/p/{$p['id']}/{$p['cover']['file']}-m.jpg") : null,
         'nav' => 'sale',
@@ -70,7 +70,7 @@ route('GET', '/homes-for-sale/{slug}', $listing);
 route('POST', '/homes-for-sale/{slug}', $listing);
 
 route('GET', '/about', function () {
-    render('about', ['title' => 'About', 'nav' => 'about']);
+    render('about', ['title' => t('About'), 'nav' => 'about']);
 });
 
 $contact = function () {
@@ -78,10 +78,10 @@ $contact = function () {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = receive_message(null);
         if ($error === null) {
-            redirect('contact?sent=1#form');
+            redirect(page('contact?sent=1#form'), true);
         }
     }
-    render('contact', ['title' => 'Contact', 'nav' => 'contact', 'sent' => isset($_GET['sent']), 'error' => $error]);
+    render('contact', ['title' => t('Contact'), 'nav' => 'contact', 'sent' => isset($_GET['sent']), 'error' => $error]);
 };
 route('GET', '/contact', $contact);
 route('POST', '/contact', $contact);
@@ -99,7 +99,7 @@ route('GET', '/sitemap.xml', function () {
     }
     echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
     foreach ($paths as $path) {
-        echo '<url><loc>' . e(absolute_url($path)) . '</loc></url>';
+        echo '<url><loc>' . e(absolute_url($path)) . '</loc></url><url><loc>' . e(absolute_url('es/' . $path)) . '</loc></url>';
     }
     echo '</urlset>';
 });
