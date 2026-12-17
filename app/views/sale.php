@@ -28,8 +28,16 @@ $labels = ['concept' => 'The home', 'highlights' => 'Highlights', 'amenities' =>
 <?php if (count($mosaic) > 2): ?>
 <div class="mosaic__side">
 <div><?= photo($mosaic[1], '(max-width: 699px) 50vw, 33vw', ['loading' => 'eager']) ?></div>
-<a href="<?= e($allPhotos) ?>"><?= photo($mosaic[2], '(max-width: 699px) 50vw, 33vw', ['loading' => 'eager']) ?><span class="mosaic__all"><?= e(t('View all photos')) ?></span></a>
+<a href="<?= e($allPhotos) ?>" data-lightbox><?= photo($mosaic[2], '(max-width: 699px) 50vw, 33vw', ['loading' => 'eager']) ?><span class="mosaic__all"><?= e(t('View all photos')) ?></span></a>
 </div>
+<?php /* full-screen viewer, opened by "View all photos"; without JavaScript the link goes to the gallery */ ?>
+<dialog class="lightbox" tabindex="-1" aria-label="<?= e(t('Photos')) ?>" data-photos="<?= e(json_encode(array_map('photo_source', $photos), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?>">
+<figure class="lightbox__stage"><img alt="" decoding="async"></figure>
+<p class="lightbox__count" aria-live="polite"></p>
+<button class="lightbox__btn lightbox__close" type="button" data-close aria-label="<?= e(t('Close')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button class="lightbox__btn lightbox__prev" type="button" data-step="-1" aria-label="<?= e(t('Previous photo')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button class="lightbox__btn lightbox__next" type="button" data-step="1" aria-label="<?= e(t('Next photo')) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+</dialog>
 <?php endif ?>
 </section>
 <?php endif ?>

@@ -50,4 +50,53 @@
       });
     }
   }
+
+  // Photo viewer: "View all photos" opens every photo of the home full screen, one at a time.
+  var box = document.querySelector('dialog.lightbox');
+  var openers = document.querySelectorAll('[data-lightbox]');
+  if (box && box.showModal && openers.length) {
+    var photos = JSON.parse(box.dataset.photos || '[]');
+    var img = box.querySelector('img');
+    var count = box.querySelector('.lightbox__count');
+    var at = 0;
+    var show = function (i) {
+      at = (i + photos.length) % photos.length; // past the last photo comes the first
+      var ph = photos[at];
+      img.classList.add('is-loading');
+      img.sizes = '100vw';
+      img.srcset = ph.srcset;
+      img.src = ph.src;
+      img.alt = ph.alt;
+      img.width = ph.w;
+      img.height = ph.h;
+      count.textContent = (at + 1) + ' / ' + photos.length;
+      new Image().src = photos[(at + 1) % photos.length].src; // have the next one ready
+    };
+    var shown = function () { img.classList.remove('is-loading'); };
+    img.addEventListener('load', shown);
+    img.addEventListener('error', shown);
+    if (photos.length) {
+      openers.forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(0); box.showModal(); box.focus(); });
+      });
+      box.addEventListener('click', function (e) {
+        var step = e.target.closest('[data-step]');
+        if (step) show(at + Number(step.dataset.step));
+        else if (e.target.closest('[data-close]') || !e.target.closest('img')) box.close(); // the X, or the dark area
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+      });
+      // on a phone, swipe sideways
+      var startX = null;
+      box.addEventListener('touchstart', function (e) { startX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+      });
+    }
+  }
 })();
