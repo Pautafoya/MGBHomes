@@ -181,3 +181,11 @@ p.sale-only{display:block;margin-top:6px}
 .photo__picks button:hover{border-color:#1D1D1F;color:#1D1D1F}
 .is-feature [data-pick=feature],.is-mosaic [data-pick=mosaic]{border-color:#BFD62F;background:#BFD62F;color:#1D1D1F;font-weight:600}
 @media (max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+/* password field with a show / hide button */
+.pw{position:relative;display:block;margin-top:8px}
+.pw .in{margin-top:0;padding-right:46px}
+.pw__eye{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:100%;padding:0;border:0;border-radius:0 6px 6px 0;background:none;color:#8E8F92;cursor:pointer}
+.pw__eye:hover,.pw__eye[aria-pressed=true]{color:#1D1D1F}
+.pw__eye:focus-visible{outline:2px solid #BFD62F;outline-offset:-2px}
+.pw__eye[aria-pressed=true] .pw__slash{display:none}
