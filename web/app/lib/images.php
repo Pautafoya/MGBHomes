@@ -124,6 +124,24 @@ function photo(array $photo, string $sizes = '100vw', array $attrs = [], ?string
     return picture('p/' . $photo['property_id'], $photo, $alt ?? $photo['alt'], $sizes, $attrs);
 }
 
+/** What the full-screen viewer needs to draw a property photo: address, sizes and description. */
+function photo_source(array $photo): array
+{
+    $dir = 'p/' . $photo['property_id'];
+    $srcset = [];
+    foreach (IMAGE_SIZES as $label => $max) {
+        $w = min($max, (int) $photo['width']);
+        $srcset[$w] = image_url($dir, $photo['file'], $label) . " {$w}w";
+    }
+    return [
+        'src' => image_url($dir, $photo['file'], 'l'),
+        'srcset' => implode(', ', $srcset),
+        'alt' => (string) $photo['alt'],
+        'w' => (int) $photo['width'],
+        'h' => (int) $photo['height'],
+    ];
+}
+
 /**
  * Arrange photos in the gallery rows of the approved design. Rows hold 2, 3, 1, 2, 2, 3
  * photos and then repeat; each row spans the full width and its photos share one height,
