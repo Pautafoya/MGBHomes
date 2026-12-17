@@ -115,6 +115,7 @@ html:has(.mnav[open]){overflow:hidden}
 /* footer: three even columns */
 .r-ft{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:36px!important}
 .r-ft>*{grid-column:auto!important;grid-row:auto!important}
+.r-ft>:nth-child(4){order:9;grid-column:1 / -1!important}
 
 /* home cover */
 .home{--dx:var(--gx)!important;--lf:112px;--ltf:16px}
@@ -210,14 +211,16 @@ html:has(.mnav[open]){overflow:hidden}
 .fx-card.r-g12>.r-c10s3,.fx-card.r-g12>.r-c1s3{grid-column:1 / -1!important}
 .fx-card.r-g12 dl{margin-top:24px!important}
 
-/* footer: two columns, legal line last */
-.r-ft{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:26px!important}
-.r-ft>*{grid-column:auto!important}
-.r-ft>:nth-child(2){grid-column:1 / -1!important;order:2}
-.r-ft>:nth-child(3){order:1}
-.r-ft>:nth-child(n+5){order:3}
-.r-ft>:nth-child(4){grid-column:1 / -1!important;order:9;padding-top:22px;border-top:1px solid #D9D7D1}
-.r-ft>a{padding:4px 0;justify-self:start}
+/* footer: one calm block. Contact first, then a quiet line with address and social links */
+.r-ft{grid-template-columns:minmax(0,1fr) auto!important;column-gap:20px!important;row-gap:0!important;align-items:start!important;padding-top:56px!important;padding-bottom:28px!important}
+.r-ft::before{content:'';grid-column:1 / -1;grid-row:3;border-top:1px solid #D9D7D1;margin:26px 0 22px}
+.r-ft>:nth-child(3){grid-column:1 / -1!important;grid-row:1!important;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:300;font-size:26px;line-height:1.2;letter-spacing:-.01em;padding:4px 0}
+.r-ft>:nth-child(2){grid-column:1 / -1!important;grid-row:2!important;justify-self:start;padding:8px 0 4px}
+.r-ft>:nth-child(2) br{display:none}
+.r-ft>:nth-child(1){grid-column:1!important;grid-row:4 / span 2!important;font-size:14px;line-height:1.6;color:#6D6E71}
+.r-ft>:nth-child(5){grid-column:2!important;grid-row:4!important;justify-self:end;font-size:14px;line-height:1.6}
+.r-ft>:nth-child(6){grid-column:2!important;grid-row:5!important;justify-self:end;font-size:14px;line-height:1.6}
+.r-ft>:nth-child(4){grid-column:1 / -1!important;grid-row:6!important;margin-top:28px}
 
 /* projects index */
 .r-g2.r-rg96{grid-template-columns:minmax(0,1fr)!important}
