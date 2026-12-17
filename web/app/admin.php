@@ -33,6 +33,10 @@ function property_from_post(): array
         'materials' => json_encode(lines(post('materials')), JSON_UNESCAPED_UNICODE),
         'highlights' => json_encode(lines(post('highlights')), JSON_UNESCAPED_UNICODE),
         'amenities' => json_encode(lines(post('amenities')), JSON_UNESCAPED_UNICODE),
+        'tagline_es' => post('tagline_es'), 'concept_es' => post('concept_es'), 'views_es' => post('views_es'),
+        'materials_es' => json_encode(lines(post('materials_es')), JSON_UNESCAPED_UNICODE),
+        'highlights_es' => json_encode(lines(post('highlights_es')), JSON_UNESCAPED_UNICODE),
+        'amenities_es' => json_encode(lines(post('amenities_es')), JSON_UNESCAPED_UNICODE),
         'video_url' => post('video_url'),
         'sections' => json_encode($sections),
         'published' => (int) isset($_POST['published']),
@@ -151,7 +155,8 @@ route('GET', '/admin/properties/new', function () {
     require_login();
     $blank = hydrate_property(['id' => 0, 'slug' => '', 'name' => '', 'city' => '', 'state' => 'Texas', 'year' => date('Y'), 'services' => SERVICES[0], 'tagline' => '', 'concept' => '',
         'sqft' => '', 'lot_sqft' => '', 'beds' => '', 'baths' => '', 'views' => '', 'materials' => '[]', 'highlights' => '[]', 'amenities' => '[]', 'video_url' => '', 'sections' => '{}',
-        'published' => 0, 'in_projects' => 1, 'featured' => 0, 'for_sale' => 0, 'sale_status' => 'available', 'price' => '', 'price_on_request' => 1]);
+        'published' => 0, 'in_projects' => 1, 'featured' => 0, 'for_sale' => 0, 'sale_status' => 'available', 'price' => '', 'price_on_request' => 1,
+        'tagline_es' => '', 'concept_es' => '', 'views_es' => '', 'materials_es' => '[]', 'highlights_es' => '[]', 'amenities_es' => '[]', 'pick_feature' => null, 'pick_mosaic' => '[]']);
     admin_render('property', ['section' => 'properties', 'title' => 'New property', 'p' => $blank, 'photos' => []]);
 });
 
@@ -216,6 +221,25 @@ route('POST', '/admin/photos/{id}/delete', function (string $id) {
     json_out(['ok' => true]);
 });
 
+// Choose where a photo is used: "feature" is the Home page row (one photo),
+// "mosaic" the two side photos at the top of the listing. Posting it again undoes it.
+route('POST', '/admin/photos/{id}/pick', function (string $id) {
+    admin_post();
+    $photo = row('SELECT * FROM photos WHERE id = ?', [(int) $id]) ?? json_out(['error' => 'Photo not found.'], 404);
+    $p = property_by_id((int) $photo['property_id']);
+    $feature = $p['pick_feature'];
+    $mosaic = array_values(array_intersect($p['pick_mosaic'], array_column(photos_of($p['id']), 'id')));
+    if (post('use') === 'feature') {
+        $feature = $feature === $photo['id'] ? null : $photo['id'];
+    } elseif (post('use') === 'mosaic') {
+        $mosaic = in_array($photo['id'], $mosaic, true)
+            ? array_values(array_diff($mosaic, [$photo['id']]))
+            : array_slice([...$mosaic, $photo['id']], -2); // a third pick replaces the oldest
+    }
+    update('properties', $p['id'], ['pick_feature' => $feature, 'pick_mosaic' => json_encode($mosaic)]);
+    json_out(['feature' => $feature, 'mosaic' => $mosaic]);
+});
+
 route('POST', '/admin/photos/{id}/alt', function (string $id) {
     admin_post();
     q('UPDATE photos SET alt = ? WHERE id = ?', [mb_substr(post('alt'), 0, 200), (int) $id]);
@@ -237,7 +261,7 @@ route('POST', '/admin/team/order', function () {
 $saveMember = function (string $id = '0') {
     admin_post();
     $member = $id ? (row('SELECT * FROM team WHERE id = ?', [(int) $id]) ?? not_found()) : null;
-    $data = ['name' => post('name') ?: 'New member', 'role' => post('role'), 'focus' => preg_match('/^\d{1,3}% \d{1,3}%$/', post('focus')) ? post('focus') : '50% 30%'];
+    $data = ['name' => post('name') ?: 'New member', 'role' => post('role'), 'role_es' => post('role_es'), 'focus' => preg_match('/^\d{1,3}% \d{1,3}%$/', post('focus')) ? post('focus') : '50% 30%'];
     try {
         if ($image = uploaded_image('photo', 'site')) {
             $old = json_decode($member['photo'] ?? '', true);
@@ -327,6 +351,9 @@ route('POST', '/admin/settings', function () {
             foreach ($fields as $key => [, $type]) {
                 if ($type !== 'image') {
                     save_setting($key, str_replace("\r", '', post($key)));
+                    if (in_array($key, TRANSLATED_SETTINGS, true)) {
+                        save_setting($key . '_es', str_replace("\r", '', post($key . '_es')));
+                    }
                 } elseif ($image = uploaded_image($key, 'site')) {
                     if ($old = setting_image($key)) {
                         image_delete('site', $old['file']);

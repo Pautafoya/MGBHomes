@@ -18,12 +18,34 @@ const SALE_STATUS = ['available' => 'Available', 'contract' => 'Under contract',
 
 const SERVICES = ['Design + Build', 'Build only', 'Design only'];
 
+/** Property texts that have a Spanish version, stored in a column with the same name plus "_es". */
+const TRANSLATED_FIELDS = ['tagline', 'concept', 'views', 'materials', 'highlights', 'amenities'];
+
+/** Site texts (settings) that have a Spanish version, stored under the same key plus "_es". */
+const TRANSLATED_SETTINGS = ['hours', 'home_opening', 'home_opening_accent', 'projects_intro', 'sale_intro', 'soon_intro', 'contact_title',
+    'about_eyebrow', 'about_title', 'about_lead', 'philosophy_lead', 'philosophy_body', 'founder_eyebrow', 'founder_bio', 'founder_stats',
+    'process_title', 'process_steps'];
+
+/** On Spanish pages, put the Spanish text in place of the English one wherever it was filled in. */
+function localize(array $row, array $fields): array
+{
+    if (lang() === 'es') {
+        foreach ($fields as $field) {
+            if (!empty($row[$field . '_es'])) {
+                $row[$field] = $row[$field . '_es'];
+            }
+        }
+    }
+    return $row;
+}
+
 /** Decode the JSON columns of a property and attach its cover. */
 function hydrate_property(array $p): array
 {
-    foreach (['materials', 'highlights', 'amenities'] as $list) {
+    foreach (['materials', 'highlights', 'amenities', 'materials_es', 'highlights_es', 'amenities_es', 'pick_mosaic'] as $list) {
         $p[$list] = json_decode($p[$list], true) ?: [];
     }
+    $p = localize($p, TRANSLATED_FIELDS);
     $on = json_decode($p['sections'], true) ?: [];
     $p['sections'] = [];
     foreach (SECTIONS as $key => $_) {
@@ -82,6 +104,33 @@ function photos_of(int $propertyId): array
     return rows('SELECT * FROM photos WHERE property_id = ? ORDER BY position, id', [$propertyId]);
 }
 
+/** Photo of the "Homes for sale" row on the Home page: the one picked in the dashboard, or the cover. */
+function feature_photo(array $p): ?array
+{
+    $picked = $p['pick_feature'] ? row('SELECT * FROM photos WHERE id = ? AND property_id = ?', [$p['pick_feature'], $p['id']]) : null;
+    return $picked ?? $p['cover'];
+}
+
+/**
+ * The three photos at the top of a listing: the cover, then the two picked in the
+ * dashboard. Missing picks are filled with the next photos in order.
+ */
+function mosaic_photos(array $p, array $photos): array
+{
+    $byId = array_column($photos, null, 'id');
+    $cover = $photos[0] ?? null;
+    $side = [];
+    foreach ($p['pick_mosaic'] as $id) {
+        if (isset($byId[$id]) && $byId[$id] !== $cover) {
+            $side[$id] = $byId[$id];
+        }
+    }
+    foreach (array_slice($photos, 1) as $photo) {
+        $side[$photo['id']] ??= $photo;
+    }
+    return $cover ? [$cover, ...array_slice(array_values($side), 0, 2)] : [];
+}
+
 /** Position of a published project in the portfolio, as "01", "02"… */
 function project_number(array $p): string
 {
@@ -93,13 +142,13 @@ function project_number(array $p): string
 /** "2,936 sq ft" from whatever was typed in the dashboard. */
 function sqft(string $value): string
 {
-    return $value === '' ? '' : (stripos($value, 'sq') === false ? "$value sq ft" : $value);
+    return $value === '' ? '' : (stripos($value, 'sq') === false ? $value . ' ' . t('sq ft') : $value);
 }
 
 function price_label(array $p): string
 {
     if ($p['price_on_request'] || $p['price'] === '') {
-        return 'Price upon request';
+        return t('Price upon request');
     }
     return str_starts_with($p['price'], '$') ? $p['price'] : '$' . $p['price'];
 }
@@ -123,9 +172,14 @@ function settings(): array
     return $all ??= array_column(rows('SELECT key, value FROM settings'), 'value', 'key');
 }
 
+/** A site text; on Spanish pages its Spanish version when there is one. */
 function setting(string $key, string $default = ''): string
 {
-    return settings()[$key] ?? $default;
+    $all = settings();
+    if (lang() === 'es' && ($all[$key . '_es'] ?? '') !== '') {
+        return $all[$key . '_es'];
+    }
+    return $all[$key] ?? $default;
 }
 
 function save_setting(string $key, string $value): void
@@ -144,7 +198,7 @@ function team(): array
 {
     return array_map(function (array $m) {
         $m['photo'] = json_decode($m['photo'], true) ?: null;
-        return $m;
+        return localize($m, ['role']);
     }, rows('SELECT * FROM team ORDER BY position, id'));
 }
 
@@ -159,6 +213,6 @@ function short_location(array $p): string
 /** "3 bd · 3.5 ba · 2,800 sq ft" from the fields that are filled in. */
 function quick_facts(array $p, array $order = ['sqft', 'beds', 'baths']): string
 {
-    $parts = ['sqft' => sqft($p['sqft']), 'beds' => $p['beds'] !== '' ? $p['beds'] . ' bd' : '', 'baths' => $p['baths'] !== '' ? $p['baths'] . ' ba' : ''];
+    $parts = ['sqft' => sqft($p['sqft']), 'beds' => $p['beds'] !== '' ? $p['beds'] . ' ' . t('bd') : '', 'baths' => $p['baths'] !== '' ? $p['baths'] . ' ' . t('ba') : ''];
     return implode(' · ', array_filter(array_map(fn ($k) => $parts[$k], $order)));
 }

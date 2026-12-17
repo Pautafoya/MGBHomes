@@ -15,14 +15,14 @@ $dot = fn (string $line, bool $last) => $last && str_ends_with($line, '.') ? e(s
 
 <section class="wrap where">
 <div class="where__list">
-<h2 class="eyebrow">Where we build</h2>
+<h2 class="eyebrow"><?= e(t('Where we build')) ?></h2>
 <ul><?php foreach (lines(setting('cities')) as $city): ?><li><?= e($city) ?></li><?php endforeach ?></ul>
 </div>
-<?= picture('site', setting_image('about_image'), 'MGB Custom Homes — architecture detail', '(max-width: 699px) 100vw, 72vw', ['loading' => 'eager']) ?>
+<?= picture('site', setting_image('about_image'), t('MGB Custom Homes — architecture detail'), '(max-width: 699px) 100vw, 72vw', ['loading' => 'eager']) ?>
 </section>
 
 <section class="wrap philosophy">
-<div class="eyebrow">Design philosophy</div>
+<div class="eyebrow"><?= e(t('Design philosophy')) ?></div>
 <div>
 <p class="disp reveal"><?= e(setting('philosophy_lead')) ?></p>
 <p class="lead"><?= e(setting('philosophy_body')) ?></p>
@@ -31,7 +31,7 @@ $dot = fn (string $line, bool $last) => $last && str_ends_with($line, '.') ? e(s
 
 <section class="founder">
 <div class="wrap founder__in">
-<div class="card__media"><?= picture('site', setting_image('founder_image'), setting('founder_name') . ', founder of MGB Homes', '(max-width: 699px) 100vw, 50vw') ?></div>
+<div class="card__media"><?= picture('site', setting_image('founder_image'), t('%s, founder of MGB Homes', setting('founder_name')), '(max-width: 699px) 100vw, 50vw') ?></div>
 <div>
 <div class="eyebrow"><?= e(setting('founder_eyebrow')) ?></div>
 <h2 class="disp"><?= e(setting('founder_name')) ?></h2>
@@ -49,7 +49,7 @@ $dot = fn (string $line, bool $last) => $last && str_ends_with($line, '.') ? e(s
 
 <?php if ($team = team()): ?>
 <section class="wrap team">
-<div class="rule-head"><h2 class="disp">Team</h2></div>
+<div class="rule-head"><h2 class="disp"><?= e(t('Team')) ?></h2></div>
 <div class="team__grid">
 <?php foreach ($team as $member): ?>
 <div>
@@ -64,7 +64,7 @@ $dot = fn (string $line, bool $last) => $last && str_ends_with($line, '.') ? e(s
 
 <section class="process">
 <div class="wrap process__in">
-<div class="eyebrow">Design + Build</div>
+<div class="eyebrow"><?= e(t('Design + Build')) ?></div>
 <h2 class="disp"><?= e(setting('process_title')) ?></h2>
 <ol>
 <?php foreach ($pairs('process_steps') as $n => [$step, $text]): ?>

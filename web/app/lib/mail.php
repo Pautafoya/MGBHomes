@@ -34,7 +34,7 @@ function receive_message(?array $property): ?string
         return null; // pretend it worked
     }
     if ($age > 86400) {
-        return 'This page was open for a long time. Please press Send once more.';
+        return t('This page was open for a long time. Please press Send once more.');
     }
     $data = [
         'property_id' => $property['id'] ?? null,
@@ -48,11 +48,11 @@ function receive_message(?array $property): ?string
         'ip'          => client_ip(),
     ];
     if ($data['first_name'] === '' || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-        return 'Please add your name and a valid email so we can reply.';
+        return t('Please add your name and a valid email so we can reply.');
     }
     $recent = row("SELECT COUNT(*) AS n FROM messages WHERE ip = ? AND created_at > datetime('now', '-1 hour')", [$data['ip']]);
     if ((int) $recent['n'] >= 5) {
-        return 'We already received your messages. If it is urgent, please call us.';
+        return t('We already received your messages. If it is urgent, please call us.');
     }
     insert('messages', $data);
     notify_office($data);

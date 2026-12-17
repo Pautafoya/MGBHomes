@@ -169,3 +169,15 @@ td.handle{display:none}
 .toast--bad{background:#B42318}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .stack+.card{margin-top:24px}
+
+/* Spanish fields and photo picks */
+.tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:4px;background:#EEF4CC;color:#4D5A00;font:600 10px/1.5 'Inter',sans-serif;letter-spacing:.06em;vertical-align:middle}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sale-only{display:grid;gap:18px}
+p.sale-only{display:block;margin-top:6px}
+#property:has(input[name=for_sale]:not(:checked)) .sale-only{display:none}
+.photo__picks{display:flex;gap:6px}
+.photo__picks button{flex:1;padding:4px 0;border:1px solid #E4E2DD;border-radius:4px;background:#fff;color:#8E8F92;font:500 11px 'Inter',sans-serif;cursor:pointer}
+.photo__picks button:hover{border-color:#1D1D1F;color:#1D1D1F}
+.is-feature [data-pick=feature],.is-mosaic [data-pick=mosaic]{border-color:#BFD62F;background:#BFD62F;color:#1D1D1F;font-weight:600}
+@media (max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}

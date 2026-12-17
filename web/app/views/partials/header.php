@@ -6,17 +6,18 @@ $links = ['projects' => ['projects', 'Projects'], 'sale' => ['homes-for-sale', '
 <header class="site-head<?= $variant === 'over' ? ' site-head--over' : '' ?>">
 <div class="wrap site-head__in">
 <?php if ($variant !== 'bare'): ?>
-<a class="site-head__logo" href="<?= e(url()) ?>" aria-label="MGB Homes by Luis Martinez Gallardo — Home">
+<a class="site-head__logo" href="<?= e(page()) ?>" aria-label="<?= e(t('MGB Homes by Luis Martinez Gallardo — Home')) ?>">
 <img class="logo-dark" src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="720" height="339">
 <?php if ($variant === 'over'): ?>
 <img class="logo-white" src="<?= e(url('assets/img/logo-white.png')) ?>" alt="" width="720" height="339">
 <?php endif ?>
 </a>
 <?php endif ?>
-<nav class="site-nav" aria-label="Main">
+<nav class="site-nav" aria-label="<?= e(t('Main')) ?>">
 <?php foreach ($links as $key => [$path, $label]): ?>
-<a href="<?= e(url($path)) ?>"<?= $nav === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+<a href="<?= e(page($path)) ?>"<?= $nav === $key ? ' aria-current="page"' : '' ?>><?= e(t($label)) ?></a>
 <?php endforeach ?>
+<?= view('partials/lang') ?>
 </nav>
 </div>
 </header>

@@ -18,6 +18,14 @@ CREATE TABLE properties (
     materials        TEXT NOT NULL DEFAULT '[]', -- JSON lists
     highlights       TEXT NOT NULL DEFAULT '[]',
     amenities        TEXT NOT NULL DEFAULT '[]',
+    tagline_es       TEXT NOT NULL DEFAULT '',   -- Spanish versions; empty = the English text is shown
+    concept_es       TEXT NOT NULL DEFAULT '',
+    views_es         TEXT NOT NULL DEFAULT '',
+    materials_es     TEXT NOT NULL DEFAULT '[]',
+    highlights_es    TEXT NOT NULL DEFAULT '[]',
+    amenities_es     TEXT NOT NULL DEFAULT '[]',
+    pick_feature     INTEGER,                    -- photo id used on the Home page row (empty = cover)
+    pick_mosaic      TEXT NOT NULL DEFAULT '[]', -- JSON: ids of the two side photos of the listing
     video_url        TEXT NOT NULL DEFAULT '',
     sections         TEXT NOT NULL DEFAULT '{}', -- JSON map: which sections the page shows
     published        INTEGER NOT NULL DEFAULT 0,
@@ -47,6 +55,7 @@ CREATE TABLE team (
     id       INTEGER PRIMARY KEY AUTOINCREMENT,
     name     TEXT NOT NULL,                 -- *X* marks the green letter
     role     TEXT NOT NULL DEFAULT '',
+    role_es  TEXT NOT NULL DEFAULT '',      -- Spanish version; empty = the English text is shown
     photo    TEXT NOT NULL DEFAULT '',      -- JSON {file, width, height} in uploads/site/
     focus    TEXT NOT NULL DEFAULT '50% 30%',
     position INTEGER NOT NULL DEFAULT 0

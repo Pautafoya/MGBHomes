@@ -79,7 +79,8 @@ foreach ($extra as $page => $more) {
         'materials' => $more['materials'] ?? [], 'highlights' => $more['highlights'] ?? [], 'amenities' => $sale ? $amenities : [],
         'published' => 1, 'in_projects' => 1, 'featured' => 1, 'for_sale' => (int) $sale, 'sale_status' => 'available',
         'photos' => $photos,
-    ];
+        // photos the approved design uses on the Home page row and the listing mosaic (positions in $photos)
+    ] + (['vail-ii' => ['picks' => ['mosaic' => [3, 1]]], 'bentwater' => ['picks' => ['feature' => 26, 'mosaic' => [26, 22]]]][$more['slug']] ?? []);
 }
 foreach (['[Home name 1]', '[Home name 2]'] as $i => $name) {
     $properties[] = ['slug' => 'coming-soon-' . ($i + 1), 'name' => $name, 'city' => '[Location]', 'state' => '', 'year' => '',

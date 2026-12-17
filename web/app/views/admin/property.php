@@ -6,6 +6,8 @@ $toggle = fn (string $name, bool $on, string $label, string $hint = '') =>
     '<label class="switch"><span><b>' . $label . '</b>' . ($hint ? '<small>' . $hint . '</small>' : '') . '</span><input type="checkbox" name="' . $name . '"' . ($on ? ' checked' : '') . '><i class="tgl"></i></label>';
 $field = fn (string $name, string $label, string $attrs = '') =>
     '<label>' . $label . '<input class="in" name="' . $name . '" value="' . e($p[$name]) . '" ' . $attrs . '></label>';
+$area = fn (string $name, string $label) =>
+    '<label>' . $label . '<textarea class="in" name="' . $name . '" rows="5">' . e($p[$name]) . '</textarea></label>';
 $list = fn (string $name, string $label, string $hint) =>
     '<label>' . $label . '<textarea class="in" name="' . $name . '" rows="4" data-chips placeholder="One per line">' . e(implode("\n", $p[$name])) . '</textarea><span class="hint">' . $hint . '</span></label>';
 ?>
@@ -42,16 +44,28 @@ $list = fn (string $name, string $label, string $hint) =>
 <?= $list('materials', 'Materials', 'Type one and press Enter.') ?>
 </section>
 
-<section class="card sec" id="photos"><div class="row"><div><h3>Photos</h3><p class="sub">Drag to reorder. The first photo is the cover. Photos are never cropped in the gallery.</p></div><span class="hint" data-photo-count><?= count($photos) ?> photos</span></div>
+<section class="card sec"><h3>Spanish version <span class="tag">ES</span></h3><p class="sub">Shown when a visitor switches the site to ES. A field left empty shows its English text.</p>
+<?= $field('tagline_es', 'First sentence', 'lang="es"') ?>
+<?= $area('concept_es', 'Description') ?>
+<?= $list('materials_es', 'Materials', 'Same order as in English.') ?>
+<div class="sale-only">
+<?= $field('views_es', 'Views', 'lang="es"') ?>
+<?= $list('highlights_es', 'Highlights', '') ?>
+<?= $list('amenities_es', 'Community amenities', '') ?>
+</div>
+</section>
+
+<section class="card sec" id="photos"><div class="row"><div><h3>Photos</h3><p class="sub">Drag to reorder. The first photo is the cover. Photos are never cropped in the gallery.</p><p class="sub sale-only">For a home for sale you can also mark the photo of its row on the Home page (<b>Home</b>) and the two photos beside the cover on its listing (<b>Listing</b>). Unmarked, the cover and the next two photos are used.</p></div><span class="hint" data-photo-count><?= count($photos) ?> photos</span></div>
 <?php if ($new): ?>
 <p class="empty">Create the property first, then add its photos here.</p>
 <?php else: ?>
 <div class="photos" data-photos data-upload="<?= e(url("admin/properties/{$p['id']}/photos")) ?>" data-order="<?= e(url("admin/properties/{$p['id']}/photos/order")) ?>" data-base="<?= e(url('admin/photos')) ?>">
 <?php foreach ($photos as $photo): ?>
-<figure class="photo" data-id="<?= $photo['id'] ?>" draggable="true">
+<figure class="photo<?= $p['pick_feature'] === $photo['id'] ? ' is-feature' : '' ?><?= in_array($photo['id'], $p['pick_mosaic'], true) ? ' is-mosaic' : '' ?>" data-id="<?= $photo['id'] ?>" draggable="true">
 <img src="<?= e(image_url('p/' . $p['id'], $photo['file'], 's')) ?>" alt="" loading="lazy">
 <button type="button" class="photo__del" aria-label="Delete photo">✕</button>
 <input class="photo__alt" value="<?= e($photo['alt']) ?>" placeholder="Describe the photo" aria-label="Photo description">
+<div class="photo__picks sale-only"><button type="button" data-pick="feature" title="Use on the Home page row">Home</button><button type="button" data-pick="mosaic" title="Use beside the cover on the listing">Listing</button></div>
 </figure>
 <?php endforeach ?>
 <label class="photo photo--add"><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><span>+</span>Drop photos<br><small>or browse</small></label>

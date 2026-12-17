@@ -10,21 +10,34 @@ function seed_database(PDO $pdo): void
         $pdo->prepare("INSERT INTO $table (" . implode(', ', $cols) . ') VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')->execute(array_values($data));
         return (int) $pdo->lastInsertId();
     };
+    $es = require APP_DIR . '/seed-es.php';
     $pdo->beginTransaction();
 
     foreach ($seed['properties'] as $position => $p) {
         $photos = $p['photos'];
-        unset($p['photos']);
-        foreach (['materials', 'highlights', 'amenities'] as $list) {
+        $picks = $p['picks'] ?? [];
+        unset($p['photos'], $p['picks']);
+        foreach ($es['properties'][$p['slug']] ?? [] as $field => $text) {
+            $p[$field . '_es'] = $text;
+        }
+        foreach (['materials', 'highlights', 'amenities', 'materials_es', 'highlights_es', 'amenities_es'] as $list) {
             $p[$list] = json_encode($p[$list] ?? [], JSON_UNESCAPED_UNICODE);
         }
         $id = $put('properties', $p + ['position' => $position]);
+        $ids = [];
         foreach ($photos as $i => $photo) {
-            $put('photos', ['property_id' => $id, 'position' => $i] + $photo);
+            $ids[$i] = $put('photos', ['property_id' => $id, 'position' => $i] + $photo);
         }
+        // photos chosen for the Home page row and the listing mosaic, given as positions
+        $pdo->prepare('UPDATE properties SET pick_feature = ?, pick_mosaic = ? WHERE id = ?')->execute([
+            $ids[$picks['feature'] ?? -1] ?? null,
+            json_encode(array_values(array_filter(array_map(fn ($i) => $ids[$i] ?? null, $picks['mosaic'] ?? [])))),
+            $id,
+        ]);
     }
     foreach ($seed['team'] as $position => $member) {
         $member['photo'] = json_encode($member['photo']);
+        $member['role_es'] = $es['team'][$position] ?? '';
         $put('team', $member + ['position' => $position]);
     }
 
@@ -60,6 +73,9 @@ function seed_database(PDO $pdo): void
         // contact page
         'contact_title' => 'Your home starts with a conversation.',
     ];
+    foreach ($es['settings'] as $key => $value) {
+        $settings[$key . '_es'] = $value;
+    }
     foreach ($seed['images'] as $key => $image) {
         $settings[$key] = json_encode($image);
     }

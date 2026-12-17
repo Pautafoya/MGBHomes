@@ -12,4 +12,12 @@ if (PHP_SAPI === 'cli-server') {
 
 require __DIR__ . '/app/bootstrap.php';
 
-dispatch($_SERVER['REQUEST_METHOD'], request_path());
+// Spanish pages are the same routes under /es; the dashboard has no translation.
+$path = request_path();
+if (preg_match('#^/es(/(?!admin(/|$)).*)?$#', $path, $m)) {
+    lang('es');
+    $path = $m[1] ?? '/';
+}
+define('PAGE_PATH', ltrim($path, '/'));
+
+dispatch($_SERVER['REQUEST_METHOD'], $path);
