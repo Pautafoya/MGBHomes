@@ -136,8 +136,12 @@ animation:in-drop .95s calc(.05s + var(--k)*.12s) cubic-bezier(.76,0,.24,1) both
 .cover .site-head__in{height:var(--head);padding-block:0;justify-content:flex-end}
 .cover .site-nav,.home .mnav__btn{animation:fade-up .9s 2.7s var(--ease) both}
 /* the logo travels from the middle of the cover into the header as the page scrolls (--q goes 0 → 1) */
-.cover__logo{position:absolute;z-index:41;left:calc((50% - var(--lw)/2)*(1 - var(--q)) + var(--dock-x)*var(--q));top:calc(var(--lt)*(1 - var(--q)) + var(--dock-y)*var(--q));width:calc(var(--lw)*(1 - var(--q)) + var(--dock-w)*var(--q))}
-.cover__logo button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;animation:fade .45s 2.2s linear both}
+/* it only ever changes transform (never left, top or width), so scrolling never recalculates the layout.
+   The box spans the cover, so the percentages below are widths of the cover; --ls is dock width / logo width, set by site.js */
+.cover__logo{position:absolute;z-index:41;inset-inline:0;top:var(--lt);pointer-events:none;transform-origin:calc(50% - var(--lw)/2) 0;will-change:transform;
+--ls:.31;--tx:calc(var(--dock-x) - 50% + var(--lw)/2);--ty:calc(var(--dock-y) - var(--lt));
+transform:translate(calc(var(--tx)*var(--q)),calc(var(--ty)*var(--q))) scale(calc(1 + (var(--ls) - 1)*var(--q)))}
+.cover__logo button{display:block;width:var(--lw);margin-left:calc(50% - var(--lw)/2);pointer-events:auto;padding:0;border:0;background:none;cursor:pointer;animation:fade .45s 2.2s linear both}
 .cover__logo button:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
 .cover__logo img{width:100%}
 .cover__say{position:absolute;inset-inline:0;top:calc(var(--lt) + var(--lw)*.4708 + var(--gap));max-width:1260px;margin-inline:auto;padding-inline:var(--gx);text-align:center;font-size:var(--fs);line-height:1.3;text-wrap:balance;
@@ -156,6 +160,18 @@ opacity:calc(1 - var(--out));transform:translateY(calc((110px - var(--lt) - var(
 .home.is-skipped .intro,.home.is-skipped .intro i,.home.is-skipped .cover__logo button,.home.is-skipped .site-nav,.home.is-skipped .mnav__btn,.home.is-skipped .w,.home.is-skipped .late,.home.is-skipped .cover__cue span{animation:none}
 .home.is-resetting *{animation:none!important}
 html:has(.home){scroll-behavior:smooth}
+/* where the browser can tie an animation to the scroll position, the cover moves with the finger and no script runs per frame;
+   elsewhere site.js sets --q, --up, --out and --cue */
+@keyframes logo-dock{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--tx),var(--ty)) scale(var(--ls))}}
+@keyframes say-up{to{transform:translateY(calc(110px - var(--lt) - var(--lw)*.4708 - var(--gap)))}}
+@keyframes fade-out{to{opacity:0}}
+@supports (animation-timeline:scroll()) and (animation-range:0px 100px){
+@media (prefers-reduced-motion:no-preference){
+.cover__logo{animation:logo-dock linear both;animation-timeline:scroll(root block);animation-range:0px calc(var(--D)*.6)}
+.cover__say{animation:say-up linear both,fade-out linear both;animation-timeline:scroll(root block);animation-range:0px calc(var(--D)*.75),calc(var(--D)*.5) calc(var(--D)*.75)}
+.cover__cue{animation:fade-out linear both;animation-timeline:scroll(root block);animation-range:0px calc(var(--D)*.12)}
+}
+}
 @keyframes cover-rise{to{transform:translate3d(0,calc(var(--D) - var(--P)),0)}}
 @supports (timeline-scope:--cover) and (animation-range:contain 0% contain 100px){
 @media (min-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){
