@@ -4,7 +4,7 @@
 <form class="card sec" method="post">
 <?= csrf_field() ?>
 <h1><?= $setup ? 'Create the admin account' : 'Sign in' ?></h1>
-<p class="sub"><?= $setup ? 'This is the only account that can edit the site. Keep the password somewhere safe.' : 'Site admin for MGB Custom Homes.' ?></p>
+<p class="sub"><?= $setup ? 'This first account manages the site. More people can be added later under Users.' : 'Site admin for MGB Custom Homes.' ?></p>
 <?php if ($error): ?><p class="notice notice--bad" role="alert"><?= e($error) ?></p><?php endif ?>
 <?php if ($setup): ?>
 <label>Your name<input class="in" name="name" autocomplete="name" value="<?= e(post('name')) ?>"></label>

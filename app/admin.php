@@ -409,3 +409,39 @@ route('POST', '/admin/account', function () {
     }
     redirect('admin/account');
 });
+
+// ── users ────────────────────────────────────────────────────────────────────
+// Everyone with an account can do everything in the dashboard.
+
+route('GET', '/admin/users', function () {
+    require_login();
+    admin_render('users', ['section' => 'users', 'title' => 'Users', 'users' => rows('SELECT id, email, name, created_at FROM users ORDER BY id')]);
+});
+
+route('POST', '/admin/users/new', function () {
+    admin_post();
+    $email = strtolower(post('email'));
+    $password = $_POST['password'] ?? '';
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        flash('Enter a valid email.');
+    } elseif (row('SELECT 1 FROM users WHERE email = ?', [$email])) {
+        flash('There is already an account with that email.');
+    } elseif (strlen($password) < 10) {
+        flash('Use a password of at least 10 characters.');
+    } else {
+        insert('users', ['email' => $email, 'name' => post('name'), 'password_hash' => password_hash($password, PASSWORD_DEFAULT)]);
+        flash('Account created for ' . $email . '. Share the password with them privately; they can change it under Account.');
+    }
+    redirect('admin/users');
+});
+
+route('POST', '/admin/users/{id}/delete', function (string $id) {
+    admin_post();
+    if ((int) $id === (int) current_user()['id']) {
+        flash('You cannot remove your own account.');
+    } else {
+        q('DELETE FROM users WHERE id = ?', [(int) $id]);
+        flash('Account removed.');
+    }
+    redirect('admin/users');
+});
