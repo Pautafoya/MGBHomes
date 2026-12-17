@@ -278,11 +278,15 @@ section.r-pt40>a{display:inline-block;padding:10px 0}
 }
 @media (max-width:359px){:root{--gx:16px}}
 
-/* phones upright: the project cover shows the whole photograph instead of a cropped slice */
+/* phones upright: the project cover shows the whole photograph instead of a cropped slice,
+   on the same light header as the rest of the site */
 @media (max-width:699px) and (orientation:portrait){
-.r-hero{height:auto!important;display:flex;flex-direction:column;padding-top:76px}
+.r-logo-w{display:none!important}
+.r-logo-d{display:block!important}
+.r-hero{height:auto!important;display:flex;flex-direction:column;padding-top:76px;background:#F5F4F1!important}
 .r-hero>img{position:static!important;width:100%!important;height:auto!important;animation:mnIn 1.2s ease both!important}
 .r-hero>div:not(.r-hero-t){display:none}
 .r-hero-t{position:static!important}
-.r-hero-t .r-wrap{padding-top:24px!important;padding-bottom:30px!important}
+.r-hero-t .r-wrap{padding-top:26px!important;padding-bottom:4px!important;color:#1D1D1F!important}
+.r-hero-t .eyebrow{color:#6D6E71!important}
 }
