@@ -1,0 +1,53 @@
+// MGB Custom Homes — public site. Everything works without this file; it only adds polish.
+(function () {
+  'use strict';
+
+  // Mobile menu: a native <details>. Close it on Escape, on a wide screen and when coming back with the Back button.
+  var menu = document.querySelector('details.mnav');
+  if (menu) {
+    var close = function () { menu.open = false; };
+    window.addEventListener('pageshow', function (e) { if (e.persisted) close(); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    window.matchMedia('(min-width:1024px)').addEventListener('change', function (e) { if (e.matches) close(); });
+  }
+
+  // Home cover: as the pinned cover scrolls away, the logo travels into the header and the phrase lifts and fades.
+  var home = document.querySelector('.home');
+  var track = home && home.querySelector('.cover-track');
+  var stage = home && home.querySelector('.cover');
+  if (track && stage) {
+    var logo = stage.querySelector('.cover__logo');
+    var say = stage.querySelector('.cover__say');
+    var cue = stage.querySelector('.cover__cue');
+    var frame = 0;
+    var update = function () {
+      frame = 0;
+      var t = track.getBoundingClientRect();
+      var s = stage.getBoundingClientRect();
+      var span = t.height - s.height;
+      var p = span > 0 ? Math.min(1, Math.max(0, (s.top - t.top) / span)) : 0; // 0 at the top, 1 when the cover is gone
+      var until = function (k) { return Math.min(1, p / k).toFixed(4); };
+      // each value is set on the one element that uses it, so a scroll frame restyles three elements, not the page
+      logo.style.setProperty('--q', until(0.6));
+      say.style.setProperty('--up', until(0.75));
+      say.style.setProperty('--out', Math.min(1, Math.max(0, (p - 0.5) / 0.25)).toFixed(4));
+      cue.style.setProperty('--cue', until(0.12));
+      if (p > 0.02) home.classList.add('is-skipped'); // scrolling ends the intro at once
+    };
+    var schedule = function () { if (!frame) frame = requestAnimationFrame(update); };
+    document.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+
+    // Clicking the logo plays the intro again.
+    var replay = stage.querySelector('[data-replay]');
+    if (replay) {
+      replay.addEventListener('click', function () {
+        home.classList.remove('is-skipped');
+        home.classList.add('is-resetting');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setTimeout(function () { home.classList.remove('is-resetting'); }, 80);
+      });
+    }
+  }
+})();
