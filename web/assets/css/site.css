@@ -225,7 +225,7 @@ html:has(.home){scroll-behavior:smooth}
 
 /* ───────── 10 homes for sale ───────── */
 .sale-head{padding-bottom:64px}
-.sale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:32px;padding-bottom:120px}
+.sale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-bottom:120px}
 .sale-card{background:#fff}
 .sale-card__body{padding:32px}
 .sale-card .flag{margin-bottom:18px}
