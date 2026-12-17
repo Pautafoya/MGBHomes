@@ -275,6 +275,27 @@
     draw();
   });
 
+  // ── show / hide password ────────────────────────────────────────────────
+  const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="pw__slash" d="M4 4l16 16"/></svg>';
+  $$('input[type=password]').forEach((input) => {
+    const wrap = Object.assign(document.createElement('span'), { className: 'pw' });
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'pw__eye', innerHTML: EYE });
+    button.setAttribute('aria-label', 'Show password');
+    button.setAttribute('aria-pressed', 'false');
+    input.replaceWith(wrap);
+    wrap.append(input, button);
+    button.addEventListener('click', (event) => {
+      event.preventDefault(); // the field sits inside a <label>
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(show));
+      button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      input.focus();
+    });
+    // never leave a password readable when the form is sent
+    if (input.form) input.form.addEventListener('submit', () => { input.type = 'password'; });
+  });
+
   // ── preview of a photo picked in a form (team, settings) ─────────────────
   document.addEventListener('change', (event) => {
     const input = event.target;
