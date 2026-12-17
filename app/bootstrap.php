@@ -18,7 +18,10 @@ define('MEDIA_DIR', DATA_OUTSIDE ? $data . '/uploads' : UPLOAD_DIR);
 if (DATA_OUTSIDE) {
     is_dir(MEDIA_DIR) || @mkdir(MEDIA_DIR, 0755, true);
     // "/media" is a link to those photos, so the web server sends them as plain files
-    file_exists(ROOT_DIR . '/media') || @symlink(MEDIA_DIR, ROOT_DIR . '/media');
+    // (some servers switch symlink() off; the photos are then sent by index.php)
+    if (function_exists('symlink') && !file_exists(ROOT_DIR . '/media')) {
+        @symlink(MEDIA_DIR, ROOT_DIR . '/media');
+    }
 }
 unset($data);
 
