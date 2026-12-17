@@ -38,7 +38,7 @@ return [
         'projects_intro' => 'Casas terminadas, diseñadas y construidas por MGB.',
         'sale_intro' => 'Casas disponibles, diseñadas y construidas por MGB.',
         'soon_intro' => 'Próximas casas, diseñadas y construidas por MGB.',
-        'contact_title' => 'Tu casa empieza con una conversación.',
+        'contact_title' => 'Hablemos de tu casa.',
         'about_eyebrow' => 'Acerca de MGB · Desde 2024',
         'about_title' => "Una casa debe\nser un refugio.",
         'about_lead' => 'Un lugar para encontrar paz, vivir con alegría y sentirse completamente en casa.',
