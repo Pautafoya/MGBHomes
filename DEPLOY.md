@@ -5,7 +5,7 @@ El sitio real vive en la carpeta `web/`. Las maquetas aprobadas (`*.dc.html`) se
 ## Cómo está hecho
 
 - **PHP 8.1 o superior, sin framework y sin paso de compilación.** Lo que está en `web/` es lo que se sube.
-- **SQLite** como base de datos (un archivo en `web/storage/`). No hay que crear base ni usuario en el panel de Hostinger.
+- **SQLite** como base de datos (un solo archivo). No hay que crear base ni usuario en el panel de Hostinger.
 - **HTML generado en el servidor**, un CSS y un JS pequeños, sin librerías. Las fotos se sirven en WebP en tres tamaños con carga diferida.
 - Extensiones de PHP necesarias: `gd` (con WebP), `pdo_sqlite`, `fileinfo`, `mbstring`. `exif` es recomendable (endereza las fotos de celular). En Hostinger vienen activas; se revisan en *Avanzado → Configuración de PHP → Extensiones*.
 
@@ -14,8 +14,7 @@ web/
   index.php        entrada única; .htaccess manda todas las rutas aquí
   app/             código (rutas, vistas, librerías). Bloqueado al público
   assets/          css, js, logos
-  uploads/         fotos de propiedades y del sitio
-  storage/         base de datos y llave secreta. Bloqueado al público
+  uploads/         fotos iniciales de las propiedades y del sitio
 tools/import.php   solo desarrollo: generó el contenido inicial desde las maquetas
 ```
 
@@ -23,7 +22,7 @@ tools/import.php   solo desarrollo: generó el contenido inicial desde las maque
 
 1. En hPanel, elegir **PHP 8.2 o 8.3** para el dominio.
 2. Subir **el contenido** de `web/` a `public_html/` (incluidos los archivos `.htaccess`, que están ocultos). No subir `web/storage/mgb.sqlite` ni `web/storage/secret.key` si existen en la computadora: son datos de pruebas locales.
-3. Comprobar que `storage/` y `uploads/` tengan permiso de escritura (755 suele bastar).
+3. La primera visita crea la carpeta `mgb-data/` a un lado de `public_html` (ver «Dónde viven los datos»).
 4. Activar el certificado SSL del dominio.
 5. Abrir `https://el-dominio/admin` **de inmediato**: la primera visita crea la cuenta de administrador. Después esa pantalla deja de existir.
 6. En *Site settings* revisar teléfono, correo público y el correo que recibe los mensajes de los formularios.
@@ -47,9 +46,14 @@ La primera foto es la portada (tarjetas y encabezado). En una casa en venta se p
 
 Los mensajes siempre se guardan en *Messages* del dashboard y además se envían con `mail()` al correo configurado. Para que no caigan en spam conviene crear en Hostinger el buzón `no-reply@el-dominio` y tener el registro SPF del dominio activo.
 
-## Respaldos
+## Dónde viven los datos
 
-Todo lo que cambia está en dos lugares: `storage/mgb.sqlite` y la carpeta `uploads/`. Con copiar ambos se respalda o se muda el sitio completo.
+Lo que el sitio crea no está dentro de `public_html`, porque cada publicación reemplaza esa carpeta completa. Está en `mgb-data/`, a un lado de `public_html`:
+
+- `mgb-data/storage/` — la base de datos (`mgb.sqlite`) y la llave secreta
+- `mgb-data/uploads/` — las fotos subidas desde el dashboard (el sitio las sirve en `/media/…`)
+
+**Respaldo:** copiar la carpeta `mgb-data/` completa. Con ella y el repositorio se reconstruye el sitio entero.
 
 ## Publicación automática
 
@@ -69,4 +73,4 @@ cd web
 php -S localhost:8090 index.php
 ```
 
-El servidor local no envía correos. Para empezar de cero se borra `web/storage/mgb.sqlite`.
+El servidor local no envía correos. Los datos locales quedan en `mgb-data/` (fuera de git); para empezar de cero se borra esa carpeta.

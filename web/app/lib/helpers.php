@@ -63,6 +63,12 @@ function absolute_url(string $path = ''): string
     return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . url($path);
 }
 
+/** Full address of a link made with url(), page() or image_url(). */
+function absolute(string $link): string
+{
+    return substr(absolute_url(), 0, -strlen(url())) . $link;
+}
+
 /** URL of a static file with its modification time, so browsers never show a stale copy. */
 function asset(string $path): string
 {

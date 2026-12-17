@@ -6,6 +6,8 @@ AddDefaultCharset UTF-8
 RewriteEngine On
 # private folders are never served
 RewriteRule ^(app|storage)(/|$) - [F,L]
+# uploaded photos are only ever images
+RewriteRule ^media/.*\.(php|phtml|phar|cgi|pl|py)$ - [F,L]
 # hidden files (deploy bookkeeping and the like) are never served; .well-known is needed for SSL
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 # real files (css, js, images, uploads) are served directly; everything else goes to the app
