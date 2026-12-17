@@ -53,11 +53,14 @@ Todo lo que cambia está en dos lugares: `storage/mgb.sqlite` y la carpeta `uplo
 
 ## Publicación automática
 
-Cada `git push` a `main` que cambie algo dentro de `web/` se publica solo en Hostinger (GitHub Actions, archivo `.github/workflows/deploy.yml`). Solo sube los archivos que cambiaron y nunca toca la base de datos ni las fotos subidas desde el dashboard.
+Cada `git push` a `main` que cambie algo dentro de `web/` se publica solo:
 
-Se configura una sola vez en GitHub → *Settings → Secrets and variables → Actions* con tres secretos: `FTP_SERVER`, `FTP_USERNAME` y `FTP_PASSWORD` (los datos están en hPanel → *Archivos → Cuentas FTP*). Si la cuenta FTP no abre en la carpeta que contiene `public_html`, se añade la variable `FTP_SERVER_DIR` con la ruta correcta (por ejemplo `./` si abre directamente dentro de `public_html`).
+1. GitHub Actions (`.github/workflows/deploy.yml`) copia el contenido de `web/` a la rama `deploy`.
+2. Hostinger está conectado a esa rama (hPanel → *Avanzado → GIT*) y la descarga en `public_html`.
 
-El avance de cada publicación se ve en la pestaña *Actions* del repositorio; desde ahí también se puede lanzar a mano (*Run workflow*).
+No hay contraseñas guardadas en GitHub. La base de datos y las fotos subidas desde el dashboard no están en el repositorio, así que las publicaciones no las tocan.
+
+La rama `deploy` se genera sola: no se edita a mano.
 
 ## Probar en la computadora
 
