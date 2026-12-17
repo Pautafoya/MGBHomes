@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MGB Custom Homes — Vista móvil</title>
+<title>MGB Custom Homes — Mobile preview</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -30,20 +30,20 @@ iframe{display:block;border:0;transform-origin:0 0}
 </head>
 <body>
 <header>
-<h1>MGB Custom Homes <span>· vista móvil</span></h1>
-<div class="bar" id="pages" role="group" aria-label="Página"></div>
-<div class="bar" id="views" role="group" aria-label="Dispositivo"></div>
-<div class="tip">También puedes abrir <a id="direct" href="index.html">la página</a> directo en tu celular.</div>
+<h1>MGB Custom Homes <span>· mobile preview</span></h1>
+<div class="bar" id="pages" role="group" aria-label="Page"></div>
+<div class="bar" id="views" role="group" aria-label="Device"></div>
+<div class="tip">You can also open <a id="direct" href="index.html">this page</a> directly on your phone.</div>
 </header>
 <main id="stage"></main>
 <div class="only">
-<p>Ya estás en un celular: abre el sitio directamente, es la versión móvil real.</p>
+<p>You are already on a phone: open the site directly to see the real mobile version.</p>
 <div id="list"></div>
 </div>
 <script>
-var PAGES = [['Home', 'index.html'], ['Projects', 'Projects.dc.html'], ['Proyecto', 'ProjectBentwater.dc.html'], ['Homes for Sale', 'ForSale.dc.html'], ['Casa en venta', 'SaleVailII.dc.html'], ['About', 'About.dc.html'], ['Contact', 'Contact.dc.html']];
-var DEVICES = { v: ['Teléfono', 390, 844], s: ['Teléfono chico', 360, 640], t: ['Tablet', 820, 1180] };
-var VIEWS = [['Teléfono', ['v']], ['Teléfono chico', ['s']], ['Tablet', ['t']]];
+var PAGES = [['Home', 'index.html'], ['Projects', 'Projects.dc.html'], ['Project page', 'ProjectBentwater.dc.html'], ['Homes for Sale', 'ForSale.dc.html'], ['Home listing', 'SaleVailII.dc.html'], ['About', 'About.dc.html'], ['Contact', 'Contact.dc.html']];
+var DEVICES = { v: ['Phone', 390, 844], s: ['Small phone', 360, 640], t: ['Tablet', 820, 1180] };
+var VIEWS = [['Phone', ['v']], ['Small phone', ['s']], ['Tablet', ['t']]];
 var page = 0, view = 0;
 function el(tag, props, kids) { var e = document.createElement(tag); for (var k in props) e[k] = props[k]; (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
 function bar(id, items, get, set) {
