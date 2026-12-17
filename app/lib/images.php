@@ -36,7 +36,7 @@ function image_store(string $tmpPath, string $dir): array
     $srcW = imagesx($source);
     $srcH = imagesy($source);
 
-    $target = UPLOAD_DIR . '/' . $dir;
+    $target = MEDIA_DIR . '/' . $dir;
     if (!is_dir($target) && !mkdir($target, 0775, true)) {
         throw new RuntimeException('The uploads folder is not writable.');
     }
@@ -78,14 +78,18 @@ function image_delete(string $dir, string $file): void
     if (!preg_match('/^[a-f0-9]+$/', $file)) {
         return;
     }
-    foreach (glob(UPLOAD_DIR . "/$dir/$file-*") ?: [] as $path) {
-        @unlink($path);
+    foreach (array_unique([MEDIA_DIR, UPLOAD_DIR]) as $base) {
+        foreach (glob("$base/$dir/$file-*") ?: [] as $path) {
+            @unlink($path);
+        }
     }
 }
 
 function image_url(string $dir, string $file, string $size = 'm', string $ext = 'webp'): string
 {
-    return url("uploads/$dir/$file-$size.$ext");
+    // photos uploaded in the dashboard are under /media, the ones that ship with the site under /uploads
+    $uploaded = DATA_OUTSIDE && is_file(MEDIA_DIR . "/$dir/$file-$size.$ext");
+    return url(($uploaded ? 'media' : 'uploads') . "/$dir/$file-$size.$ext");
 }
 
 /**
@@ -155,9 +159,10 @@ function gallery_rows(array $photos): array
 /** Delete a folder of uploads with everything in it. */
 function upload_dir_remove(string $dir): void
 {
-    $path = UPLOAD_DIR . '/' . $dir;
-    foreach (glob("$path/*") ?: [] as $file) {
-        @unlink($file);
+    foreach (array_unique([MEDIA_DIR, UPLOAD_DIR]) as $base) {
+        foreach (glob("$base/$dir/*") ?: [] as $file) {
+            @unlink($file);
+        }
+        @rmdir("$base/$dir");
     }
-    @rmdir($path);
 }

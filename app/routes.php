@@ -25,7 +25,7 @@ route('GET', '/projects/{slug}', function (string $slug) {
     render('project', [
         'title' => $p['name'],
         'description' => trim($p['tagline'] . ' ' . $p['concept']) ?: null,
-        'ogImage' => $p['cover'] ? absolute_url("uploads/p/{$p['id']}/{$p['cover']['file']}-m.jpg") : null,
+        'ogImage' => $p['cover'] ? absolute(image_url('p/' . $p['id'], $p['cover']['file'], 'm', 'jpg')) : null,
         'nav' => 'projects',
         'p' => $p,
         'photos' => photos_of($p['id']),
@@ -57,7 +57,7 @@ $listing = function (string $slug) {
     render('sale', [
         'title' => t('%s — for sale', $p['name']),
         'description' => trim($p['tagline'] . ' ' . $p['concept']) ?: null,
-        'ogImage' => $p['cover'] ? absolute_url("uploads/p/{$p['id']}/{$p['cover']['file']}-m.jpg") : null,
+        'ogImage' => $p['cover'] ? absolute(image_url('p/' . $p['id'], $p['cover']['file'], 'm', 'jpg')) : null,
         'nav' => 'sale',
         'p' => $p,
         'photos' => photos_of($p['id']),

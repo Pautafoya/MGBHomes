@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
 </head>
 <body class="bare">
+<!-- data: <?= DATA_OUTSIDE ? 'outside the web folder' : 'inside the web folder' ?> -->
 <?= $content ?>
 </body>
 </html>
