@@ -1,0 +1,7 @@
+# photos only: nothing in this folder is ever executed
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py)$">
+Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+php_flag engine off
+</IfModule>

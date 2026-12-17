@@ -1,1 +1,5 @@
 .DS_Store
+# datos del sitio: se crean solos en el servidor y no se versionan
+web/storage/*.sqlite*
+web/storage/secret.key
+web/storage/*.log

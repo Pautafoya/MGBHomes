@@ -1,0 +1,666 @@
+{
+    "properties": [
+        {
+            "slug": "vail-ii",
+            "name": "Vail II",
+            "city": "Montgomery",
+            "state": "Texas",
+            "year": "2026",
+            "services": "Design + Build",
+            "tagline": "Contemporary industrial two-story home.",
+            "concept": "Limestone stucco front volume over a wood-clad entry, black steel lattice rising into the second-floor railing, knotty alder cabinetry built into the stair, and twin waterfall islands beneath suspended wood shelving and a primary suite with a private studio loft.",
+            "sqft": "2,936",
+            "lot_sqft": "8,068",
+            "beds": "4",
+            "baths": "3.5",
+            "views": "Lake",
+            "materials": [
+                "Limestone stucco",
+                "Carbon steel",
+                "Fiber-cement siding"
+            ],
+            "highlights": [
+                "Lake views",
+                "Front and back garage doors",
+                "2 lofts",
+                "Side patio"
+            ],
+            "amenities": [
+                "Golf course",
+                "Tennis courts",
+                "Gym",
+                "Pool",
+                "Restaurants",
+                "Marina"
+            ],
+            "published": 1,
+            "in_projects": 1,
+            "featured": 1,
+            "for_sale": 1,
+            "sale_status": "available",
+            "photos": [
+                {
+                    "file": "053d5f01148f",
+                    "width": 2000,
+                    "height": 1334,
+                    "alt": "Vail II — front facade with cedar-lined entry among the trees"
+                },
+                {
+                    "file": "5af9f5454115",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 1"
+                },
+                {
+                    "file": "dd17abc87309",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 2"
+                },
+                {
+                    "file": "e934be487b60",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 3"
+                },
+                {
+                    "file": "88cf105c47dd",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 4"
+                },
+                {
+                    "file": "348dab7871d7",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 5"
+                },
+                {
+                    "file": "a52199f89a9d",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — interior 6"
+                },
+                {
+                    "file": "f8d946cf316a",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 1"
+                },
+                {
+                    "file": "a4274948e5d7",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 2"
+                },
+                {
+                    "file": "45f92f925a65",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 3"
+                },
+                {
+                    "file": "5abd2231b9e8",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 4"
+                },
+                {
+                    "file": "525ad94ed596",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 5"
+                },
+                {
+                    "file": "e79d8cedac2c",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail II — exterior 6"
+                }
+            ]
+        },
+        {
+            "slug": "bentwater",
+            "name": "Bentwater",
+            "city": "Montgomery",
+            "state": "Texas",
+            "year": "2026",
+            "services": "Design + Build",
+            "tagline": "Warm contemporary two-story home.",
+            "concept": "White polished stucco volumes under sloped rooflines, a double-height foyer with a custom steel staircase of wood treads beneath faux beams, and an open kitchen, dining, and living area of knotty alder millwork around a waterfall island in Taj Mahal quartzite.",
+            "sqft": "2,800",
+            "lot_sqft": "6,000",
+            "beds": "3",
+            "baths": "3.5",
+            "views": "Golf course",
+            "materials": [
+                "White polished concrete stucco",
+                "Carbon steel",
+                "Fiber-cement siding"
+            ],
+            "highlights": [
+                "Golf course views",
+                "Garage loft",
+                "Wooden deck back patio"
+            ],
+            "amenities": [
+                "Golf course",
+                "Tennis courts",
+                "Gym",
+                "Pool",
+                "Restaurants",
+                "Marina"
+            ],
+            "published": 1,
+            "in_projects": 1,
+            "featured": 1,
+            "for_sale": 1,
+            "sale_status": "available",
+            "photos": [
+                {
+                    "file": "9d5aabb51fc7",
+                    "width": 2000,
+                    "height": 1334,
+                    "alt": "Bentwater — front facade with pines and black garage door"
+                },
+                {
+                    "file": "ddcec53c3751",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 1"
+                },
+                {
+                    "file": "b5b75c5469e9",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 2"
+                },
+                {
+                    "file": "873da561b801",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 3"
+                },
+                {
+                    "file": "cdc312e0fd6d",
+                    "width": 1800,
+                    "height": 1198,
+                    "alt": "Bentwater — interior 4"
+                },
+                {
+                    "file": "366a666b7f69",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 5"
+                },
+                {
+                    "file": "f793114e0dd1",
+                    "width": 1300,
+                    "height": 1946,
+                    "alt": "Bentwater — interior 6"
+                },
+                {
+                    "file": "7c30df984506",
+                    "width": 1800,
+                    "height": 1197,
+                    "alt": "Bentwater — interior 7"
+                },
+                {
+                    "file": "1803ad9a5044",
+                    "width": 1800,
+                    "height": 1198,
+                    "alt": "Bentwater — interior 8"
+                },
+                {
+                    "file": "d494c6d15475",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 9"
+                },
+                {
+                    "file": "49c9dbd792a0",
+                    "width": 1800,
+                    "height": 1201,
+                    "alt": "Bentwater — interior 10"
+                },
+                {
+                    "file": "8095accd2139",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 11"
+                },
+                {
+                    "file": "16dcec499ad9",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 12"
+                },
+                {
+                    "file": "8521930973ed",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 13"
+                },
+                {
+                    "file": "b2415751ff6c",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 14"
+                },
+                {
+                    "file": "7928345b51a8",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 15"
+                },
+                {
+                    "file": "778cec92ea67",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Bentwater — interior 16"
+                },
+                {
+                    "file": "81b73a385c79",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 17"
+                },
+                {
+                    "file": "eaca84cf4373",
+                    "width": 1300,
+                    "height": 1950,
+                    "alt": "Bentwater — interior 18"
+                },
+                {
+                    "file": "084c757b7fcb",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 19"
+                },
+                {
+                    "file": "b73b060b8e6a",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 20"
+                },
+                {
+                    "file": "cc848712eb91",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 21"
+                },
+                {
+                    "file": "249fed121577",
+                    "width": 1800,
+                    "height": 1231,
+                    "alt": "Bentwater — interior 22"
+                },
+                {
+                    "file": "f8d0d8ba2bc5",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 23"
+                },
+                {
+                    "file": "a18001423629",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — interior 24"
+                },
+                {
+                    "file": "f348d8c62a2f",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 1"
+                },
+                {
+                    "file": "11bb3dcd4254",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 2"
+                },
+                {
+                    "file": "f79d4628b487",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 3"
+                },
+                {
+                    "file": "a79aa0430b20",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 4"
+                },
+                {
+                    "file": "cb95e25c0622",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 5"
+                },
+                {
+                    "file": "500697d2015b",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Bentwater — exterior 6"
+                }
+            ]
+        },
+        {
+            "slug": "wood-harbour",
+            "name": "Wood Harbour",
+            "city": "Montgomery",
+            "state": "Texas",
+            "year": "2025",
+            "services": "Design + Build",
+            "tagline": "Contemporary minimalist single-story home.",
+            "concept": "Open-concept great room under a vaulted ceiling, with a wood-wrapped beam spanning the space and a window wall that opens it to the outdoors. Knotty alder throughout, set against black steel and a black stone waterfall island.",
+            "sqft": "1,665",
+            "lot_sqft": "",
+            "beds": "3",
+            "baths": "2.5",
+            "views": "",
+            "materials": [],
+            "highlights": [],
+            "amenities": [],
+            "published": 1,
+            "in_projects": 1,
+            "featured": 1,
+            "for_sale": 0,
+            "sale_status": "available",
+            "photos": [
+                {
+                    "file": "ffeb8483b0d9",
+                    "width": 2000,
+                    "height": 1334,
+                    "alt": "Wood Harbour — front facade at dusk under an old oak"
+                },
+                {
+                    "file": "4b3b2e88fede",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — interior 1"
+                },
+                {
+                    "file": "369bed909b9f",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — interior 2"
+                },
+                {
+                    "file": "07728488764c",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — interior 3"
+                },
+                {
+                    "file": "e41ddc082a1d",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — interior 4"
+                },
+                {
+                    "file": "d65598a06d20",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — interior 5"
+                },
+                {
+                    "file": "22100714ba2e",
+                    "width": 1300,
+                    "height": 1950,
+                    "alt": "Wood Harbour — interior 6"
+                },
+                {
+                    "file": "1ca93cccee3b",
+                    "width": 1300,
+                    "height": 1950,
+                    "alt": "Wood Harbour — interior 7"
+                },
+                {
+                    "file": "309a504f5486",
+                    "width": 1300,
+                    "height": 1950,
+                    "alt": "Wood Harbour — interior 8"
+                },
+                {
+                    "file": "87dcf6ce041a",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — exterior 1"
+                },
+                {
+                    "file": "d1e86e5f13e0",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — exterior 2"
+                },
+                {
+                    "file": "3c6da88cb9ab",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Wood Harbour — exterior 3"
+                },
+                {
+                    "file": "49350cc77bcf",
+                    "width": 1080,
+                    "height": 720,
+                    "alt": "Wood Harbour — exterior 4"
+                },
+                {
+                    "file": "4bd883df5bc0",
+                    "width": 1080,
+                    "height": 720,
+                    "alt": "Wood Harbour — exterior 5"
+                },
+                {
+                    "file": "35c8d91e1e01",
+                    "width": 1080,
+                    "height": 813,
+                    "alt": "Wood Harbour — exterior 6"
+                }
+            ]
+        },
+        {
+            "slug": "vail",
+            "name": "Vail",
+            "city": "Montgomery",
+            "state": "Texas",
+            "year": "2025",
+            "services": "Design + Build",
+            "tagline": "Contemporary Scandinavian two-story home.",
+            "concept": "Double-height gabled great room, floor-to-ceiling faux-concrete volume with electric fireplace, stained knotty alder against black steel and leathered granite.",
+            "sqft": "2,535",
+            "lot_sqft": "",
+            "beds": "3",
+            "baths": "3.5",
+            "views": "",
+            "materials": [],
+            "highlights": [],
+            "amenities": [],
+            "published": 1,
+            "in_projects": 1,
+            "featured": 1,
+            "for_sale": 0,
+            "sale_status": "available",
+            "photos": [
+                {
+                    "file": "8e6d55ec4de0",
+                    "width": 2000,
+                    "height": 1333,
+                    "alt": "Vail — gabled brick facade among the pines"
+                },
+                {
+                    "file": "783a2ca828bc",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Vail — interior 1"
+                },
+                {
+                    "file": "bbd2ba0d764e",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — interior 2"
+                },
+                {
+                    "file": "5a32a8790c86",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Vail — interior 3"
+                },
+                {
+                    "file": "99899def54aa",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Vail — interior 4"
+                },
+                {
+                    "file": "1fb23019de8e",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — interior 5"
+                },
+                {
+                    "file": "dcd289972dfe",
+                    "width": 1800,
+                    "height": 1200,
+                    "alt": "Vail — interior 6"
+                },
+                {
+                    "file": "1b3e6eb9feca",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — interior 7"
+                },
+                {
+                    "file": "bc78e492b5cb",
+                    "width": 1800,
+                    "height": 1201,
+                    "alt": "Vail — interior 8"
+                },
+                {
+                    "file": "acf7442d3f77",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 1"
+                },
+                {
+                    "file": "3557d11fc20d",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 2"
+                },
+                {
+                    "file": "d7cbb569134c",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 3"
+                },
+                {
+                    "file": "d672ed65ef13",
+                    "width": 1300,
+                    "height": 1950,
+                    "alt": "Vail — exterior 4"
+                },
+                {
+                    "file": "e28b3c2e4037",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 5"
+                },
+                {
+                    "file": "6a54665ffff6",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 6"
+                },
+                {
+                    "file": "065eb7216206",
+                    "width": 1800,
+                    "height": 1199,
+                    "alt": "Vail — exterior 7"
+                }
+            ]
+        },
+        {
+            "slug": "coming-soon-1",
+            "name": "[Home name 1]",
+            "city": "[Location]",
+            "state": "",
+            "year": "",
+            "highlights": [
+                "[Highlights]"
+            ],
+            "published": 1,
+            "in_projects": 0,
+            "featured": 0,
+            "for_sale": 1,
+            "sale_status": "soon",
+            "photos": []
+        },
+        {
+            "slug": "coming-soon-2",
+            "name": "[Home name 2]",
+            "city": "[Location]",
+            "state": "",
+            "year": "",
+            "highlights": [
+                "[Highlights]"
+            ],
+            "published": 1,
+            "in_projects": 0,
+            "featured": 0,
+            "for_sale": 1,
+            "sale_status": "soon",
+            "photos": []
+        }
+    ],
+    "team": [
+        {
+            "name": "Luis *M*artinez Gallardo",
+            "role": "Lead designer · Lead builder",
+            "focus": "50% 30%",
+            "photo": {
+                "file": "fc8dcecf0511",
+                "width": 1200,
+                "height": 1800
+            }
+        },
+        {
+            "name": "Luis Martinez *G*allardo Barbedillo",
+            "role": "Designer",
+            "focus": "50% 35%",
+            "photo": {
+                "file": "d9ab4d29df47",
+                "width": 1400,
+                "height": 2100
+            }
+        },
+        {
+            "name": "Abel Martinez Gallardo *B*arbedillo",
+            "role": "Builder · Marketer",
+            "focus": "50% 15%",
+            "photo": {
+                "file": "5e7b5d8e6211",
+                "width": 1800,
+                "height": 1800
+            }
+        }
+    ],
+    "images": {
+        "about_image": {
+            "file": "abff28c31bad",
+            "width": 2000,
+            "height": 1333
+        },
+        "founder_image": {
+            "file": "d656b10af24c",
+            "width": 1800,
+            "height": 1200
+        },
+        "contact_image": {
+            "file": "3c67d16b459b",
+            "width": 2000,
+            "height": 1333
+        }
+    }
+}
