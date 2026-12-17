@@ -125,12 +125,15 @@ function photo(array $photo, string $sizes = '100vw', array $attrs = [], ?string
 }
 
 /**
- * Lay photos out in rows without cropping any of them: the photos of a row share its
- * width in proportion to their shape, so they all end up the same height.
- * Most rows hold two landscape photos; every fourth row holds three, for rhythm.
+ * Arrange photos in the gallery rows of the approved design. Rows hold 2, 3, 1, 2, 2, 3
+ * photos and then repeat; each row spans the full width and its photos share one height,
+ * so nothing is cropped. A row that would come out too tall (upright photos) takes more
+ * photos until it is wide enough.
  */
 function gallery_rows(array $photos): array
 {
+    $pattern = [2, 3, 1, 2, 2, 3];
+    $minimum = 1.9; // combined width / height of a row; below this the row is taller than half its width
     $rows = [];
     $row = [];
     $sum = 0.0;
@@ -138,8 +141,8 @@ function gallery_rows(array $photos): array
         $ratio = $photo['width'] / max(1, $photo['height']);
         $row[] = $photo + ['ratio' => round($ratio, 4)];
         $sum += $ratio;
-        $target = count($rows) % 4 === 1 ? 4.2 : 2.8;
-        if ($sum >= $target) {
+        $wanted = $pattern[count($rows) % count($pattern)];
+        if (count($row) >= $wanted && ($sum >= $minimum || ($wanted === 1 && $ratio >= 1))) {
             $rows[] = $row;
             $row = [];
             $sum = 0.0;
