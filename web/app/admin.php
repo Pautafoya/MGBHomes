@@ -133,6 +133,50 @@ $signIn = function () {
 route('GET', '/admin/login', $signIn);
 route('POST', '/admin/login', $signIn);
 
+// Forgot the password: the answer is the same whether or not the account exists.
+$forgot = function () {
+    if (current_user()) {
+        redirect('admin/properties');
+    }
+    $error = $notice = null;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        csrf_check();
+        if (login_blocked()) {
+            $error = 'Too many attempts. Wait 15 minutes and try again.';
+        } else {
+            q('INSERT INTO login_attempts (ip, at) VALUES (?, ?)', [client_ip(), time()]);
+            if ($user = row('SELECT * FROM users WHERE email = ?', [strtolower(post('email'))])) {
+                send_reset_link($user);
+            }
+            $notice = 'If there is an account with that email, we just sent it a link to choose a new password. It works for one hour. Check the spam folder too.';
+        }
+    }
+    render('admin/access', ['mode' => 'forgot', 'error' => $error, 'notice' => $notice], 'admin/bare');
+};
+route('GET', '/admin/forgot', $forgot);
+route('POST', '/admin/forgot', $forgot);
+
+$reset = function (string $code) {
+    header('Referrer-Policy: no-referrer'); // the address holds the code: never pass it on to other sites
+    $user = reset_user($code);
+    $error = null;
+    if ($user && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        csrf_check();
+        $password = $_POST['password'] ?? '';
+        if (!is_string($password) || strlen($password) < 10) {
+            $error = 'Use a password of at least 10 characters.';
+        } else {
+            update('users', (int) $user['id'], ['password_hash' => password_hash($password, PASSWORD_DEFAULT)]);
+            login($user['email'], $password);
+            flash('Your new password is saved.');
+            redirect('admin/properties');
+        }
+    }
+    render('admin/access', ['mode' => $user ? 'reset' : 'expired', 'error' => $error], 'admin/bare');
+};
+route('GET', '/admin/reset/{code}', $reset);
+route('POST', '/admin/reset/{code}', $reset);
+
 route('POST', '/admin/logout', function () {
     csrf_check();
     logout();
