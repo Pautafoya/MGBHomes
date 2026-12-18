@@ -90,6 +90,46 @@ function logout(): void
     session_destroy();
 }
 
+/**
+ * Link for someone who forgot their password. Nothing is stored: the code is signed with the
+ * site secret and with the current password, so it stops working once the password changes
+ * (one use) and after an hour.
+ */
+function reset_code(array $user, ?int $expires = null): string
+{
+    $expires ??= time() + 3600;
+    return $user['id'] . '-' . $expires . '-' . hash_hmac('sha256', $user['id'] . '|' . $expires . '|' . $user['password_hash'], app_secret());
+}
+
+/** The user a reset code belongs to, or null when it is forged, used or expired. */
+function reset_user(string $code): ?array
+{
+    [$id, $expires] = explode('-', $code, 3) + ['', ''];
+    if (!ctype_digit($id) || !ctype_digit($expires) || (int) $expires < time()) {
+        return null;
+    }
+    $user = row('SELECT * FROM users WHERE id = ?', [(int) $id]);
+    return $user && hash_equals(reset_code($user, (int) $expires), $code) ? $user : null;
+}
+
+function send_reset_link(array $user): void
+{
+    $link = absolute_url('admin/reset/' . reset_code($user));
+    $body = "Someone asked to reset the password of your MGB Custom Homes site admin account.\n\n"
+        . "Open this link to choose a new password. It works once, for one hour:\n\n$link\n\n"
+        . "If it was not you, ignore this email: your password stays the same.\n";
+    if (PHP_SAPI === 'cli-server') {
+        // the local development server never sends email: the message is kept in a file instead
+        file_put_contents(STORAGE_DIR . '/mail.log', "To: {$user['email']}\n$body\n", FILE_APPEND);
+        return;
+    }
+    $host = preg_replace('/^www\.|:\d+$/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
+    @mail($user['email'], 'Reset your password', $body, [
+        'From' => 'MGB Custom Homes website <no-reply@' . $host . '>',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+}
+
 /** One-time message shown on the next dashboard page. */
 function flash(?string $message = null): ?string
 {
