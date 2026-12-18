@@ -6,3 +6,5 @@ web/storage/*.sqlite*
 web/storage/secret.key
 web/storage/*.log
 mgb-site-hostinger.zip
+# carpeta de entrega al cliente: no se versiona (el repo es público)
+entrega/
