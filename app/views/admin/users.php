@@ -28,4 +28,20 @@
 <label>Password<input class="in" type="password" name="password" required minlength="10" autocomplete="new-password"><span class="hint">At least 10 characters. Give it to them privately; they can change it under Account.</span></label>
 <button class="btn p" type="submit">Create account</button>
 </form>
+
+<?php $others = array_filter($users, fn ($u) => (int) $u['id'] !== (int) $user['id']); ?>
+<?php if ($others): ?>
+<form class="card sec narrow" method="post" action="<?= e(url('admin/users/password')) ?>" autocomplete="off">
+<?= csrf_field() ?>
+<h3>Reset a password</h3>
+<label>User<select class="in" name="id" required>
+<option value="">Choose…</option>
+<?php foreach ($others as $u): ?>
+<option value="<?= (int) $u['id'] ?>"><?= e(($u['name'] ? $u['name'] . ' — ' : '') . $u['email']) ?></option>
+<?php endforeach ?>
+</select></label>
+<label>New password<input class="in" type="password" name="password" required minlength="10" autocomplete="new-password"><span class="hint">At least 10 characters. For someone who forgot theirs: give them the new one privately. To change your own, go to Account.</span></label>
+<button class="btn p" type="submit">Save new password</button>
+</form>
+<?php endif ?>
 </div>

@@ -435,6 +435,24 @@ route('POST', '/admin/users/new', function () {
     redirect('admin/users');
 });
 
+/** Someone forgot their password: any user can set a new one for them. */
+route('POST', '/admin/users/password', function () {
+    admin_post();
+    $target = row('SELECT id, email FROM users WHERE id = ?', [(int) post('id')]);
+    $password = $_POST['password'] ?? '';
+    if (!$target) {
+        flash('Choose a user.');
+    } elseif ((int) $target['id'] === (int) current_user()['id']) {
+        flash('To change your own password, go to Account.');
+    } elseif (!is_string($password) || strlen($password) < 10) {
+        flash('Use a password of at least 10 characters.');
+    } else {
+        update('users', (int) $target['id'], ['password_hash' => password_hash($password, PASSWORD_DEFAULT)]);
+        flash('New password saved for ' . $target['email'] . '. Share it with them privately; they can change it under Account.');
+    }
+    redirect('admin/users');
+});
+
 route('POST', '/admin/users/{id}/delete', function (string $id) {
     admin_post();
     if ((int) $id === (int) current_user()['id']) {
