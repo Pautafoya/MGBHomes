@@ -16,6 +16,9 @@ const SECTIONS = [
 
 const SALE_STATUS = ['available' => 'Available', 'contract' => 'Under contract', 'sold' => 'Sold', 'soon' => 'Coming soon'];
 
+/** Where the video tour is shown when a property has both a project page and a listing. */
+const VIDEO_PLACES = ['projects' => 'Project page', 'sale' => 'Homes for Sale listing', 'both' => 'Both pages'];
+
 const SERVICES = ['Design + Build', 'Build only', 'Design only'];
 
 /** Property texts that have a Spanish version, stored in a column with the same name plus "_es". */
@@ -51,11 +54,25 @@ function hydrate_property(array $p): array
     foreach (SECTIONS as $key => $_) {
         $p['sections'][$key] = (bool) ($on[$key] ?? ($key !== 'video'));
     }
+    $p['video_in'] = isset(VIDEO_PLACES[$on['video_in'] ?? '']) ? $on['video_in'] : 'projects';
     $p['location'] = implode(', ', array_filter([$p['city'], $p['state']]));
     return $p;
 }
 
 /** Whether a section is ticked and has something to show. */
+/**
+ * Whether the video tour goes on this page: 'projects' or 'sale'. A property with only one of
+ * the two pages shows it there, whatever was chosen.
+ */
+function shows_video(array $p, string $page): bool
+{
+    if (!shows($p, 'video')) {
+        return false;
+    }
+    $both = $p['published'] && $p['in_projects'] && $p['for_sale'] && $p['sale_status'] !== 'soon';
+    return !$both || in_array($p['video_in'], [$page, 'both'], true);
+}
+
 function shows(array $p, string $section): bool
 {
     if (!$p['sections'][$section]) {

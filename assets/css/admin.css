@@ -20,8 +20,8 @@ img{display:block;max-width:100%}
 .count{margin-left:auto;min-width:20px;padding:1px 6px;border-radius:99px;background:#BFD62F;color:#1D1D1F;font-size:11px;font-weight:600;text-align:center}
 .side__foot{margin-top:auto;display:grid;gap:14px;padding:0 14px;font-size:13px}
 .side__foot a:hover{color:#fff}
-.side__foot form{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:14px;border-top:1px solid #2E2E30;color:#fff}
-.side__foot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side__foot form{display:grid;justify-items:start;gap:6px;min-width:0;padding-top:14px;border-top:1px solid #2E2E30;color:#fff}
+.side__foot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side__foot button{flex:none;padding:0;border:0;background:none;color:#A7A9AC;font:inherit;cursor:pointer}
 .side__foot button:hover{color:#fff}
 

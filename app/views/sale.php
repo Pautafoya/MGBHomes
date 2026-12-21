@@ -112,6 +112,10 @@ $labels = ['concept' => 'The home', 'highlights' => 'Highlights', 'amenities' =>
 </section>
 <?php endif ?>
 
+<?php if (shows_video($p, 'sale')): ?>
+<section class="wrap video"><iframe src="<?= e(video_embed($p['video_url'])) ?>" title="<?= e(t('%s — video tour', $p['name'])) ?>" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></section>
+<?php endif ?>
+
 <?php if (shows($p, 'related')): foreach ($others as $o): ?>
 <section class="also">
 <div class="wrap also__in">
