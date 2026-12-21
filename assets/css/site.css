@@ -108,7 +108,7 @@ a:hover{opacity:.7}
 .flag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green)}
 /* the dot tells the status: green while available, a quiet amber under contract, a quiet red once sold */
 .flag--contract::before{background:#D9A85B}
-.flag--sold::before{background:#C9695C}
+.flag--sold::before,.flag--soon::before{background:#C9695C}
 /* plain list between hairlines */
 .rows{border-top:1px solid var(--line);font-size:16px}
 .rows li{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -264,7 +264,8 @@ html:has(.home){scroll-behavior:smooth}
 .listing-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-top:56px;padding-bottom:48px}
 .listing-head .eyebrow{display:flex;align-items:center;margin-bottom:20px}
 .status{margin-right:14px;padding:7px 12px;background:var(--green);color:var(--ink);font-weight:600}
-.status--sold,.status--contract{background:var(--ink);color:#fff}
+.status--contract{background:var(--ink);color:#fff}
+.status--sold{background:#B5574B;color:#fff}
 .listing-head__cta{text-align:right}
 .listing-head__price{margin-bottom:16px;font-size:28px}
 .listing-head__cta .btn{padding:18px 28px}
