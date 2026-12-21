@@ -62,7 +62,7 @@ $list = fn (string $name, string $label, string $hint) =>
 <div class="photos" data-photos data-upload="<?= e(url("admin/properties/{$p['id']}/photos")) ?>" data-order="<?= e(url("admin/properties/{$p['id']}/photos/order")) ?>" data-base="<?= e(url('admin/photos')) ?>">
 <?php foreach ($photos as $photo): ?>
 <figure class="photo<?= $p['pick_feature'] === $photo['id'] ? ' is-feature' : '' ?><?= in_array($photo['id'], $p['pick_mosaic'], true) ? ' is-mosaic' : '' ?>" data-id="<?= $photo['id'] ?>" draggable="true">
-<img src="<?= e(image_url('p/' . $p['id'], $photo['file'], 's')) ?>" alt="" loading="lazy">
+<img src="<?= e(image_url('p/' . $p['id'], $photo['file'], 's')) ?>" alt="" loading="lazy" draggable="false">
 <button type="button" class="photo__del" aria-label="Delete photo">✕</button>
 <input class="photo__alt" value="<?= e($photo['alt']) ?>" placeholder="Describe the photo" aria-label="Photo description">
 <div class="photo__picks sale-only"><button type="button" data-pick="feature" title="Use on the Home page row">Home</button><button type="button" data-pick="mosaic" title="Use beside the cover on the listing">Listing</button></div>
@@ -76,6 +76,7 @@ $list = fn (string $name, string $label, string $hint) =>
 
 <section class="card sec"><h3>Video tour</h3><p class="sub">Optional. Paste a YouTube or Vimeo link and tick “Video tour” under Page sections.</p>
 <?= $field('video_url', 'Video link', 'placeholder="https://www.youtube.com/watch?v=…"') ?>
+<label>Show the video on<select class="in" name="video_in"><?php foreach (VIDEO_PLACES as $key => $label): ?><option value="<?= $key ?>"<?= $p['video_in'] === $key ? ' selected' : '' ?>><?= $label ?></option><?php endforeach ?></select><span class="hint">Only matters when the property is both a project and a home for sale.</span></label>
 </section>
 </div>
 

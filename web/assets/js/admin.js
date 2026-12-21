@@ -132,7 +132,7 @@
     function figure(src) {
       const el = document.createElement('figure');
       el.className = 'photo is-busy';
-      el.innerHTML = '<img alt=""><button type="button" class="photo__del" aria-label="Delete photo">✕</button><input class="photo__alt" placeholder="Describe the photo" aria-label="Photo description">'
+      el.innerHTML = '<img alt="" draggable="false"><button type="button" class="photo__del" aria-label="Delete photo">✕</button><input class="photo__alt" placeholder="Describe the photo" aria-label="Photo description">'
         + '<div class="photo__picks sale-only"><button type="button" data-pick="feature" title="Use on the Home page row">Home</button><button type="button" data-pick="mosaic" title="Use beside the cover on the listing">Listing</button></div>';
       el.querySelector('img').src = src;
       return el;
@@ -167,8 +167,12 @@
 
     input.addEventListener('change', () => { upload(input.files); input.value = ''; });
 
-    // Dropping files from the desktop anywhere on the grid.
-    const hasFiles = (event) => [...(event.dataTransfer?.types ?? [])].includes('Files');
+    // Dropping files from the desktop anywhere on the grid. Dragging a photo that is already here to reorder it
+    // also carries a file (the browser attaches the picture), so those drags are told apart and never uploaded.
+    let reordering = false;
+    grid.addEventListener('dragstart', () => { reordering = true; });
+    grid.addEventListener('dragend', () => { reordering = false; });
+    const hasFiles = (event) => !reordering && [...(event.dataTransfer?.types ?? [])].includes('Files');
     grid.addEventListener('dragover', (event) => { if (hasFiles(event)) { event.preventDefault(); grid.classList.add('is-over'); } });
     grid.addEventListener('dragleave', () => grid.classList.remove('is-over'));
     grid.addEventListener('drop', (event) => {

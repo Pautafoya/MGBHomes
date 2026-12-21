@@ -23,6 +23,7 @@ function property_from_post(): array
     foreach (SECTIONS as $key => $_) {
         $sections[$key] = isset($_POST['sections'][$key]);
     }
+    $sections['video_in'] = isset(VIDEO_PLACES[post('video_in')]) ? post('video_in') : 'projects';
     $status = post('sale_status');
     return [
         'name' => post('name') ?: 'Untitled property',

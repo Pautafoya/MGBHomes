@@ -47,7 +47,7 @@ $listed = $p['for_sale'] && $p['sale_status'] !== 'soon';
 </section>
 <?php endif ?>
 
-<?php if (shows($p, 'video')): ?>
+<?php if (shows_video($p, 'projects')): ?>
 <section class="wrap video"><iframe src="<?= e(video_embed($p['video_url'])) ?>" title="<?= e(t('%s — video tour', $p['name'])) ?>" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></section>
 <?php endif ?>
 
