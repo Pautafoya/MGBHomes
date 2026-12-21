@@ -13,7 +13,7 @@ $card = function (array $p, string $tag, bool $link) {
 <div class="card__media card__media--empty"><?= e(t('Render coming soon')) ?></div>
 <?php endif ?>
 <div class="sale-card__body">
-<div class="flag"><?= e(t(SALE_STATUS[$p['sale_status']])) ?></div>
+<div class="flag flag--<?= e($p['sale_status']) ?>"><?= e(t(SALE_STATUS[$p['sale_status']])) ?></div>
 <div class="sale-card__title"><<?= $tag ?> class="disp"><?= e($p['name']) ?></<?= $tag ?>><span><?= e(price_label($p)) ?></span></div>
 <p class="sale-card__place"><?= e($p['location']) ?></p>
 <dl class="sale-card__specs">

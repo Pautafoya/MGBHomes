@@ -164,6 +164,9 @@ function sqft(string $value): string
 
 function price_label(array $p): string
 {
+    if ($p['sale_status'] === 'sold') {
+        return ''; // a sold home has no price to show
+    }
     if ($p['price_on_request'] || $p['price'] === '') {
         return t('Price upon request');
     }
