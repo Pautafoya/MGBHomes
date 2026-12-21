@@ -15,8 +15,11 @@ $labels = ['concept' => 'The home', 'highlights' => 'Highlights', 'amenities' =>
 <h1 class="disp page-title"><span class="rise"><span><?= e($p['name']) ?></span></span></h1>
 </div>
 <div class="listing-head__cta">
+<?php /* a sold home shows neither a price nor the button to schedule a showing */ ?>
+<?php if ($p['sale_status'] !== 'sold'): ?>
 <div class="disp listing-head__price"><?= e(price_label($p)) ?></div>
-<?php if (shows($p, 'form')): ?>
+<?php endif ?>
+<?php if (shows($p, 'form') && $p['sale_status'] !== 'sold'): ?>
 <a class="btn" href="#ask"><?= e(t('Schedule a showing')) ?></a>
 <?php endif ?>
 </div>
@@ -90,7 +93,7 @@ $labels = ['concept' => 'The home', 'highlights' => 'Highlights', 'amenities' =>
 <label><?= e(t('Email')) ?><input type="email" name="email" autocomplete="email" required value="<?= e(post('email')) ?>"></label>
 <label><?= e(t('Phone')) ?><input type="tel" name="phone" autocomplete="tel" value="<?= e(post('phone')) ?>"></label>
 </div>
-<label><?= e(t("I'd like to")) ?><select name="topic"><?php foreach (['Schedule a showing', 'Know the price', 'Ask a question'] as $topic): ?><option value="<?= e($topic) ?>"><?= e(t($topic)) ?></option><?php endforeach ?></select></label>
+<label><?= e(t("I'd like to")) ?><select name="topic"><?php foreach ($p['sale_status'] === 'sold' ? ['Ask a question'] : ['Schedule a showing', 'Know the price', 'Ask a question'] as $topic): ?><option value="<?= e($topic) ?>"><?= e(t($topic)) ?></option><?php endforeach ?></select></label>
 <label><?= e(t('Message')) ?><textarea name="message" rows="3"><?= e(post('message', t("I'm interested in %s.", $p['name']))) ?></textarea></label>
 <?php if ($error): ?><p class="form-note" role="alert"><?= e($error) ?></p><?php endif ?>
 <button class="btn" type="submit"><?= e(t('Send')) ?></button>
