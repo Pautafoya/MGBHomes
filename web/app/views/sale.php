@@ -94,7 +94,7 @@ $labels = ['concept' => 'The home', 'highlights' => 'Highlights', 'amenities' =>
 <label><?= e(t('Phone')) ?><input type="tel" name="phone" autocomplete="tel" value="<?= e(post('phone')) ?>"></label>
 </div>
 <label><?= e(t("I'd like to")) ?><select name="topic"><?php foreach ($p['sale_status'] === 'sold' ? ['Ask a question'] : ['Schedule a showing', 'Know the price', 'Ask a question'] as $topic): ?><option value="<?= e($topic) ?>"><?= e(t($topic)) ?></option><?php endforeach ?></select></label>
-<label><?= e(t('Message')) ?><textarea name="message" rows="3"><?= e(post('message', t("I'm interested in %s.", $p['name']))) ?></textarea></label>
+<label><?= e(t('Message')) ?><textarea name="message" rows="3"><?= e(post('message', $p['sale_status'] === 'available' ? t("I'm interested in %s.", $p['name']) : '')) ?></textarea></label>
 <?php if ($error): ?><p class="form-note" role="alert"><?= e($error) ?></p><?php endif ?>
 <button class="btn" type="submit"><?= e(t('Send')) ?></button>
 </form>
