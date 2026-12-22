@@ -3,7 +3,7 @@
 $cover = $photos[0] ?? null;
 $gallery = array_slice($photos, 1);
 $specs = array_filter(['Construction' => sqft($p['sqft']), 'Lot' => sqft($p['lot_sqft']), 'Bedrooms' => $p['beds'], 'Bathrooms' => $p['baths'], 'Services' => t($p['services'])], 'strlen');
-$listed = $p['for_sale'] && $p['sale_status'] !== 'soon';
+$listed = (bool) $p['for_sale'];
 ?>
 <div style="position:relative">
 <?= view('partials/header', ['nav' => 'projects', 'variant' => 'over']) ?>

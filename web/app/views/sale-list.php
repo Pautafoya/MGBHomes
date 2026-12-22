@@ -54,7 +54,7 @@ $card = function (array $p, string $tag, bool $link) {
 </div>
 </section>
 <section class="wrap sale-grid">
-<?php foreach ($soon as $p) { echo $card($p, 'h3', false); } ?>
+<?php foreach ($soon as $p) { echo $card($p, 'h3', true); } ?>
 </section>
 <?php endif ?>
 </main>

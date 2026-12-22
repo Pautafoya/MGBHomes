@@ -44,7 +44,7 @@ route('GET', '/homes-for-sale', function () {
 
 $listing = function (string $slug) {
     $p = property_by_slug($slug);
-    if (!$p || !$p['published'] || !$p['for_sale'] || $p['sale_status'] === 'soon') {
+    if (!$p || !$p['published'] || !$p['for_sale']) {
         not_found();
     }
     $error = null;
@@ -93,7 +93,7 @@ route('GET', '/sitemap.xml', function () {
         if ($p['in_projects']) {
             $paths[] = 'projects/' . $p['slug'];
         }
-        if ($p['for_sale'] && $p['sale_status'] !== 'soon') {
+        if ($p['for_sale']) {
             $paths[] = 'homes-for-sale/' . $p['slug'];
         }
     }
