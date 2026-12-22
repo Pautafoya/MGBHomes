@@ -69,7 +69,7 @@ function shows_video(array $p, string $page): bool
     if (!shows($p, 'video')) {
         return false;
     }
-    $both = $p['published'] && $p['in_projects'] && $p['for_sale'] && $p['sale_status'] !== 'soon';
+    $both = $p['published'] && $p['in_projects'] && $p['for_sale'];
     return !$both || in_array($p['video_in'], [$page, 'both'], true);
 }
 

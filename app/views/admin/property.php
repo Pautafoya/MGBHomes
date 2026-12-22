@@ -19,7 +19,7 @@ $list = fn (string $name, string $label, string $hint) =>
 <div class="top__actions">
 <?php if (!$new && $p['published']): ?>
 <?php if ($p['in_projects']): ?><a class="btn g" href="<?= e(url('projects/' . $p['slug'])) ?>" target="_blank" rel="noopener">Project page ↗</a><?php endif ?>
-<?php if ($p['for_sale'] && $p['sale_status'] !== 'soon'): ?><a class="btn g" href="<?= e(url('homes-for-sale/' . $p['slug'])) ?>" target="_blank" rel="noopener">Listing ↗</a><?php endif ?>
+<?php if ($p['for_sale']): ?><a class="btn g" href="<?= e(url('homes-for-sale/' . $p['slug'])) ?>" target="_blank" rel="noopener">Listing ↗</a><?php endif ?>
 <?php endif ?>
 <button class="btn p" type="submit"><?= $new ? 'Create property' : 'Save changes' ?></button>
 </div>
@@ -95,7 +95,7 @@ $list = fn (string $name, string $label, string $hint) =>
 
 <section class="card sec" data-sale><?= $toggle('for_sale', (bool) $p['for_sale'], 'For sale', 'Lists this home on Homes for Sale') ?>
 <div class="sale-fields">
-<label>Status<select class="in" name="sale_status"><?php foreach (SALE_STATUS as $key => $label): ?><option value="<?= $key ?>"<?= $p['sale_status'] === $key ? ' selected' : '' ?>><?= $label ?></option><?php endforeach ?></select><span class="hint">“Coming soon” shows a card without a page.</span></label>
+<label>Status<select class="in" name="sale_status"><?php foreach (SALE_STATUS as $key => $label): ?><option value="<?= $key ?>"<?= $p['sale_status'] === $key ? ' selected' : '' ?>><?= $label ?></option><?php endforeach ?></select><span class="hint">“Coming soon” lists the home in its own block, below the others.</span></label>
 <?= $field('price', 'Price (USD)', 'placeholder="e.g. 845,000"') ?>
 <label class="check"><input type="checkbox" name="price_on_request"<?= $p['price_on_request'] ? ' checked' : '' ?>><span><b>Show “Price upon request”</b></span></label>
 <?= $field('views', 'Views', 'placeholder="Lake, golf course…"') ?>
