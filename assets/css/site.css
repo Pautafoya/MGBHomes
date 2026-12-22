@@ -264,8 +264,8 @@ html:has(.home){scroll-behavior:smooth}
 .listing-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;padding-top:56px;padding-bottom:48px}
 .listing-head .eyebrow{display:flex;align-items:center;margin-bottom:20px}
 .status{margin-right:14px;padding:7px 12px;background:var(--green);color:var(--ink);font-weight:600}
-.status--contract{background:var(--ink);color:#fff}
-.status--sold{background:#B5574B;color:#fff}
+.status--contract{background:#D9A85B}
+.status--sold,.status--soon{background:#B5574B;color:#fff}
 .listing-head__cta{text-align:right}
 .listing-head__price{margin-bottom:16px;font-size:28px}
 .listing-head__cta .btn{padding:18px 28px}
