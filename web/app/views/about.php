@@ -24,7 +24,7 @@ $dot = fn (string $line, bool $last) => $last && str_ends_with($line, '.') ? e(s
 <section class="wrap philosophy">
 <div class="eyebrow"><?= e(t('Design philosophy')) ?></div>
 <div>
-<p class="disp reveal"><?= e(setting('philosophy_lead')) ?></p>
+<p class="disp"><?= e(setting('philosophy_lead')) ?></p>
 <p class="lead"><?= e(setting('philosophy_body')) ?></p>
 </div>
 </section>
