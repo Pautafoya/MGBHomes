@@ -96,6 +96,7 @@ $list = fn (string $name, string $label, string $hint) =>
 <section class="card sec" data-sale><?= $toggle('for_sale', (bool) $p['for_sale'], 'For sale', 'Lists this home on Homes for Sale') ?>
 <div class="sale-fields">
 <label>Status<select class="in" name="sale_status"><?php foreach (SALE_STATUS as $key => $label): ?><option value="<?= $key ?>"<?= $p['sale_status'] === $key ? ' selected' : '' ?>><?= $label ?></option><?php endforeach ?></select><span class="hint">“Coming soon” lists the home in its own block, below the others.</span></label>
+<label class="check soon-only"><input type="checkbox" name="soon_home"<?= $p['soon_home'] ? ' checked' : '' ?>><span><b>Show on Home</b><small>Adds it to a “Coming soon” block on the Home page, below Homes for sale</small></span></label>
 <?= $field('price', 'Price (USD)', 'placeholder="e.g. 845,000"') ?>
 <label class="check"><input type="checkbox" name="price_on_request"<?= $p['price_on_request'] ? ' checked' : '' ?>><span><b>Show “Price upon request”</b></span></label>
 <?= $field('views', 'Views', 'placeholder="Lake, golf course…"') ?>

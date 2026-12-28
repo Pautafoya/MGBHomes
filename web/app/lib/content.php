@@ -55,6 +55,7 @@ function hydrate_property(array $p): array
         $p['sections'][$key] = (bool) ($on[$key] ?? ($key !== 'video'));
     }
     $p['video_in'] = isset(VIDEO_PLACES[$on['video_in'] ?? '']) ? $on['video_in'] : 'projects';
+    $p['soon_home'] = !empty($on['soon_home']); // a "Coming soon" home that is also shown on the Home page
     $p['location'] = implode(', ', array_filter([$p['city'], $p['state']]));
     return $p;
 }

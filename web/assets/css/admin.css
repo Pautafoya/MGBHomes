@@ -82,6 +82,8 @@ textarea.in{resize:vertical;line-height:1.6}
 .check input{flex:none;width:18px;height:18px;margin:0;accent-color:#1D1D1F}
 .sale-fields{display:grid;gap:18px}
 [data-sale]:has(input[name=for_sale]:not(:checked)) .sale-fields{display:none}
+/* only a "Coming soon" home has the choice of showing on the Home page */
+[data-sale]:not(:has(select[name=sale_status] option[value=soon]:checked)) .soon-only{display:none}
 /* chips: a list field edited as tags */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px;border:1px solid #D4D2CC;border-radius:6px;background:#fff}
 .chips:focus-within{border-color:#1D1D1F;box-shadow:0 0 0 3px rgba(191,214,47,.35)}

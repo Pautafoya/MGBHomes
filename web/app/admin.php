@@ -24,6 +24,7 @@ function property_from_post(): array
         $sections[$key] = isset($_POST['sections'][$key]);
     }
     $sections['video_in'] = isset(VIDEO_PLACES[post('video_in')]) ? post('video_in') : 'projects';
+    $sections['soon_home'] = isset($_POST['soon_home']);
     $status = post('sale_status');
     return [
         'name' => post('name') ?: 'Untitled property',

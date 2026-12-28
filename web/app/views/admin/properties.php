@@ -14,7 +14,7 @@
 <td><a class="prop" href="<?= e(url('admin/properties/' . $p['id'])) ?>">
 <?php if ($p['cover']): ?><img src="<?= e(image_url('p/' . $p['id'], $p['cover']['file'], 's')) ?>" alt="" loading="lazy"><?php else: ?><span class="prop__none"></span><?php endif ?>
 <span><b><?= e($p['name']) ?></b><small><?= e(implode(' · ', array_filter([short_location($p), $p['year']]))) ?></small></span></a></td>
-<td><?= e(implode(', ', array_filter([$p['in_projects'] ? 'Projects' : '', $p['for_sale'] ? 'Homes for sale' : '', $p['featured'] ? 'Home' : '']))) ?: '—' ?></td>
+<td><?= e(implode(', ', array_filter([$p['in_projects'] ? 'Projects' : '', $p['for_sale'] ? 'Homes for sale' : '', $p['featured'] || ($p['for_sale'] && $p['sale_status'] === 'soon' && $p['soon_home']) ? 'Home' : '']))) ?: '—' ?></td>
 <td><span class="pill <?= $p['published'] ? 'live' : 'draft' ?>"><?= $p['published'] ? 'Published' : 'Draft' ?></span><?php if ($p['for_sale']): ?> <span class="pill sale"><?= e(SALE_STATUS[$p['sale_status']]) ?></span><?php endif ?></td>
 <td><?= $count ?></td>
 <td class="actions"><a class="btn g" href="<?= e(url('admin/properties/' . $p['id'])) ?>">Edit</a></td>

@@ -1,5 +1,5 @@
 <?php
-/** @var array $featured  @var array $forSale */
+/** @var array $featured  @var array $forSale  @var array $soon */
 $i = 0;
 $words = fn (string $text) => implode(' ', array_map(function ($word) use (&$i) {
     return '<span class="w" style="--i:' . $i++ . '">' . e($word) . '</span>';
@@ -40,12 +40,16 @@ $accent = rtrim(setting('home_opening_accent'), '.');
 </div>
 </section>
 
-<?php if ($forSale): ?>
+<?php foreach (['Homes for sale' => $forSale, 'Coming soon' => $soon] as $heading => $homes): if ($homes): ?>
 <section class="wrap home-sale">
-<div class="rule-head"><h2 class="disp"><?= e(t('Homes for sale')) ?></h2></div>
-<?php foreach ($forSale as $p): ?>
+<div class="rule-head"><h2 class="disp"><?= e(t($heading)) ?></h2></div>
+<?php foreach ($homes as $p): ?>
 <a class="card listing-row" href="<?= e(page('homes-for-sale/' . $p['slug'])) ?>">
-<div class="card__media"><?= ($feature = feature_photo($p)) ? photo($feature, '(max-width: 699px) 100vw, 66vw') : '' ?></div>
+<?php if ($feature = feature_photo($p)): ?>
+<div class="card__media"><?= photo($feature, '(max-width: 699px) 100vw, 66vw') ?></div>
+<?php else: ?>
+<div class="card__media card__media--empty"><?= e(t('Render coming soon')) ?></div>
+<?php endif ?>
 <div class="listing-row__info">
 <div class="flag flag--<?= e($p['sale_status']) ?>"><?= e(t(SALE_STATUS[$p['sale_status']])) ?></div>
 <h3 class="disp"><?= e($p['name']) ?></h3>
@@ -59,7 +63,7 @@ $accent = rtrim(setting('home_opening_accent'), '.');
 </a>
 <?php endforeach ?>
 </section>
-<?php endif ?>
+<?php endif; endforeach ?>
 
 <?= view('partials/footer') ?>
 </div>

@@ -10,6 +10,7 @@ route('GET', '/', function () {
         'bodyClass' => 'home',
         'featured' => properties('published = 1 AND in_projects = 1 AND featured = 1'),
         'forSale' => properties("published = 1 AND for_sale = 1 AND sale_status = 'available'"),
+        'soon' => array_values(array_filter(properties("published = 1 AND for_sale = 1 AND sale_status = 'soon'"), fn ($p) => $p['soon_home'])),
     ]);
 });
 
